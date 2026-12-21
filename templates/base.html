@@ -43,14 +43,14 @@
 {% if slug and slug not in case_keys and slug not in ['design-patterns','classes-and-relations'] %}
 <section class="intro"><div class="wrap"><div class="crumbs"><a href="{{root}}">Home</a>{{ic('chevron-right',14)}}{% if slug=="extension-policy" %}<a href="{{url('extensions')}}">Extensions</a>{{ic('chevron-right',14)}}{% elif slug in ['measurements','information','geospatial-tracking'] %}<a href="{{url('learn')}}">Learn</a>{{ic('chevron-right',14)}}{% endif %}{{title}}</div>
 <h1>{{title}}</h1><p>{{desc}}</p>
-{% if slug=="downloads" %}<div class="actions"><a class="btn primary" href="{{current.files[0].url}}">{{ic("download")}}Download CCO {{current.version}}</a><a class="btn outline" href="{{current.url}}">Release notes</a></div>{% endif %}</div></section>
+{% if slug=="downloads" %}<div class="actions"><a class="btn primary" href="{{current.files[0].url}}">{{ic("download")}}Download merged ontology</a><a class="btn outline" href="{{current.url}}">Release notes</a></div>{% endif %}</div></section>
 {% endif %}
 {% include template %}
 </main>
 <footer class="sitefoot"><div class="wrap"><div class="footgrid">
 <div>{{brand()}}<p>Common Core Ontologies</p><a class="ghlink" href="{{repo}}">{{ic('github',19)}}GitHub repository</a></div>
 {% for heading,keys in foot %}<div><b>{{heading}}</b>{% for k in keys %}<a href="{{url(k)}}">{{menu_labels.get(k,pages[k][0])}}</a>{% endfor %}</div>{% endfor %}</div>
-<div class="credits"><span>Vocabulary from CCO {{current.version}} · <a href="{{references['cco-license'].url}}">BSD 3-Clause</a></span><a href="{{repo}}/issues">Report an ontology issue</a><a href="https://github.com/CommonCoreOntology/cco-webpage/issues">Website feedback</a></div>
+<div class="credits"><span>CCO vocabulary · <a href="{{references['cco-license'].url}}">BSD 3-Clause</a></span><a href="{{repo}}/issues">Report an ontology issue</a><a href="https://github.com/CommonCoreOntology/cco-webpage/issues">Website feedback</a></div>
 </div></footer>
 <dialog id="site-search" aria-label="Search all of CCO"><div class="searchtop">{{ic('search',22)}}<input id="sitequery" type="search" placeholder="Search terms, modules and pages" aria-label="Search" autocomplete="off"><button aria-label="Close search" id="end-search">{{ic('x')}}</button></div><div id="sitehits" aria-live="polite"></div></dialog>
 </body></html>

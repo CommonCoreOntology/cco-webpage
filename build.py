@@ -41,11 +41,8 @@ projects={e["key"]:e for e in extensions}
 project_groups=read("extension-groups")
 for group in project_groups:
     group["records"]=sorted((e for e in extensions if e["status"]==group["status"]), key=lambda e:e["name"].casefold())
-    # The release belongs to the classification evidence, independent of the term browser.
-    suffix = " · CCO " + group["release"] if group.get("release") else ""
-    group["title"] += suffix
     for project in group["records"]:
-        project["status_label"] = group["status"] + suffix
+        project["status_label"] = group["status"]
 if any(u["project"] not in projects for u in users):
     raise ValueError("Every use case must link to a directory project")
 mods=read("modules")

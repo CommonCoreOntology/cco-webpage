@@ -11,11 +11,13 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from rdflib import Graph, OWL, RDF, RDFS, SKOS, URIRef, XSD
+from rdflib import BNode, Graph, OWL, RDF, RDFS, SKOS, URIRef, XSD
 
 CCO = "https://www.commoncoreontologies.org/"
 BFO = "http://purl.obolibrary.org/obo/BFO_"
 CURATED = URIRef(CCO + "ont00001760")
+SI_SYMBOL = URIRef(CCO + "ont00001740")
+ACRONYM = URIRef(CCO + "ont00001753")
 TYPES = {
     OWL.Class: "Class",
     OWL.ObjectProperty: "Object property",
@@ -117,12 +119,16 @@ def extract(src):
             named = refs(term, pred)
             if named:
                 row[field] = named
+            if pred in (RDFS.domain, RDFS.range) and any(
+                    isinstance(value, BNode) for value in merged.objects(term, pred)):
+                # Keep each anonymous constraint intact. Union members are not separate ranges.
+                row.setdefault("complex", []).append(field)
         datatypes = sorted(str(v).replace(str(XSD), "xsd:") for v in merged.objects(term, RDFS.range)
                            if isinstance(v, URIRef) and str(v).startswith(str(XSD)))
         if datatypes:
             row["datatypes"] = datatypes
         for field, pred in (("notes", SKOS.scopeNote), ("examples", SKOS.example),
-                            ("preferred", SKOS.prefLabel)):
+                            ("preferred", SKOS.prefLabel), ("symbols", SI_SYMBOL), ("acronyms", ACRONYM)):
             strings = texts(merged, term, pred)
             if strings and not (field == "preferred" and strings == [name]):
                 row[field] = strings

@@ -34,8 +34,17 @@
 <div class="aboutgrid"><div><h2>Get involved</h2>{{items(com.contact,'message-circle')}}</div>{{office()}}</div>
 {{links(['news','working-groups','office-hours','faq'])}}
 {% elif slug=='office-hours' %}
-{{office()}}{{section('Bring a small example')}}<div class="prose"><p>Describe the question your data should answer, the terms you have tried and one outcome you did not expect. Include your CCO version. A short diagram or a few Turtle statements help others reproduce the issue.</p><p>For an example you can share in the meeting, open the pattern composer, choose the relevant patterns and copy the address from your browser.</p></div>{{links(['design-patterns','faq','working-groups'])}}
+{{office()}}{{section('Bring a small example')}}<div class="prose"><p>Describe the question your data should answer, the terms you have tried and one outcome you did not expect. Include your CCO version. A short diagram can help others follow the example.</p><p>For an example you can share in the meeting, open the pattern composer, choose the relevant patterns and copy the address from your browser.</p></div>{{links(['design-patterns','faq','working-groups'])}}
 {{section('Questions from the community')}}{% for faq in com.faq[:4] %}<details class="guide"><summary>{{faq.question}}{{ic('chevron-down')}}</summary><div>{{faq.answer}}</div></details>{% endfor %}
-{% elif slug=='working-groups' %}{{items(com.groups,'users-round')}}{{links(['office-hours','standards','community'])}}
+{% elif slug=='working-groups' %}
+{{section('How to contribute')}}
+<div class="prose"><p>Use <a href="{{repo}}/discussions">Discussions</a> for a modeling question. For a specific change, check <a href="{{repo}}/issues">existing issues</a> first.</p>
+<ol>
+<li><b>Describe the problem.</b> Open an issue if needed. Include the affected terms, a short example and the result you expected.</li>
+<li><b>Prepare a change.</b> Create a branch for the issue from <code>develop</code>. Follow the project’s style rules and run the relevant checks.</li>
+<li><b>Request review.</b> Open a pull request against <code>develop</code> and address any failed checks. Only lead developers can accept pull requests.</li>
+</ol></div>
+<div class="doclist">{% for i in ['contributing','requests','style'] %}{{doc(i)}}{% endfor %}</div>
+{{links(['board','office-hours','community'])}}
 {% endif %}
 </div>

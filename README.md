@@ -48,7 +48,7 @@ After the build, run `python scripts/export_preview.py CCO-Fieldwork.html` to cr
 | Update downloads and reference documents | `content/releases.json` | Keep the newest published tag first. Its first file is the merged ontology. Keep document keys stable and verify checksums. |
 | Refresh term definitions, classifications or synonyms | [Vocabulary rebuild guide](docs/vocabulary.md) | Regenerate against a release tag. Keep old identifiers and aliases resolvable. Check removals and changed module assignments. |
 | Update a project or add evidence | `content/extensions.json`, `content/extension-groups.json` and `content/users.json` | Use a stable `key` for links. Include a primary source, the observed relationship and its limits. |
-| Update board, working groups, contact links, lectures or publications | `content/community.json` and `templates/people.html`, `templates/learning.html` | Check current names, dates, channels, recordings and primary sources. |
+| Update the Board, Developer Group, contact links, lectures or publications | `content/community.json` and `templates/people.html`, `templates/learning.html` | Check current names, dates, channels, recordings and primary sources. |
 | Update editorial copy, policy or a lesson | `templates/` | Keep proposals labeled. Get approval before presenting a policy as adopted. |
 | Add a page or module | `content/pages.json`, `content/modules.json`, `build.py` and `templates/` | Register its template, navigation and search entry. Preserve published paths. |
 | Adjust appearance or interactions | `assets/` and `patterns/app/` | Test a phone, a desktop, keyboard focus, reduced motion, direct links and downloaded files. |
@@ -57,7 +57,7 @@ Search is built from the same sources as the public pages. Term data loads when 
 
 ### Editorial rules
 
-- Choose exactly one status per record. Vetted and candidate designations require a documented Board decision or the corresponding location in the official release. For community extensions, cite a project-specific CCO specialization or an explicit description from the authors. For simple imports, reuse, alignment of other vocabularies, examples and applications, use **Uses CCO**. Omit entries with only a shared BFO foundation or a passing reference.
+- Choose exactly one status per record. For repository extensions and candidates, cite the corresponding directory in the tagged source. Keep the legacy fragment #vetted for old links. Only describe Board recognition or review requirements when a published decision or policy supports them. For community extensions, cite a project-specific CCO specialization or an explicit description from the authors. For simple imports, reuse, alignment of other vocabularies, examples and applications, use **Uses CCO**. Omit entries with only a shared BFO foundation or a passing reference.
 - Each project needs a stable `key` and an evidence link. Every record in `content/users.json` must reference the corresponding directory key through its `project` field. The public status then follows the directory automatically. Keep historical evidence version-specific. Use the optional `historical` flag for a snapshot or archived project, `modules` for a searchable suite inventory, and `alternate` with `alternateLabel` for a second source.
 - Cite a file or publication demonstrating the relationship. Prefer versioned links or specific commits. Keep the permission to bundle an extension separate from listing it.
 - Keep release downloads, browsable vocabulary, draft examples, training material and proposed conformance criteria clearly distinguished.
@@ -79,10 +79,10 @@ The ontology material includes [CCO](content/CCO-LICENSE.txt) and [BFO](content/
 
 ## Maintaining the public site
 
-Put announcements, deadlines and invitations to comment in GitHub Discussions. Keep the release record in GitHub Releases. The Project updates page preserves the old /news/ address and links to these sources. NCOR maintains the schedule for office hours. Check the Board list, working groups, contact information and outbound links periodically.
+Put announcements, deadlines and invitations to comment in GitHub Discussions. Keep the release record in GitHub Releases. The Project updates page preserves the old /news/ address and links to these sources. NCOR maintains the schedule for office hours. Check the Board list, Developer Group, contact information and outbound links periodically.
 
-Link to the maintained repository sections for governance and release instructions. The two contribution guides use GitHub’s `blob/HEAD` URLs so they follow the default branch. Keep release files, versioned documents and extension evidence pinned. For vetted and candidate groups, set `release` in `content/extension-groups.json` to the version that documents the classification. It supplies the label in the directory, search and project cards.
+Link to the maintained repository sections for governance and release instructions. The two contribution guides use GitHub’s `blob/HEAD` URLs so they follow the default branch. Keep release files, versioned documents and extension evidence pinned. For repository and candidate groups, set `release` in `content/extension-groups.json` to the version that documents the classification. The source link identifies that release. Keep the headings and search results independent of the version number.
 
 Dates in project history, publication records and release evidence identify sources. Keep those dates with the records. Describe the ontology version actually indexed here and follow [the vocabulary checks](docs/vocabulary.md#release-checks) to adopt a new release.
 
-Development links for Barcode, Familial Relations and MRO go to the independent repositories. Their historical evidence remains pinned to the CCO 2.2 tag. A change of repository does not by itself change the ontology IRI, confer vetting for a later release or authorize distribution.
+Development links for Barcode, Familial Relations and MRO go to the independent repositories. Their historical evidence remains pinned to the release that documents each listing. A change of repository does not by itself change the ontology identifier, establish recognition for a later release or authorize distribution.

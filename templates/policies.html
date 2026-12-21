@@ -2,45 +2,48 @@
 {% if slug=='standards' %}
 {{section('Foundations')}}<p>CCO is a mid-level suite. Its terms specialize the top-level categories and relationships in Basic Formal Ontology (BFO). ISO/IEC 21838-2 specifies BFO. The IEEE project records describe separate standards work on mid-level ontologies and CCO.</p>
 <div class="doclist">{% for i in ['iso-bfo', 'bfo', 'ieee-cco', 'ieee-mid'] %}{{doc(i)}}{% endfor %}</div>
-{{section('Representations')}}<p>CCO {{current.version}} uses OWL expressed in Turtle. JSON-LD can encode RDF data as JSON. Common Logic provides a framework for logical theories, and CLIF is a syntax for writing them. For the actual artifacts published with each version, consult <a href="{{url('downloads')}}">Downloads</a>.</p>
+{{section('Representations')}}<p>The <a href="{{current.url}}">release used on this site</a> provides OWL files in Turtle syntax. JSON-LD can encode RDF data as JSON. Common Logic provides a framework for logical theories, and CLIF is a syntax for writing them. For the actual artifacts published with each version, consult <a href="{{url('downloads')}}">Downloads</a>.</p>
 <div class="doclist">{% for i in ['owl', 'turtle', 'jsonld', 'clif'] %}{{doc(i)}}{% endfor %}</div>
 {{section('Interoperability')}}<p>Compare vocabulary and meaning at the level of specific terms, versions and intended use. These projects are useful reference points for alignment work. A link carries no assertion of equivalence.</p>
 <div class="doclist">{% for i in ['qudt', 'geosparql', 'iof'] %}{{doc(i)}}{% endfor %}</div>
 {{links(['conformance','extension-policy','useful-links'])}}
 {% elif slug=='extension-policy' %}
-<div class="notice"><div><strong>Extension nominations</strong><p>The Governance Board determines when it accepts nominations. Use <a href="{{repo}}/discussions">GitHub Discussions</a> to ask about eligibility and submission instructions.</p></div></div>
-<div class="prose"><h2>Who decides?</h2>
-<p>The CCO Governance Board decides whether an extension receives vetted status and which versions may be distributed with CCO. Technical reviewers evaluate the evidence and report their findings to the Board.</p>
-<h2>What the directory records</h2>
+<div class="notice"><div><strong>Candidate requirements</strong>
+<p>{% set candidates = project_groups | selectattr('id','equalto','candidates') | first %}The <a href="{{candidates.source}}">candidate instructions for the cited release</a> require a branch for review and revision, along with automated quality checks.</p></div></div>
+<div class="prose">
+<h2>Preparing an extension for review</h2>
+<p>For advice on a particular submission, start a discussion in the CCO repository. We recommend sharing the following information so others can review and test your work.</p>
+<ol>
+<li><b>Scope and source.</b> Link to the review branch and a specific commit. Identify the maintainer, license, CCO version and terms you extend.</li>
+<li><b>A worked example.</b> Show the relevant axioms, a question the model should answer and the expected result. Include a similar example that should yield a different result.</li>
+<li><b>Reproducible checks.</b> Explain how to resolve the imports, run the quality checks and test for unintended inferences.</li>
+</ol>
+<h2>Reading the directory</h2>
+<p>The <a href="{{url('board')}}">CCO Governance Board</a> oversees development and releases. A directory listing documents a project’s relationship to CCO. For formal recognition, look for a Board decision that identifies the extension and its scope.</p>
 <ul>
-<li><a href="{{url('extensions')}}#vetted">Vetted repository extensions</a> are the extensions recognized in the CCO 2.2 repository. Bundling a particular version is a separate decision.</li>
-<li><a href="{{url('extensions')}}#candidates">Candidate extensions</a> were listed for consideration in CCO 2.2. That designation alone does not establish the current review stage.</li>
-<li><a href="{{url('extensions')}}#community">Community extensions</a> specialize CCO vocabulary or document an extension. Listing one gives it visibility without granting Board approval.</li>
-<li><a href="{{url('extensions')}}#uses">Projects that use CCO</a> include imports, applications, mappings and documented reuse. An import by itself is insufficient for extension status.</li></ul>
-<h2>How review works</h2>
-<ol><li><b>Identify the version.</b> Link the independently maintained repository, review branch and fixed release or commit. Give the scope, responsible maintainer, license, documentation and supported CCO version. Identify the CCO terms being extended.</li>
-<li><b>Supply a worked example.</b> Include the domain axioms, a question the model should answer, the expected result and a case that should fail. Provide SPARQL quality checks and instructions for running them.</li>
-<li><b>Review the model.</b> Reviewers resolve the imports, inspect the use of CCO identifiers, check for unintended inferences and reproduce the tests. They post findings for community feedback and request any necessary changes.</li>
-<li><b>Record the decision.</b> The Board reviews the findings and the maintainer’s response. It records the decision, version, scope and any conditions for recognition. The directory reflects that decision.</li></ol>
-<h2>Maintenance and release packaging</h2>
-<p>Authors maintain their extensions in their own repositories outside the CCO organization. Maintainers of vetted extensions track each CCO release. Maintainers document the compatible version, run the quality checks against that version and publish the results.</p>
-<p>For distribution with CCO, the Board also checks licensing, support and compatibility. The release identifies and pins the exact extension version and its dependencies. The project’s own repository remains the source of record.</p>
-<p>The directory records the classifications in each cited release.</p></div>
-<div class="actions">{{local('extensions','View directory','blocks')}}<a class="btn secondary" href="{{repo}}/discussions">Discuss the review process</a></div>
+<li><a href="{{url('extensions')}}#vetted">Repository extensions</a> appear in the cited CCO source. Check the <a href="{{url('downloads')}}">release downloads</a> to see which files were distributed separately.</li>
+<li><a href="{{url('extensions')}}#candidates">Candidate extensions</a> were listed for consideration in the cited release. Their review status may have changed since then.</li>
+<li><a href="{{url('extensions')}}#community">Community extensions</a> introduce specializations of CCO terms or are described by their authors as extensions.</li>
+<li><a href="{{url('extensions')}}#uses">Projects that use CCO</a> may import a module, reuse terms or map another vocabulary to CCO. An import alone does not establish that a project extends CCO.</li>
+</ul>
+<p>Consult each project’s repository for development and compatibility information.</p></div>
+<div class="actions">{{local('extensions','View directory','blocks')}}<a class="btn secondary" href="{{repo}}/discussions">Discuss an extension</a></div>
 {% else %}
 <div class="notice"><div><strong>For discussion</strong><p>This proposal describes ways to evaluate conformance. It creates no certification program, badges or application process.</p></div></div>
 <div class="prose"><h2>Make a claim someone can check</h2>
-<p>Identify the artifact, exact CCO version, included modules, imports, semantics, vocabulary and intended use. Publish the transformation rules and evidence so that a reviewer can reproduce the comparison.</p>
+<p>Identify the artifact, CCO release, modules, imports, vocabulary, semantics and intended use. Before comparing logical consequences, check that the theories are consistent. Publish the transformation rules and enough evidence to reproduce the comparison.</p>
 <h2>Choose the claim</h2>
-<ul><li><b>Exact serialization.</b> Decode the delivered artifact, such as a JSON-LD file, using pinned contexts and processing rules. Recover the same RDF graph or dataset, including the required import bindings and document boundaries.</li>
-<li><b>Equivalent representation.</b> Translate both theories into a common language using reviewed, meaning-preserving definitions. Check satisfiability and prove entailment in both directions for the declared logical profile. Check annotations separately.</li>
-<li><b>Sound projection.</b> Show each transmitted commitment follows from the reference theory. List omitted commitments and state the narrower scope explicitly.</li>
-<li><b>Conservative extension.</b> Specify the protected vocabulary and the exact preservation criterion. Demonstrate consistency with the baseline and supply a proof of preservation. Test the new domain commitments independently.</li></ul>
-<h2>Why one direction can miss a loss</h2>
-<p>Suppose a reference ontology declares two classes disjoint. A converter drops that axiom. Every statement left in the output may still follow from the reference, even though the output might now allow a common instance. Checking the reverse direction exposes the omission.</p>
+<ul>
+<li><b>Exact RDF serialization.</b> Decode the artifact using the stated base identifier for relative references, the processing rules and any JSON-LD contexts. Check that the recovered <a href="https://www.w3.org/TR/rdf11-concepts/#graph-isomorphism">RDF graph</a> or <a href="https://www.w3.org/TR/rdf11-concepts/#section-dataset-isomorphism">dataset</a> matches the source up to a one-to-one renaming of blank nodes. Record document boundaries and import resolution separately.</li>
+<li><b>Equivalent representation.</b> Translate both theories into a common language and justify how the mapping preserves meaning. Check that each theory is consistent and prove that <a href="https://www.w3.org/TR/owl2-direct-semantics/#Inference_Problems">each entails the other</a>. Check class satisfiability and annotations separately.</li>
+<li><b>Sound projection.</b> Show that the reference theory entails each claim in the output under the stated mapping. Identify what the projection omits and which questions it can answer.</li>
+<li><b>Deductively conservative extension.</b> Include the baseline theory and specify the language and vocabulary to protect. Prove that every consequence of the extension expressible in that language using only the protected vocabulary already follows from the baseline. Extending every model of the baseline and preserving selected query answers are separate claims.</li>
+</ul>
+<h2>Why check both directions?</h2>
+<p>Suppose the only constraint on classes A and B is that they are disjoint. A converter drops that axiom. The original ontology still entails the remaining declarations, but the output now allows an individual to belong to both classes. If other axioms also implied disjointness, omitting the explicit axiom alone would leave that constraint intact.</p>
 <h2>Where Common Logic fits</h2>
-<p>CLIF can express a reference translation of the released OWL profile. Publish a mapping for each supported OWL construct and keep stronger supplemental axioms separate. A generated translation needs independent review before it can support an equivalence claim.</p>
-<p>For an alternate serialization, a verified round trip to the exact OWL graph can reuse a validated translation of that profile. A separate CLIF file supplied by an applicant must correspond to the actual bytes delivered. A claim about a stronger Common Logic theory requires additional evidence.</p>
-<h2>Report the limits</h2><p>Publish the import closure, proof or test artifacts, coverage, counterexamples and unresolved cases. Passing a finite set of examples alone cannot establish unrestricted logical equivalence or conservativity. If a required proof times out, record that claim as unverified.</p></div>
+<p>A translation into Common Logic can use CLIF, the Common Logic Interchange Format. Document how the translation handles each supported OWL construct and datatype. Identify any additional axioms separately. A round trip through JSON-LD can verify preservation of a particular RDF graph. Equivalence to the Common Logic theory requires its own proof.</p>
+<h2>Report the limits</h2>
+<p>Publish all imported ontologies or their exact versions, proofs, test results, counterexamples and unresolved cases. Passing a finite set of examples alone cannot establish unrestricted logical equivalence or conservativity. If a required proof times out, record that claim as unverified.</p></div>
 <div class="jump">{{local('standards','Supporting standards','','txtlink')}}{{source(repo+'/discussions','Discuss the proposal','message-circle')}}</div>
 {% endif %}</div>

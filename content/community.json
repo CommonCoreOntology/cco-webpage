@@ -10,8 +10,8 @@
     {
       "year": 2017,
       "title": "Public release",
-      "description": "CUBRC made CCO openly available under the BSD 3-Clause license. The public repository gave users a place to report problems and propose changes.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/LICENSE"
+      "description": "CUBRC made CCO publicly available under the BSD 3-Clause license.",
+      "url": "https://arxiv.org/pdf/2404.17758#page=1"
     },
     {
       "year": 2022,
@@ -27,7 +27,7 @@
     },
     {
       "year": 2026,
-      "title": "CCO 2.2",
+      "title": "Communication and time",
       "description": "The August release refined communication terms, added temporal relations and expanded automated quality checks.",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.2"
     }
@@ -35,7 +35,7 @@
   "governance": [
     {
       "name": "Governance Board",
-      "description": "The CCO Governance Board sets priorities, oversees development and releases, and decides which extensions receive official recognition. The Board directs technical work and coordinates with other ontology communities.",
+      "description": "The CCO Governance Board oversees development and releases. Under the Board’s direction, the CCO Developer Group coordinates technical work, implements changes and responds to user feedback.",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies#who-oversees-cco-today"
     }
   ],
@@ -210,33 +210,6 @@
     "url": "https://ncor-network.org/docs/events/office-hours",
     "contact": "info@ncornetwork.org"
   },
-  "groups": [
-    {
-      "name": "NCOR CCO Working Group",
-      "description": "Discuss design patterns, alignment with other ontologies and proposals for the shared modules. Contact NCOR for current meeting details.",
-      "url": "mailto:info@ncornetwork.org?subject=CCO%20Working%20Group"
-    },
-    {
-      "name": "CCO Developers Group",
-      "description": "The Developers Group implements changes under the direction of the CCO Governance Board. Contributors can help refine definitions, test changes and maintain release tools.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/contributing.md"
-    },
-    {
-      "name": "IEEE Ontology Standards Working Group",
-      "description": "Follow P3195 on mid-level ontologies and P3195.1 on CCO. The project record explains how to join the standards development process.",
-      "url": "https://standards.ieee.org/ieee/3195.1/11026/"
-    },
-    {
-      "name": "NCOR Ontology 101",
-      "description": "A forum for newcomers to practice ontology modeling and discuss technical questions.",
-      "url": "https://ncor-network.org/docs/events/ontology-101"
-    },
-    {
-      "name": "Working group minutes",
-      "description": "Read the archived meeting summaries from the earlier CCO website.",
-      "url": "https://github.com/CommonCoreOntology/cco-webpage/blob/61a7d292584f3df17b85fd7869dc5db51beb1948/docs/working-groups.md#minutes"
-    }
-  ],
   "contact": [
     {
       "name": "Ask a modeling question",
@@ -244,14 +217,19 @@
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/discussions"
     },
     {
-      "name": "Report an issue",
+      "name": "Report an ontology issue",
       "description": "Include your CCO version, the identifiers involved and a minimal example that shows the problem.",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/issues"
     },
     {
-      "name": "Propose a change",
-      "description": "Read the contribution guide before opening a pull request against the development branch.",
+      "name": "Propose an ontology change",
+      "description": "Start with an issue. Create a branch for that issue from the develop branch. Target develop in your pull request and address any failed checks. Only lead developers can accept pull requests.",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/contributing.md"
+    },
+    {
+      "name": "Suggest a website correction",
+      "description": "Link to the page and identify the text, example or download that needs attention.",
+      "url": "https://github.com/CommonCoreOntology/cco-webpage/issues"
     }
   ],
   "faq": [
@@ -267,17 +245,17 @@
     },
     {
       "question": "Which release should I use?",
-      "answer": "For a new project, start with a published release and record its tag. For an existing project, compare the release notes with the terms and relations you use. Test your imports, queries and expected inferences before switching versions.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases"
+      "answer": "Choose a published release and record its tag. Before upgrading, check the project’s migration guidance and release notes. Test your imports, queries and expected inferences against the new version.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies"
     },
     {
       "question": "Should I use the merged file or individual modules?",
-      "answer": "Open the merged file for a first look in an ontology editor. Use the modules when your project needs particular imports or you want to trace where a term is defined. Resolve dependencies from the same release.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/latest"
+      "answer": "Choose the merged file for all eleven modules and BFO 2020 Core in one file. If you use individual modules, match each CCO import identifier to its local file from the same release. Resolve the BFO import separately and record which files you used.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies#contributing"
     },
     {
       "question": "How do I suggest a new term?",
-      "answer": "Search the vocabulary and existing issues first. If the meaning is missing, describe the proposed term, give a definition and an example, and explain where it belongs. A term specific to one field may fit better in a domain extension.",
+      "answer": "Search the vocabulary and existing issues first. Open an issue naming the target module and explain why existing terms fall short. Where possible, suggest a label, definition, source, parent class and example. A term specific to one field may fit better in a domain extension.",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/Instructions%20for%20Creating%20a%20New%20Term%20Request.md"
     },
     {
@@ -287,7 +265,7 @@
     },
     {
       "question": "Who maintains CCO?",
-      "answer": "CUBRC began the project in 2010. The CCO Governance Board directs development and oversees releases. Community members can participate through public discussions, issues and pull requests.",
+      "answer": "The CCO Governance Board oversees development and releases. Under the Board’s direction, the CCO Developer Group coordinates technical work, implements changes and responds to user feedback. Contributors can raise issues, join discussions and propose changes.",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies#who-oversees-cco-today"
     },
     {
@@ -297,8 +275,8 @@
     },
     {
       "question": "Does citing a CCO term make an ontology an official extension?",
-      "answer": "Reusing a term establishes a connection to CCO. Official recognition requires a separate governance decision. When describing reuse, identify the release, imported modules and mappings you rely on.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies#what-is-cco"
+      "answer": "No. Reusing a term does not establish endorsement. The linked candidate instructions describe the review branch and the required quality checks. For formal recognition, look for a decision by the CCO Governance Board.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/candidates/README.md"
     }
   ],
   "learn": [
@@ -383,6 +361,12 @@
       "url": "https://www.youtube.com/watch?v=sZtLctB6UBk",
       "duration": "4h 33m",
       "videoId": "sZtLctB6UBk"
+    },
+    {
+      "title": "NCOR Ontology 101",
+      "description": "A forum for newcomers to practice ontology modeling and discuss technical questions.",
+      "url": "https://ncor-network.org/docs/events/ontology-101",
+      "type": "Forum"
     }
   ]
 }

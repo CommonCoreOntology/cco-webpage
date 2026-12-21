@@ -4,8 +4,6 @@ const records=window.CCO_TERMS,archive=window.CCO_HISTORY;
 const byId=new Map([...records,...archive.archive].map(t=>[t.id,t]));
 const search=$('term-q'),mod=$('term-module'),kind=$('term-kind'),old=$('oldterms'),list=$('terms-list'),detail=$('term');
 const params=()=>new URLSearchParams(location.search);
-const norm=x=>String(x).normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').trim();
-for(let t of records)t.search=norm([t.iri,t.name,...t.alt,...t.preferred||[]].join(' '));
 const step=32;
 const cases=$('case-select'),readCases=document.querySelectorAll('[data-read]');
 let shown=[],page=0,selected;
@@ -23,13 +21,22 @@ function choose(t){
  const tags=el('div',null,'labels');
  for(let value of [pick.module,pick.kind,pick.deprecated?'Deprecated':''].filter(Boolean))tags.append(el('span',value,'tag'));
  detail.append(tags,el('h2',pick.name));
- if(pick.module==='Historical')detail.append(el('p','From the former CCO directory. This entry is outside the current core index. Its historical label and definition may have changed.','alert'));
+ if(pick.module==='Historical'){
+  const note=el('p','From the former CCO directory. This entry is outside the current CCO and BFO index.','alert');
+  if(pick.iri==='http://www.opengis.net/ont/geosparql#asWKT'){
+   const source=el('a','Geospatial module declaration');
+   source.href='https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-merged/CommonCoreOntologiesMerged.ttl#L2517-L2525';
+   note.append(' CCO uses the GeoSPARQL identifier for this property in the linked ',source,'.')
+  }else note.append(' Its historical label and definition may have changed.');
+  detail.append(note)
+ }
  if(pick.deprecated)detail.append(el('p','This term was marked as deprecated in the indexed release. Avoid using it in new models.','alert'));
- const strip=el('div',null,'iristrip'),code=el('code',pick.iri),copy=el('button','Copy IRI','reset');copy.type='button';
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(pick.iri);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy IRI',1800)}
+ const strip=el('div',null,'iristrip'),code=el('code',pick.iri),copy=el('button','Copy identifier','reset');copy.type='button';
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(pick.iri);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy identifier',1800)}
  catch{const range=document.createRange();range.selectNodeContents(code);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected'}};
  strip.append(code,copy);detail.append(strip);
- detail.append(el('p',pick.definition||'No English definition is recorded for this entry.','definition'));
+ const missing=pick.module==='Historical'?'No definition was recorded in the earlier directory.':'No English definition is listed here. Check the release source for further details.';
+ detail.append(el('p',pick.definition||missing,'definition'));
  function group(label,items,links=false){
   if(!items?.length)return;
   const section=el('div',null,'relation');section.append(el('h3',label));const block=el('div',null,links?'labels':'textnotes');
@@ -39,9 +46,14 @@ function choose(t){
   }
   section.append(block);detail.append(section)
  }
+ group('Unit symbol',pick.symbols);
+ group('Acronyms',pick.acronyms);
  group('Also known as',[...new Set([...(pick.alt||[]),...(pick.preferred||[])])].filter(n=>n!==pick.name));
  group(pick.kind==='Named individual'?'Instance of':pick.kind==='Class'?'Subclass of':'Subproperty of',pick.parents,true);
- for(const [k,heading] of [['domain','Domain'],['range','Range'],['inverse','Inverse relation'],['datatypes','Data types']])group(heading,pick[k],true);
+ for(const [k,heading] of [['domain','Domain'],['range','Range'],['inverse','Inverse relation'],['datatypes','Data types']]){
+  group(heading,pick[k],true);
+  if(pick.complex?.includes(k))group(heading,['The '+k+' uses a complex OWL expression. See the release source for the full axiom.']);
+ }
  const children=records.filter(a=>a.parents.includes(pick.id)&&(old.checked||!a.deprecated));
  for(const [label,values] of [['Direct subclasses',children.filter(t=>t.kind==='Class')],['Subproperties',children.filter(t=>t.kind.endsWith('property'))],['Named individuals',children.filter(t=>t.kind==='Named individual')]])group(label,values.map(t=>t.id),true);
  group('Examples',pick.examples);group('Notes',pick.notes);
@@ -63,12 +75,10 @@ function draw(){
  list.scrollTop=0;
 }
 function filter(){
- const value=norm(search.value),words=value.split(/\s+/);
  const ids=cases.selectedOptions[0]?.dataset.terms?.split(' ');
  for (let a of readCases)a.hidden=cases.value!==a.dataset.read;
- shown=records.filter(t=>(!ids||ids.includes(t.id))&&(mod.value==='all'||(mod.value?t.module===mod.value:t.module!=='BFO'))&&(!kind.value||t.kind===kind.value)&&(old.checked||!t.deprecated)&&words.every(v=>t.search.includes(v)));
- function rank(t){const name=norm(t.name);return name===value||norm(t.id)===value?0:name.startsWith(value)?1:2}
- if(value)shown.sort((a,b)=>rank(a)-rank(b))
+ const filtered=records.filter(t=>(!ids||ids.includes(t.id))&&(mod.value==='all'||(mod.value?t.module===mod.value:t.module!=='BFO'))&&(!kind.value||t.kind===kind.value)&&(old.checked||!t.deprecated));
+ shown=window.CCO_searchTerms(filtered,search.value)
 }
 function restore(){
  const query=params();cases.value=query.get('case')||'';if(cases.selectedIndex<0)cases.value='';search.value=query.get('q')||'';mod.value=query.get('module')||(cases.value?'all':'');kind.value=query.get('kind')||'';old.checked=query.has('old');

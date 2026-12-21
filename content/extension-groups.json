@@ -1,13 +1,13 @@
 [
   {
     "id": "vetted",
-    "label": "Vetted",
-    "status": "Vetted repository extension",
-    "title": "Vetted repository extensions",
+    "label": "Repository",
+    "status": "Repository extension",
+    "title": "Repository extensions",
     "release": "2.2",
-    "description": "These three extensions appear in the 2.2 repository. Project names link to the independent development repositories. The evidence links preserve the 2.2 sources. Only MRO was a separate release download.",
+    "description": "These extensions appear in the cited release. The project names link to their development repositories.",
     "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/README.md",
-    "sourceLabel": "CCO 2.2 extension list"
+    "sourceLabel": "Extension list"
   },
   {
     "id": "candidates",
@@ -15,16 +15,16 @@
     "status": "Candidate extension",
     "title": "Candidate extensions",
     "release": "2.2",
-    "description": "These projects appear in the CCO 2.2 candidate directory. Their listing records the status of that release. Vetting and release packaging require separate decisions.",
+    "description": "These projects appear as candidates in the cited release. Check each project’s records for later decisions.",
     "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/candidates/README.md",
-    "sourceLabel": "Candidate criteria"
+    "sourceLabel": "Candidate instructions"
   },
   {
     "id": "community",
     "label": "Community",
     "status": "Community extension",
     "title": "Community extensions",
-    "description": "The authors describe an extension of CCO, or the ontology introduces domain classes or relations that specialize CCO terms. Community extensions have no official recognition through this listing."
+    "description": "The authors describe an extension of CCO, or the ontology defines domain classes or relations that specialize CCO terms."
   },
   {
     "id": "uses",
