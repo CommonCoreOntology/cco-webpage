@@ -1,0 +1,72 @@
+version: 0.3.1
+source: CCO v2.2 merged graph and its BFO vocabulary. Draft vocabulary is marked as example.
+families:
+- id: measurement
+  title: Measurement
+  start: M1
+  description: Connect a result to a measured quality and its bearer. Add a report, number, unit or QUDT link.
+  icon: ruler
+- id: space
+  title: Geospatial
+  start: S1
+  description: Identify what a location record locates and the reference system used to interpret it.
+  icon: pin
+- id: information
+  title: Information & roles
+  start: P1
+  description: See how running an algorithm can realize the role of a human operator.
+  icon: flow
+- id: grounding
+  title: Grounding realizables
+  start: R1
+  description: Explore how a quality helps explain why a bearer has a disposition.
+  icon: layers
+prefixes:
+  ex: https://example.org/cco-pattern-demo/
+  m: https://example.org/cco-measure/
+  g: https://example.org/cco-geospatial/3/
+  gr: https://example.org/cco/realizables/
+  bridge: https://example.org/cco-measure/bridge/
+  cco: https://www.commoncoreontologies.org/
+  bfo: http://purl.obolibrary.org/obo/BFO_
+  unit: http://qudt.org/vocab/unit/
+  xsd: http://www.w3.org/2001/XMLSchema#
+terms:
+  bfo:0000015: ["process", "BFO", "class"]
+  bfo:0000016: ["disposition", "BFO", "class"]
+  bfo:0000019: ["quality", "BFO", "class"]
+  bfo:0000023: ["role", "BFO", "class"]
+  bfo:0000031: ["generically dependent continuant", "BFO", "class"]
+  bfo:0000040: ["material entity", "BFO", "class"]
+  bfo:0000055: ["realizes", "BFO", "relation"]
+  bfo:0000057: ["has participant", "BFO", "relation"]
+  bfo:0000058: ["is concretized by", "BFO", "relation"]
+  bfo:0000197: ["inheres in", "BFO", "relation"]
+  bridge:unitCode: ["QUDT lookup", "Example", "relation"]
+  cco:ont00000275: ["Spatial Reference System", "CCO", "class"]
+  cco:ont00000653: ["Algorithm", "CCO", "class"]
+  cco:ont00001163: ["Measurement Information Content Entity", "CCO", "class"]
+  cco:ont00001262: ["Person", "CCO", "class"]
+  cco:ont00001478: ["Angstrom Measurement Unit", "CCO", "instance"]
+  cco:ont00001983: ["is a ratio measurement of", "CCO", "relation"]
+  ex:algorithm: ["Selected algorithm", "Example", "instance"]
+  ex:crystal: ["Crystal", "Example", "instance"]
+  ex:disposition: ["Disposition to dissolve", "Example", "instance"]
+  ex:execution: ["Execution", "Example", "instance"]
+  ex:location: ["Location record", "Example", "instance"]
+  ex:report: ["Value report", "Example", "instance"]
+  ex:result: ["Measurement result", "Example", "instance"]
+  ex:operator: ["Operator", "Example", "instance"]
+  ex:role: ["Operator role", "Example", "instance"]
+  ex:structure: ["Lattice structure", "Example", "instance"]
+  ex:system: ["Lab system", "Example", "instance"]
+  g:SpatialLocationInformation: ["Spatial location ICE", "Example", "class"]
+  g:specifiesLocationOf: ["specifies spatial location of", "Example", "relation"]
+  g:usesSpatialReferenceSystem: ["uses spatial reference system for interpretation", "Example", "relation"]
+  gr:hasQualitativeGround: ["has qualitative ground", "Example", "relation"]
+  m:DecimalValueReport: ["Decimal value report", "Example", "class"]
+  m:MeasurementValueReport: ["Measurement value report", "Example", "class"]
+  m:reportedDecimal: ["reported decimal", "Example", "relation"]
+  m:reportedIn: ["reported in", "Example", "relation"]
+  m:reportsValueOf: ["reports value of", "Example", "relation"]
+  unit:ANGSTROM: ["unit:ANGSTROM", "QUDT", "instance"]

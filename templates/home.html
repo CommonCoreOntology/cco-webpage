@@ -1,0 +1,80 @@
+{% from 'scene.html' import picture with context %}
+<div class="field-home">
+<section class="cover" aria-labelledby="site-title">
+ <div class="wrap cover-copy">
+  <div class="imprint"><i></i>Release {{current.version}} <span>/</span> {{mods|length}} modules</div>
+  <h1 id="site-title">Common Core<br>Ontologies</h1>
+  <p>CCO is a suite of mid-level ontologies extending Basic Formal Ontology. It provides shared terms for people, places, artifacts, events and information.</p>
+  <div class="cover-actions"><a class="field-button" href="{{url('classes-and-relations')}}">Browse {{total}} terms</a><a href="{{url('get-started')}}">Get started</a></div>
+ </div>
+ <div class="photo-strip" role="group" aria-label="Illustrated examples">
+ {% for c in featured %}
+  <div class="scene-container" data-photo="{{c.key}}" {% if not loop.first %}inert{% endif %}>{{picture(c)}}</div>
+ {% endfor %}
+ </div>
+</section>
+<section aria-labelledby="cases-title">
+ <div class="field-slate"><div class="wrap choice-bar">
+  <h2 id="cases-title">CCO in practice</h2>
+  <nav aria-label="Choose an example">{% for c in featured %}<a href="{{url(c.key)}}" data-choice="{{c.key}}" {% if loop.first %}aria-current="true"{% endif %}>{{c.title}}</a>{% endfor %}</nav>
+ </div></div>
+ <div class="case-abstract" aria-live="polite">{% for c in featured %}
+  <div class="wrap overview" data-case="{{c.key}}" {% if not loop.first %}hidden{% endif %}>
+   <h3>{{c.question}}</h3>
+   <p>{{c.teaser}}</p>
+   <a class="case-open" href="{{url(c.key)}}" aria-label="View {{c.title|lower}} example">View example</a>
+  </div>
+ {% endfor %}</div>
+</section>
+<section class="voyage" id="modules" aria-label="Eleven CCO modules in practice">
+ <div class="wrap voyage-layout">
+  <div class="port-view">
+   <label class="story-picker" hidden>
+    <select aria-label="Choose a module story" data-story-choice>
+     {% for c in featured %}<option value="{{c.key}}">{{c.title}}</option>{% endfor %}
+    </select>
+   </label>
+   {% for c in featured %}
+   {% set story=stories[c.key] %}
+   <div data-case="{{c.key}}" data-story="{{c.key}}" {% if not loop.first %}hidden{% endif %}>
+    <h2 id="story-{{c.key}}">{{story.title}},<br>eleven modules</h2>
+    <p>{{story.intro}}</p>
+    {% include story.illustration %}
+   </div>
+   {% endfor %}
+   <a class="case-open" href="{{url('explore')}}">Explore all modules</a>
+  </div>
+  {% for c in featured %}
+  <ol class="voyage-rows" data-case="{{c.key}}" aria-labelledby="story-{{c.key}}" {% if not loop.first %}hidden{% endif %}>
+   {% for module,term_id,before,phrase,after in stories[c.key].rows %}
+   <li>
+    <h3><a href="{{url('classes-and-relations')}}?module={{urlquote(module)}}"><span>{{module}}</span><small>{{counts[module]}} terms</small></a></h3>
+    <p>{{before}}<a href="{{url('classes-and-relations')}}#{{term_id}}" title="{{term_map[term_id].name}}" aria-label="{{phrase}} · Look up {{term_map[term_id].name}}">{{phrase}}</a>{{after}}</p>
+   </li>
+   {% endfor %}
+  </ol>
+  {% endfor %}
+ </div>
+</section>
+<section class="orbit-feature" aria-labelledby="orbit-title">
+ {% set satellite=cases|selectattr('key','equalto','orbital')|first %}
+ <img src="{{root}}assets/art/space.webp" width="1983" height="793" alt="{{satellite.alt}}">
+ <div class="wrap">
+  <div class="imprint"><i></i>Satellite sensing</div>
+  <h2 id="orbit-title">Which instrument<br>collected the data?</h2>
+  <p>A collection log names the satellite. Instrument telemetry tells us which sensor was operating.</p>
+  <a class="case-open" href="{{url('orbital')}}">View satellite example</a>
+ </div>
+</section>
+<section class="wrap project-chapter" aria-labelledby="extensions-title">
+ <div class="extension-intro">
+  <h2 id="extensions-title">Community<br>extensions</h2>
+  <p>These independent projects extend CCO with terms specific to their fields.</p>
+  <a class="case-open" href="{{url('extensions')}}">Full project directory</a>
+ </div>
+ <ul>{% for field,key in featured_extensions %}
+  <li><a href="{{url('extensions')}}#project-{{key}}"><span>{{field}}</span><strong>{{projects[key].name}}</strong></a></li>
+ {% endfor %}</ul>
+</section>
+<aside class="wrap dispatch"><a href="{{url('review')}}">CCO 3.0 community review</a><span class="review-date">Comments due December 29, 2026 at noon ET</span></aside>
+</div>

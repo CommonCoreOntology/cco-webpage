@@ -1,0 +1,380 @@
+[
+  {
+    "name": "Additive Manufacturing Common Data Model mapping",
+    "description": "Maps manufacturing data to CCO information entities and includes a domain ontology for additive manufacturing.",
+    "category": "Mappings",
+    "url": "https://github.com/BuffaloMfgWorks/AM-CDM-Ontology-Map",
+    "source": "https://github.com/BuffaloMfgWorks/AM-CDM-Ontology-Map",
+    "key": "additive-manufacturing-common-data-model-mapping",
+    "project": "am-cdm"
+  },
+  {
+    "name": "Battery Electric Vehicle Charging Infrastructure Ontology",
+    "description": "Reuses the CCO Facility Ontology to relate charging facilities to parking spaces and areas.",
+    "category": "Energy",
+    "url": "https://ceur-ws.org/Vol-3882/emsusto-1.pdf",
+    "source": "https://ceur-ws.org/Vol-3882/emsusto-1.pdf",
+    "key": "battery-electric-vehicle-charging-infrastructure-ontology",
+    "project": "charging-infrastructure"
+  },
+  {
+    "name": "Cognitive Process Ontology",
+    "description": "Combines terms from CCO and other BFO-based ontologies to model cognitive processes in intelligence analysis.",
+    "category": "Cognition",
+    "url": "https://github.com/CommonCoreOntology/CognitiveProcessOntology",
+    "source": "https://github.com/CommonCoreOntology/CognitiveProcessOntology/blob/7dac43d038c97bb3782ddabd04ebefdc6420e5cf/cpo.ttl",
+    "key": "cognitive-process-ontology",
+    "project": "cognitive-processes"
+  },
+  {
+    "name": "Common Core Space Domain Ontologies",
+    "description": "Builds on CCO to describe space objects, their locations and satellite activities.",
+    "category": "Aerospace",
+    "url": "https://philarchive.org/rec/COXTSD-2",
+    "source": "https://www.nist.gov/system/files/documents/2021/10/14/nist-ai-rfi-cubrc_inc_004.pdf#page=26",
+    "key": "common-core-space-domain-ontologies",
+    "project": "space-domain"
+  },
+  {
+    "name": "Common Core–Based Cyber Ontology (C3O)",
+    "description": "Uses CCO to describe cyber activity alongside events in other domains.",
+    "category": "Cybersecurity",
+    "url": "https://doi.org/10.1117/12.2307719",
+    "source": "https://philarchive.org/archive/COXTSD-2#page=9",
+    "key": "common-core-based-cyber-ontology-c3o",
+    "project": "c3o"
+  },
+  {
+    "name": "Critical Minerals Ontology",
+    "description": "Models critical mineral systems for knowledge-based queries using BFO, CCO and the Relation Ontology.",
+    "category": "Earth science",
+    "url": "https://github.com/adavarpa/CMO-Critical-Minerals-Ontology-",
+    "source": "https://github.com/adavarpa/CMO-Critical-Minerals-Ontology-/blob/d53946bb26f6af5b891f73493568732fcfdb1ecb/CMO.owl#L11526-L11537",
+    "key": "critical-minerals-ontology",
+    "project": "cmo"
+  },
+  {
+    "name": "Digital Engineering Framework for Integration and Interoperability (DEFII)",
+    "description": "Uses CCO as a source of shared terms in digital engineering models built on BFO.",
+    "category": "Systems engineering",
+    "url": "https://de-knowledgebase.sercuarc.org/DEFII.html",
+    "source": "https://de-knowledgebase.sercuarc.org/CCO.html",
+    "key": "digital-engineering-framework-for-integration-and-interoperability-defii",
+    "project": "defii"
+  },
+  {
+    "name": "Digital twin design pattern",
+    "description": "Develops definitions and a design pattern for digital twins using the CCO framework.",
+    "category": "Systems engineering",
+    "url": "https://ceur-ws.org/Vol-3882/fomi-4.pdf",
+    "source": "https://ceur-ws.org/Vol-3882/fomi-4.pdf",
+    "key": "digital-twin-design-pattern",
+    "project": "digital-twin"
+  },
+  {
+    "name": "GC Data Ecosystem Ontology",
+    "description": "Models government data, including measurements and governmental agencies.",
+    "category": "Government",
+    "url": "https://github.com/KrishnaUdaiwal/gcde_ontology",
+    "source": "https://github.com/KrishnaUdaiwal/gcde_ontology/blob/4faa8c9d0e72bcf70afd785ca00728a4fd91c528/src/ontology/gcde-edit.owl#L137-L148",
+    "key": "gc-data-ecosystem-ontology",
+    "project": "gcde"
+  },
+  {
+    "name": "Geoscience Knowledgebase (GeoKB)",
+    "description": "An exploratory notebook examines how selected CCO terms can help organize geoscience knowledge.",
+    "category": "Earth science",
+    "url": "https://github.com/skybristol/geokb",
+    "source": "https://github.com/skybristol/geokb/blob/7d42a9b155fc0bf7f611e01b7c232cdfa00acdbf/harvesters/CCO.ipynb",
+    "key": "geoscience-knowledgebase-geokb",
+    "project": "geokb"
+  },
+  {
+    "name": "Ground vehicle simulation ontology suite",
+    "description": "Extends BFO and CCO to share ground vehicle simulation models and data.",
+    "category": "Systems engineering",
+    "url": "https://open.clemson.edu/all_theses/3914/",
+    "source": "https://open.clemson.edu/all_theses/3914/",
+    "key": "ground-vehicle-simulation-ontology-suite",
+    "project": "gvsmo"
+  },
+  {
+    "name": "Joint Doctrine Ontology",
+    "description": "Extends CCO to represent military doctrine and its relationship to acquisition knowledge.",
+    "category": "Government",
+    "url": "https://www.cto.mil/wp-content/uploads/2023/06/SERC-WRT-1058-2023.pdf#page=105",
+    "source": "https://www.cto.mil/wp-content/uploads/2023/06/SERC-WRT-1058-2023.pdf#page=105",
+    "key": "joint-doctrine-ontology",
+    "project": "joint-doctrine"
+  },
+  {
+    "name": "Maintenance strategy selection and predictive maintenance (OMSSA and OPMAD)",
+    "description": "Models the selection of maintenance strategies and the design of predictive maintenance systems.",
+    "category": "Manufacturing",
+    "url": "https://link.springer.com/article/10.1007/s10845-021-01855-3",
+    "source": "https://depozit.isae.fr/theses/2022/2022_Montonero_Jimenez_Juan_Jose.pdf#page=95",
+    "key": "maintenance-strategy-selection-and-assessment-omssa",
+    "project": "omssa"
+  },
+  {
+    "name": "Mat-O-Lab Brinell Test Ontology",
+    "description": "Models Brinell hardness testing as part of the Materials Open Lab project.",
+    "category": "Materials science",
+    "url": "https://matportal.org/ontologies/MOL_BRINELL",
+    "source": "https://matportal.org/ontologies/MOL_BRINELL",
+    "key": "mol-brinell",
+    "project": "mol-brinell"
+  },
+  {
+    "name": "Materials Data Science Ontology",
+    "description": "Describes materials, experiments and tools in materials data science.",
+    "category": "Materials science",
+    "url": "https://cwrusdle.bitbucket.io/",
+    "source": "https://github.com/cwru-sdle/CEMENTO/blob/4a5ab4f72df278c628d662d24a4ad8ee08588b7c/cemento/data/references/mds_onto.ttl#L970-L977",
+    "key": "mds-onto",
+    "project": "mds-onto"
+  },
+  {
+    "name": "Materials Science and Engineering Ontology example",
+    "description": "Describes a materials measurement in a worked example using CCO relations.",
+    "category": "Materials science",
+    "url": "https://matportal.org/ontologies/MSEO",
+    "source": "https://github.com/Mat-O-Lab/MSEO/blob/059141b5289b4517fd03e5d354ee68786fbb41a1/methods/PrecipitateGeometryMeasurement.drawio.ttl#L99-L104",
+    "key": "materials-science-and-engineering-ontology-mseo",
+    "project": "mseo"
+  },
+  {
+    "name": "Mechanical Testing Ontology (MTO 2.x)",
+    "description": "The 2.x series used BFO, CCO and MSEO to model mechanical testing. Later versions changed foundations.",
+    "category": "Materials science",
+    "url": "https://matportal.org/ontologies/MTO",
+    "source": "https://github.com/HosseinBeygiNasrabadi/Mechanical-Testing-Ontology/blob/48468c312795c7aea93be5a65727b0ecbded1853/MTO2.1.6.ttl#L170-L174",
+    "key": "mechanical-testing-ontology-mto-2-x",
+    "project": "mto-2-x"
+  },
+  {
+    "name": "Military Ranks Ontology",
+    "description": "Extends CCO to describe military ranks, rank assignments and promotion processes.",
+    "category": "Government",
+    "url": "https://github.com/PhiBabs935/Military-Ranks-Ontology",
+    "source": "https://github.com/PhiBabs935/Military-Ranks-Ontology",
+    "key": "military-ranks-ontology",
+    "project": "military-ranks"
+  },
+  {
+    "name": "Modular Environmental Monitoring Ontology (MEMOn)",
+    "description": "Connects observation and sensing data across environmental monitoring systems.",
+    "category": "Environment",
+    "url": "https://github.com/MEMOntology/memon",
+    "source": "https://github.com/MEMOntology/memon/blob/ef80454a07222f97ae9983f6c9d15096eb16a875/src/MEMon.owl#L587-L605",
+    "key": "modular-environmental-monitoring-ontology-memon",
+    "project": "memon"
+  },
+  {
+    "name": "MSDL and the Industry Skills and Professions Ontology (ISPO)",
+    "description": "Combines the CCO Agent Ontology with an industry vocabulary for occupations and skills in manufacturing.",
+    "category": "Manufacturing",
+    "url": "https://link.springer.com/chapter/10.1007/978-3-319-99707-0_40",
+    "source": "https://link.springer.com/chapter/10.1007/978-3-319-99707-0_40",
+    "key": "industry-skills-and-professions-ontology-ispo",
+    "project": "ispo"
+  },
+  {
+    "name": "My Data Ontology",
+    "description": "Extends CCO to represent personal data from multiple sources in a shared format.",
+    "category": "Personal data",
+    "url": "https://github.com/I-AM-project/my-data-ontology",
+    "source": "https://github.com/I-AM-project/my-data-ontology",
+    "key": "my-data-ontology",
+    "project": "mdo"
+  },
+  {
+    "name": "Ontology of Commercial Exchange (OCE)",
+    "description": "Proposes definitions for buying, selling and related exchanges using CCO terms.",
+    "category": "Commerce",
+    "url": "https://ceur-ws.org/Vol-2969/paper75-SoLEE.pdf",
+    "source": "https://ceur-ws.org/Vol-2969/paper75-SoLEE.pdf",
+    "key": "ontology-of-commercial-exchange-oce",
+    "project": "oce"
+  },
+  {
+    "name": "Ontology of Plays for Autonomous Teaming and Collaboration (OPTaC)",
+    "description": "Extends CCO to describe roles and coordinated actions in teams of uncrewed aircraft.",
+    "category": "Aerospace",
+    "url": "https://ceur-ws.org/Vol-3050/Paper1.pdf",
+    "source": "https://ceur-ws.org/Vol-3050/Paper1.pdf",
+    "key": "ontology-of-plays-for-autonomous-teaming-and-collaboration-optac",
+    "project": "optac"
+  },
+  {
+    "name": "Operational Environment Ontology",
+    "description": "Uses CCO modules to model elements of an operational environment.",
+    "category": "Government",
+    "url": "https://github.com/TRADOC-G2/oe-ontology",
+    "source": "https://github.com/TRADOC-G2/oe-ontology",
+    "key": "operational-environment-ontology",
+    "project": "oe"
+  },
+  {
+    "name": "Orbital Verification Ontology Stack",
+    "description": "Combines BFO and CCO in an Ontological Modeling Language implementation for orbital analysis and spacecraft requirements.",
+    "category": "Aerospace",
+    "url": "https://experts.arizona.edu/en/publications/spacecraft-test-and-evaluation-using-semantic-web-technologies/",
+    "source": "https://doi.org/10.2514/6.2024-0483",
+    "key": "orbital-verification-ontology-stack",
+    "project": "orbital-verification"
+  },
+  {
+    "name": "Pizza Manufacturing Ontology",
+    "description": "A teaching project for pizza manufacturing that imports an earlier CCO release.",
+    "category": "Education",
+    "url": "https://github.com/TrustedAI-KG-NLP/cco-pizza",
+    "source": "https://github.com/TrustedAI-KG-NLP/cco-pizza/blob/6a110315a8df6ab56486ec96ac8d03cee6bd0483/src/ontology/pizza-edit.ttl#L12-L22",
+    "key": "pizza-manufacturing-ontology",
+    "project": "pizza"
+  },
+  {
+    "name": "POLARISCO",
+    "description": "Extends BFO and CCO to help different organizations exchange information during emergency response.",
+    "category": "Emergency management",
+    "url": "https://github.com/LindaElmhadhbi/POLARISCO",
+    "source": "https://github.com/LindaElmhadhbi/POLARISCO#readme",
+    "key": "polarisco",
+    "project": "polarisco"
+  },
+  {
+    "name": "Product Life Cycle Ontologies",
+    "description": "The Coordinated Holistic Alignment of Manufacturing Processes project modeled products over their life cycles.",
+    "category": "Manufacturing",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-21.pdf#page=36",
+    "source": "https://github.com/NCOR-US/CHAMP/blob/de1bb06fb08a984ccc13a6f65be0091b4ad63805/README.md#L1-L32",
+    "key": "product-life-cycle-ontologies",
+    "project": "champ"
+  },
+  {
+    "name": "PROV-O to CCO mapping",
+    "description": "Provides explicit mappings between W3C PROV-O and CCO for provenance modeling.",
+    "category": "Mappings",
+    "url": "https://github.com/NCOR-Organization/PROV-to-BFO/blob/0ebed419d2584e4ea7a0dcecd93aeb17caafe11a/prov-cco-directmappings.ttl",
+    "source": "https://github.com/NCOR-Organization/PROV-to-BFO/blob/0ebed419d2584e4ea7a0dcecd93aeb17caafe11a/prov-cco-directmappings.ttl",
+    "key": "prov-o-to-cco-mapping",
+    "project": "prov-cco"
+  },
+  {
+    "name": "Rapid Customization for Event Extraction",
+    "description": "Uses the CCO Event Ontology as a source of event types for an extraction experiment.",
+    "category": "Language technology",
+    "url": "https://arxiv.org/abs/1809.07783",
+    "source": "https://arxiv.org/abs/1809.07783",
+    "key": "rapid-customization-for-event-extraction",
+    "project": "event-extraction"
+  },
+  {
+    "name": "Rare-earth elements mineral system ontology (ree-ont)",
+    "description": "Extends BFO and CCO to model interactions in rare-earth mineral systems.",
+    "category": "Earth science",
+    "url": "https://pubs.geoscienceworld.org/gsa/books/edited-volume/2377/chapter-abstract/135416298/Ontology-of-the-complex-rare-earth-elements",
+    "source": "https://doi.org/10.1130/2022.2558(03)",
+    "key": "rare-earth-elements-mineral-system-ontology-ree-ont",
+    "project": "ree-ont"
+  },
+  {
+    "name": "Regulatory Basis for Informed Consent (RUBRIC)",
+    "description": "Models research permissions, obligations and the regulatory basis of consent.",
+    "category": "Health",
+    "url": "https://github.com/RUBRIC-ontology/RUBRIC",
+    "source": "https://github.com/RUBRIC-ontology/RUBRIC/blob/bca1d76f77edc9c8f0b769377b3a4847171b7fdf/rubric.owl#L10077-L10083",
+    "key": "regulatory-basis-for-informed-consent-rubric",
+    "project": "rubric"
+  },
+  {
+    "name": "ROXANA 1.0",
+    "description": "Version 1.0 imports CCO modules to model manufacturing processes that depend on human expertise.",
+    "category": "Manufacturing",
+    "url": "https://github.com/pfaffmanja/ROXANA-ontology",
+    "source": "https://github.com/pfaffmanja/ROXANA-ontology",
+    "key": "roxana-1-0",
+    "project": "roxana"
+  },
+  {
+    "name": "Semantic contextualization of indicators",
+    "description": "Connects the ISO/IEC 11179 metadata registry model to CCO to describe the context of indicators.",
+    "category": "Data integration",
+    "url": "https://data.jrc.ec.europa.eu/dataset/9020fc7c-7466-4bfc-8eb4-36f3a32b9049",
+    "source": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2024.1463989/full",
+    "key": "semantic-contextualization-of-indicators",
+    "project": "solicit"
+  },
+  {
+    "name": "Bayesian Verification Ontology Stack",
+    "description": "Connects spacecraft architecture with Bayesian networks to plan verification activities.",
+    "category": "Aerospace",
+    "url": "https://ieeexplore.ieee.org/abstract/document/10521072",
+    "source": "https://experts.arizona.edu/en/publications/a-semantic-approach-to-spacecraft-verification-planning-using-bay/",
+    "key": "spacecraft-verification-with-bayesian-networks",
+    "project": "spacecraft-bayes"
+  },
+  {
+    "name": "Sustainable Development and Climate (SDC) Ontology",
+    "description": "Extends CCO classes and relations to connect development indicators with climate information.",
+    "category": "Environment",
+    "url": "https://link.springer.com/article/10.1007/s12145-023-00941-9",
+    "source": "https://link.springer.com/article/10.1007/s12145-023-00941-9",
+    "key": "sustainable-development-and-climate-sdc-ontology",
+    "project": "sdc"
+  },
+  {
+    "name": "Towards a Cyber Information Ontology",
+    "description": "Models encoding and copying of information, including the reliability of copies.",
+    "category": "Cybersecurity",
+    "url": "https://github.com/CommonCoreOntology/TowardsACyberInformationOntology",
+    "source": "https://github.com/CommonCoreOntology/TowardsACyberInformationOntology/blob/2ec37e50072da0952811cd1f8ee1233c5050c894/TACIO.ttl",
+    "key": "towards-a-cyber-information-ontology",
+    "project": "tacio"
+  },
+  {
+    "name": "TypeDB and Grakn schema for BFO and CCO",
+    "description": "Ports portions of the CCO Agent, Information Entity and Extended Relation ontologies to Grakn schemas.",
+    "category": "Software",
+    "url": "https://github.com/JonThom/typedb-schema-BFO",
+    "source": "https://github.com/JonThom/typedb-schema-BFO/blob/8af88406ed4bea81fb02ffee358f3db09746892c/src/schema_CCO_AgentOntology.gql",
+    "key": "typedb-and-grakn-schema-for-bfo-and-cco",
+    "project": "typedb"
+  },
+  {
+    "name": "University of Arizona Ontology Stack",
+    "description": "Represents Common Core content in Ontological Modeling Language for systems engineering applications.",
+    "category": "Systems engineering",
+    "url": "https://www.incose.org/resource/towards-a-systems-engineering-ontology-stack/",
+    "source": "https://www.incose.org/wp-content/uploads/2026/01/paper_487.pdf#page=44",
+    "key": "university-of-arizona-ontology-stack",
+    "project": "arizona-stack"
+  },
+  {
+    "name": "User Profile Ontology",
+    "description": "Extends CCO to describe information associated with a person’s user profile.",
+    "category": "Personal data",
+    "url": "https://github.com/geolffrey/UserProfileOntology",
+    "source": "https://github.com/geolffrey/UserProfileOntology",
+    "key": "user-profile-ontology",
+    "project": "user-profile"
+  },
+  {
+    "name": "Virus Infectious Disease Ontology",
+    "description": "The virus ontology extends IDO and reuses selected terms from an earlier CCO vocabulary.",
+    "category": "Health",
+    "url": "https://github.com/infectious-disease-ontology-extensions/VIDO",
+    "source": "https://github.com/infectious-disease-ontology-extensions/VIDO/blob/0296995b9325017c17081679b11c455d888eb02c/src/vido.owl#L3124-L3140",
+    "key": "virus-infectious-disease-ontology",
+    "project": "vido"
+  },
+  {
+    "name": "Wind Turbine Material Analysis Project",
+    "description": "Combines CCO and CHAMP product life cycle ontologies to compare materials for wind turbine blades.",
+    "category": "Energy",
+    "url": "https://github.com/standardgalactic/WindTurbineProject",
+    "source": "https://github.com/standardgalactic/WindTurbineProject",
+    "key": "wind-turbine-material-analysis-project",
+    "project": "wind-materials"
+  }
+]

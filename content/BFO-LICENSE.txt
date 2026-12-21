@@ -1,0 +1,52 @@
+Basic Formal Ontology (BFO 2020)
+
+Source ontology
+http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl
+
+Source used in this index
+https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-imports/bfo-core.ttl
+
+Project
+https://github.com/BFO-ontology/BFO-2020
+
+License
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The website extracts selected English labels, definitions, notes, examples
+and identifiers from the BFO content of the CCO merged release. It formats
+these annotations and named links as a searchable index. Text spacing has
+been normalized. The index omits complex OWL expressions.
+
+The imported BFO file credits these contributors.
+
+Alan Ruttenberg
+Albert Goldfain
+Barry Smith
+Bill Duncan
+Bjoern Peters
+Chris Mungall
+David Osumi-Sutherland
+Fabian Neuhaus
+James A. Overton
+Janna Hastings
+Jie Zheng
+John Beverley
+Jonathan Bona
+Larry Hunter
+Leonard Jacuzzo
+Ludger Jansen
+Mark Jensen
+Mark Ressler
+Mathias Brochhausen
+Mauricio Almeida
+Melanie Courtot
+Neil Otte
+Pierre Grenon
+Randall Dipert
+Robert Rovetto
+Ron Rudnicki
+Stefan Schulz
+Thomas Bittner
+Werner Ceusters
+Yongqun "Oliver" He

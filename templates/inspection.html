@@ -1,0 +1,72 @@
+{# A side view of the vernier caliper. At full travel the jaw faces meet the shaft ends at 85 and 435. #}
+<svg class="port-drawing" viewBox="0 0 640 282" fill="none" aria-hidden="true" focusable="false">
+ <defs>
+  <pattern id="inspection-glass" width="9" height="9" patternUnits="userSpaceOnUse">
+   <path d="M1 1h7v6H1z" fill="#eff0eb" opacity=".64"/>
+  </pattern>
+  <pattern id="inspection-knurl" width="4" height="4" patternUnits="userSpaceOnUse">
+   <path d="M1 0v4" stroke="#171a17" stroke-width="1.6"/>
+  </pattern>
+  <g id="inspection-block">
+   <path d="M0 0h49v27h7v8H-7v-8h7z" fill="#41463f" stroke="#171a17" stroke-width="2"/>
+   <path d="M0 0h49v8H0zM-7 29h63v4H-7z" fill="#171a17"/>
+   <path d="M3 10v15m43-15v15m-53 3h63" stroke="#b3b8ae" stroke-width="1.6"/>
+   <path d="M11 17h27" stroke="#171a17" stroke-width="8" stroke-linecap="round"/>
+   <path d="M11 19h27" stroke="#858b81" stroke-width="2" stroke-linecap="round"/>
+  </g>
+ </defs>
+ <circle cx="372" cy="99" r="65" fill="#ffbd21"/>
+ {# Distant workshop roofs. #}
+ <path d="M0 191l53-13v11l56-15v11l52-14v9h141v-12h111v-9h52l65-21v14l59-20v16l51-17v91H0z" fill="#dcdfd6"/>
+ <path d="M575 172l3-119h11l3 119m11 0 3-91h10l3 91" fill="#b9bfb5"/>
+ <path d="M576 54h15m-14 9h13m14 19h14" stroke="#929a8e" stroke-width="3"/>
+ <path d="M205 219v-35l61-21v18l62-21v18l63-21v17h98v-10l60-17v14l56-16v15l35-11v70z" fill="#b9bfb5"/>
+ <path d="M485 173h149v28H485z" fill="url(#inspection-glass)"/>
+ <path d="M484 218v-29h41v-10h17v8h21v-20h9v46h15v-12h22v-14h31v31z" fill="#80877d"/>
+ <path d="M0 219H640m-632 5h154m201 0h247m-99 5h129" stroke="#777d72" stroke-width="1.5"/>
+ <path d="M0 246h640M29 250h197m39 0h192m-322 6h188m145-5h138m-214 9h118m-463 3h68" stroke="#a2a89e" stroke-width="1.5"/>
+ <path d="M54 245h414" stroke="#222620" stroke-width="2.4"/>
+ <use href="#inspection-block" x="137" y="209"/>
+ <use href="#inspection-block" x="326" y="209"/>
+ {# Turned steel. Each journal has the same parallel highlight, shadow and edge. #}
+ {% for x,w,r in [(85,39,15),(124,10,17),(134,61,20),(195,28,34),(223,13,27),(236,75,24),(311,10,27),(321,61,20),(382,7,15),(389,46,17)] %}
+ <g transform="translate({{x}} 189) scale(1 {{r/20}})">
+  <path d="M0-20h{{w}}v40H0z" fill="#bec3b9"/>
+  <path d="M0-18h{{w}}v5H0zM0 1h{{w}}v8H0z" fill="#83897f"/>
+  <path d="M0-11h{{w}}v6H0zM0-3h{{w}}v1H0z" fill="#fafbf6"/>
+  <path d="M0 8h{{w}}v9H0z" fill="#282c26"/>
+  <path d="M0 12h{{w}}M2-18v33" stroke="#fafbf6" opacity=".5"/>
+  <path d="M0-20h{{w}}v40H0z" stroke="#181b16" stroke-width="1.8"/>
+ </g>
+ {% endfor %}
+ <path d="M128 173v32m72-48v64m18-64v64m98-57v50m70-39v28" stroke="#161914" stroke-width="3"/>
+ <path d="M95 184h18a5 5 0 0 1 0 10H95a5 5 0 0 1 0-10z" fill="#282c26" stroke="#eff0eb"/>
+ <path d="M93 192h22" stroke="#959c90"/>
+ {% for x in range(392,434,5) %}<path d="M{{x}} 172l-3 34" stroke="#1e211c" stroke-width="2"/>{% endfor %}
+ {# Graduated beam and fixed jaw. #}
+ <g stroke="#171a17" stroke-width="2" stroke-linejoin="round">
+  <path d="M65 87h547v34H65z" fill="#f7f8f2"/>
+  <path d="M65 88h546v6H65zm0 30h546v3H65z" fill="#363b34"/>
+  <path d="M109 99h488" stroke="#bfc3ba" stroke-width="1"/>
+  <path d="{% for x in range(95,608,5) %}M{{x}} 118v-{{16 if loop.index0%10==0 else 11 if loop.index0%5==0 else 6}}{% endfor %}" stroke-width="1.5"/>
+  <path d="M85 87V36h4l15 32v19zM35 87h50v48h-5v23l5 7v56h-9l-12-47-29-54z" fill="#1d211c"/>
+  <path d="M41 93h37v36h-5v32l-6 5-26-48z" fill="#676d63" stroke="none"/>
+  <path d="M41 118V93h35m6 76v49m6-173v38" stroke="#d5d8cf" stroke-width="1.5"/>
+  <circle cx="58" cy="109" r="8" fill="#161914"/>
+  <path d="M54 113l8-8" stroke="#b4b9af"/>
+ </g>
+ {# The screw, vernier and moving jaw travel as one piece. #}
+ <g style="transform:translateX(calc(82px - var(--progress, .5) * 82px))" stroke="#171a17" stroke-width="2" stroke-linejoin="round">
+  <path d="M435 83V36h-4l-15 32v15zm38 0V68h12v15z" fill="#1d211c"/>
+  <rect x="465" y="61" width="28" height="12" rx="2" fill="#a2a99e"/>
+  <rect x="465" y="61" width="28" height="12" rx="2" fill="url(#inspection-knurl)"/>
+  <path d="M404 81h107v55h-28l-27 38-12 47h-9v-56l5-7v-22h-36zM411 98h93v19h-93z" fill="#1d211c" fill-rule="evenodd"/>
+  <path d="M447 134h28l-23 32-5-5z" fill="#676d63" stroke="none"/>
+  <path d="M438 169v49m-6-173v32m74 53v-26" stroke="#d5d8cf" stroke-width="1.5"/>
+  <path d="M435 117v12h45v-12" fill="#c6ccc1" stroke="none"/>
+  <path d="{% for i in range(11) %}M{{435+4.5*i}} 117v{{10 if i%5==0 else 5}}{% endfor %}" stroke-width="1.4"/>
+  <path d="M414 90h86" stroke="#858b81"/>
+  <path d="M428 84h14l-7 11zM418 120h9v8h-9z" fill="#ffbd21" stroke="none"/>
+  <circle cx="495" cy="123" r="4" fill="#afb5a9"/>
+ </g>
+</svg>

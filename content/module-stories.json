@@ -1,0 +1,20 @@
+{
+  "maritime": {
+    "title": "One voyage",
+    "intro": "Follow a ship into port. Each step introduces a term from a different CCO module.",
+    "illustration": "port.html",
+    "steps": "voyage"
+  },
+  "manufacturing": {
+    "title": "One inspection",
+    "intro": "Follow a drive shaft from the factory floor to a report that records its length and mass.",
+    "illustration": "inspection.html",
+    "steps": "inspection"
+  },
+  "clinical": {
+    "title": "One scan",
+    "intro": "Follow a brain scan from the MRI suite to the image a radiologist reviews.",
+    "illustration": "scan.html",
+    "steps": "scan"
+  }
+}

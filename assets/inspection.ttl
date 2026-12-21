@@ -1,0 +1,6 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix ex: <https://example.org/inspection/> .
+
+ex:maya a cco:ont00001262 .
+ex:inspection a cco:ont00000005 .
+ex:inspection cco:ont00001833 ex:maya .

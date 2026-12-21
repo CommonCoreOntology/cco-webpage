@@ -1,0 +1,13 @@
+[
+  ["Agent","ont00001180","A ","shipping company"," charters a vessel."],
+  ["Artifact","ont00000440","The ","ship"," carries containers of machine parts."],
+  ["Quality","ont00000738","The harbor pilot checks the ship’s ","length","."],
+  ["Units of Measure","ont00001683","The ship measures 240 ","meters"," from bow to stern."],
+  ["Geospatial","ont00000472","The pilot steers through the ","entrance channel","."],
+  ["Event","ont00000922","A tug assists with the ship’s ","arrival","."],
+  ["Facility","ont00000670","The ship docks at a ","distribution port","."],
+  ["Extended Relation","ont00001888","A crane failure ","disrupts"," unloading."],
+  ["Time","ont00000921","Unloading resumes the next ","calendar day","."],
+  ["Information Entity","ont00002043","A ","report"," documents the delay."],
+  ["Currency Unit","ont00001473","The port bills the shipping company in ","euros","."]
+]

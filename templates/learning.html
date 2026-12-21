@@ -1,0 +1,59 @@
+{% if slug=='learn' %}
+<div class="wrap band">
+<div class="notice"><div><strong>New to the Common Core Ontologies?</strong><p>Find a class, inspect its definition and describe an action in Turtle.</p></div>{{local('get-started','Get started','book-open')}}</div>
+{{section('Worked examples','Each lesson starts with a modeling question and links to the terms you can use.')}}
+<div class="tiles">{{card('information')}}{{card('measurements')}}{{card('geospatial-tracking')}}</div>
+<div class="jump">{{local('quiz','Take the knowledge check','circle-check','txtlink')}}{{local('design-patterns','Try the pattern composer','workflow','txtlink')}}</div>
+<div id="examples">{{section('CCO in practice','Explore five examples using the released vocabulary. Each includes a fictional dataset and a SPARQL query.')}}</div>
+<div class="doclist">{% for c in cases %}{{row(url(c.key),c.title,c.question,c.number,pages[c.key][3])}}{% endfor %}</div>
+{{section('Recorded lectures','The World’s Ontology Ecosystem summer school covers applied ontology and engineering practice. The recordings open on YouTube.')}}
+<div class="doclist">{% for video in com.learn if video.type=='Lecture' %}{{row(video.url,video.title,video.description,video.duration,'circle-play')}}{% endfor %}</div>
+{{source(com.learn[1].url,'Course materials and exercises','folder-open')}}
+{{section('Further reading')}}<div class="doclist">{% for r in com.learn if r.type!='Lecture' %}{{row(r.url,r.title,r.description,r.type,'book-open')}}{% endfor %}</div>{{links(['publications','useful-links','faq'])}}</div>
+{% elif slug=="faq" %}
+<div class="wrap band reading"><div class="faq">{% for f in com.faq %}<details class="guide"><summary>{{f.question}}{{ic('chevron-down')}}</summary><div><p>{{f.answer}}</p>{% if f.url %}{{source(f.url,'Read the source','link')}}{% endif %}</div></details>{% endfor %}</div>
+<div class="callout"><h3>Still have a question?</h3><p>Bring an example to office hours or start a discussion with the CCO community.</p>{{links(['office-hours','community'])}}</div></div>
+{% elif slug=="useful-links" %}
+<div class="wrap band reading"><div class="jump refjump">{% for label,items in docs|groupby('category') %}<a class="subnavlink" href="#ref-{{label|lower}}">{{label}}</a>{% endfor %}</div>
+{% for label,items in docs|groupby('category') %}<section id="ref-{{label|lower}}">{{section(label)}}<div class="doclist">{% for d in items %}{{row(d.url,d.name,d.description)}}{% endfor %}</div></section>{% endfor %}</div>
+{% else %}
+<div class="wrap band reading">
+{% if slug=="get-started" %}
+<div class="prose"><h2>Open the ontology</h2>
+<p>Start with the <a href="{{url('classes-and-relations')}}">term browser</a>. For the complete OWL axioms, use the merged ontology from the same release.</p>
+<ol><li>Look up {{term('ont00001262','Person')}} and copy its IRI.</li><li>Download the <a href="{{current.files[0].url}}">CCO {{current.version}} merged Turtle file</a>. It includes all eleven modules and BFO.</li><li>Open the file in an OWL editor or a text editor. Search for <code>ont00001262</code> and compare its label and definition with the browser entry.</li></ol>
+<p>See how these terms work together in examples from <a href="{{url('manufacturing')}}">manufacturing</a>, <a href="{{url('clinical')}}">medical imaging</a> and <a href="{{url('maritime')}}">shipping</a>.</p>
+<h2>Describe a person performing an act</h2>
+<p>Maya conducts an inspection. There are two individuals to represent here, Maya and the inspection. Classify Maya as a {{term('ont00001262','Person')}} and this inspection as an {{term('ont00000005','Act')}}. Relate the inspection to Maya with {{term('ont00001833','has agent')}}.</p>
+<pre class="codeblock"><code>@prefix cco: &lt;https://www.commoncoreontologies.org/&gt; .
+@prefix ex: &lt;https://example.org/inspection/&gt; .
+
+ex:maya a cco:ont00001262 .
+ex:inspection a cco:ont00000005 .
+ex:inspection cco:ont00001833 ex:maya .</code></pre>
+<p>The example namespace supplies local identifiers. The CCO namespace supplies the classes and relation. <a href="{{root}}assets/inspection.ttl" download>Download the example as Turtle</a> and keep it separate from the released ontology.</p>
+<h2>Check the direction</h2><p>Start with the inspection and ask who performed it. The answer is Maya. Start with Maya and ask what she did. The inverse relation {{term('ont00001787','agent in')}} connects her to the inspection. Use the browser to inspect the declared inverse and other named links.</p>
+<h2>Start your own model</h2><p>Give your ontology its own IRI. Import a pinned CCO release, record where its dependencies resolve and add your domain terms in a separate file. Keep an example that should work and a similar one that should fail. Recheck both when changing the imported version.</p></div>
+<div class="actions">{{local('explore','Explore the modules','boxes')}}{{local('learn','More lessons','','btn secondary')}}</div>
+{% elif slug=='information' %}
+<div class="prose"><h2>What stays the same when a file is copied?</h2><p>A maintenance plan is printed in a workshop and displayed on a tablet. The paper and the device are two material objects. They can carry the same plan even though the marks on the paper and the display state of the screen are different.</p>
+<h2>Identify three things</h2>
+<ul><li><b>Content.</b> The {{term('ont00000974','Plan')}} is an {{term('ont00000958','Information Content Entity')}}. It specifies work to be done.</li><li><b>Bearer.</b> The paper is an {{term('ont00000253','Information Bearing Entity')}}. Destroying the paper need not destroy the plan if another copy remains.</li><li><b>Concretization.</b> Model the arrangement of marks as a quality of the printed copy that concretizes the content. Inspect the BFO relation {{term('BFO_0000058','is concretized by')}}.</li></ul>
+<h2>Separate the plan from execution</h2><p>A crew may revise a plan, distribute ten copies or never perform the work. If an inspection happens, give that event its own identifier. A second copy supplies no evidence that an inspection occurred. The <a href="{{url('review')}}">CCO 3.0 review</a> considers how to describe work that never takes place and which kinds of information require an existing referent.</p>
+<p>Compare the <a href="{{url('design-patterns')}}#P1">algorithm and execution example</a>. A person runs an algorithm. That execution concretizes the algorithm and realizes a role that inheres in the person. The algorithm itself does not bear the operator role.</p></div>
+{% elif slug=='measurements' %}
+<div class="prose"><h2>What does 2.80 Å tell us about a crystal?</h2>
+<p>In this example, the crystal bears a quality, its lattice structure. A laboratory reports a value of 2.80 ångströms for one parameter of that structure, the <a href="https://www.iucr.org/__data/iucr/cifdic_html/3/CORE_DIC/Icell.length_a.html">unit-cell length <i>a</i></a>. That single number leaves other features of the structure unspecified.</p>
+<h2>Build the example in stages</h2><ol><li>Open <a href="{{url('design-patterns')}}#M1">Measurement result</a>. Follow the blue {{term('ont00001983','is a ratio measurement of')}} relation from the result to the lattice structure. Follow the black <b>inheres in</b> relation to the crystal.</li><li>Add <a href="{{url('design-patterns')}}#M2">Value report</a>. The report and the result now have separate identifiers.</li><li>Add <a href="{{url('design-patterns')}}#M3">Number and unit</a>. Look for the decimal literal and the named unit. Both connect to the same report.</li><li>Add <a href="{{url('design-patterns')}}#M4">QUDT lookup</a> to see an external unit reference. The example lookup alone does not establish identity or perform a conversion.</li></ol>
+<p>In CCO 2.2, the domain of <b>is a ratio measurement of</b> entails that the result is a {{term('ont00001022','Ratio Measurement Information Content Entity')}}. The graph displays the asserted triples. The value report and its relations are illustrative additions.</p>
+<h2>Connect the structure to a disposition</h2><p>Add <a href="{{url('design-patterns')}}#M1+R1">Qualitative ground</a>. Both patterns refer to the same lattice structure and crystal, so each appears once. The new assertion links a disposition to its qualitative ground. The example calls it a disposition to dissolve, but asserts only the general BFO type <i>disposition</i>.</p>
+<h2>Check for duplicated results</h2><p>If you report the same determination in two units, keep a single result and use distinct reports. A new determination calls for its own result. The composer illustrates this distinction with draft vocabulary in purple.</p></div>
+{% else %}
+<div class="prose"><h2>Where was the truck?</h2><p>A tracking service places a truck inside a city, then outside it ten minutes later. Both records use the same reference system and city boundary. To describe the trip, keep the vehicle, the movement and the records distinct.</p>
+<ul><li><b>Vehicle.</b> Identify the {{term('ont00000606','Truck')}} once. A second position report should reference that same truck.</li><li><b>Event.</b> Represent the driver’s {{term('ont00000515','Act of Vehicle Use')}} separately from the truck and the observations.</li><li><b>Place and time.</b> Distinguish the {{term('ont00000472','Geospatial Region')}} from the information that specifies a position. Identify the observation time and the reference system needed to interpret the coordinates.</li></ul>
+<h2>What can the records establish?</h2><p>If the reports are accurate and the truck moved continuously, it crossed the boundary at least once. The reports alone give neither the exact route nor the exact crossing time. A boundary-crossing estimate requires additional evidence or assumptions.</p>
+<p>In the <a href="{{url('design-patterns')}}#S2">reference system pattern</a>, follow a record for a crystal instead of a truck. The same distinction between record, located object and reference system applies. The <a href="{{url('design-patterns')}}#M3+S2">combined example</a> shares that crystal with a measurement.</p>
+</div>
+{% endif %}
+{% if slug!='get-started' %}<div class="callout"><h3>Try the model</h3>{{links(['design-patterns','classes-and-relations','quiz','learn'])}}</div>{% endif %}</div>
+{% endif %}

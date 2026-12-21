@@ -1,0 +1,65 @@
+[
+  [
+    "Agent",
+    "users-round",
+    "People, organizations and the roles they bear.",
+    "Person",
+    "ont00001262"
+  ],
+  [
+    "Artifact",
+    "box",
+    "Designed objects, their parts and their functions.",
+    "Material Artifact",
+    "ont00000995"
+  ],
+  [
+    "Event",
+    "activity",
+    "Acts, processes and their participants.",
+    "Act",
+    "ont00000005"
+  ],
+  [
+    "Information Entity",
+    "files",
+    "Measurements, plans, names and other information.",
+    "Information Content Entity",
+    "ont00000958"
+  ],
+  [
+    "Geospatial",
+    "earth",
+    "Locations, boundaries and geographic regions."
+  ],
+  [
+    "Time",
+    "clock-3",
+    "Instants, intervals and calendar time."
+  ],
+  [
+    "Quality",
+    "gem",
+    "Physical and other characteristics of things."
+  ],
+  [
+    "Facility",
+    "building-2",
+    "Buildings and sites designed for specific purposes."
+  ],
+  [
+    "Extended Relation",
+    "network",
+    "Relationships between entities across modules."
+  ],
+  [
+    "Units of Measure",
+    "ruler",
+    "Units for expressing quantities such as mass or length."
+  ],
+  [
+    "Currency Unit",
+    "coins",
+    "Monetary units used to represent amounts of money."
+  ]
+]
