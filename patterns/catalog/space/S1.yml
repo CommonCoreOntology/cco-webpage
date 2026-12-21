@@ -1,0 +1,7 @@
+title: Location record
+version: 0.1.0
+requires: []
+triples: |
+  ex:crystal a bfo:0000040 .
+  ex:location a g:SpatialLocationInformation .
+  ex:location g:specifiesLocationOf ex:crystal .

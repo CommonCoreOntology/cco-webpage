@@ -1,0 +1,56 @@
+{% macro url(k) -%}{{root}}{{k}}{% if k %}/{% endif %}{%- endmacro %}
+{% macro brand() %}<a class="wordmark" href="{{root}}" aria-label="CCO home"><svg viewBox="0 0 47 36" width="44" height="36" aria-hidden="true" fill="currentColor"><path d="M0 35 12 1h9L9 35zm13 0L25 1h9L22 35zm13 0L38 1h9L35 35z"/></svg> CCO</a>{% endmacro %}
+{% macro local(k,txt='',icon='',cls='btn mainbtn') %}<a href="{{url(k)}}" class="{{cls}}">{% if icon %}{{ic(icon)}}{% endif %}{{txt or pages[k][0]}}</a>{% endmacro %}
+{% macro source(h,t,icon='') %}<a class="txtlink" href="{{h}}">{% if icon %}{{ic(icon,18)}}{% endif %}{{t}}</a>{% endmacro %}
+{% macro card(k,title='',summary='',icon='') %}<a href="{{url(k)}}" class="tile"><span class="glyph">{{ic(icon or pages[k][3],25)}}</span><h3>{{title or pages[k][0]}}</h3><p>{{summary or pages[k][1]}}</p></a>{% endmacro %}
+{% macro row(h,t,d='',tag='',ico='file-text') %}<a href="{{h}}" class="docrow"><span class="glyph">{{ic(ico,22)}}</span><span class="docbody"><b>{{t}}</b>{% if d %}<span>{{d}}</span>{% endif %}</span>{% if tag %}<span class="tag">{{tag}}</span>{% endif %}</a>{% endmacro %}
+{% macro doc(n) %}{{row(references[n].url,references[n].name,references[n].description)}}{% endmacro %}
+{% macro section(h,desc='') %}<div class="section-heading"><h2>{{h}}</h2>{% if desc %}<p>{{desc}}</p>{% endif %}</div>{% endmacro %}
+{% macro links(ks) %}<div class="jump">{% for k in ks %}{{local(k,'','','subnavlink')}}{% endfor %}</div>{% endmacro %}
+{% macro term(id,name) %}<a href="{{url('classes-and-relations')}}#{{id}}">{{name}}</a>{% endmacro %}
+{% macro modules(list,detail=false) %}<div class="modgrid">{% for m in list %}<a class="module" href="{{url('classes-and-relations')}}?module={{urlquote(m[0])}}"><div class="m-top"><span class="glyph">{{ic(m[1],25)}}</span><b>{{m[0]}}</b></div><p>{{m[2]}}</p>{% if detail %}<span class="mini">{{counts[m[0]]}} active terms</span>{% endif %}</a>{% endfor %}</div>{% endmacro %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}{% if slug %} · CCO{% else %} (CCO){% endif %}</title>
+<meta name="description" content="{{desc}}"><meta name="theme-color" content="#101211">
+{% if slug=="404" %}<meta name="robots" content="noindex">{% else %}<link href="{{canonical}}" rel="canonical">{% endif %}<meta property="og:title" content="{{title}}"><meta property="og:description" content="{{desc}}"><meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="{{root}}assets/brand.svg">
+<link rel="preload" href="{{root}}assets/type/BarlowCondensed_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/site.css">
+<link rel="stylesheet" href="{{root}}assets/inside.css">
+{% if slug=='extensions' %}<link rel="stylesheet" href="{{root}}assets/registry.css">{% endif %}
+{% if slug=='design-patterns' %}<link rel="stylesheet" href="{{root}}assets/composer.css">{% endif %}
+<link rel="stylesheet" href="{{root}}assets/common.css"><link rel="stylesheet" href="{{root}}assets/fieldwork.css">
+<script defer src="{{root}}assets/pages.js"></script>
+{% if slug=='classes-and-relations' %}<script defer src="{{root}}assets/terms.js"></script><script defer src="{{root}}assets/history.js"></script>{% endif %}
+<script defer src="{{root}}assets/site.js"></script>
+<script defer src="{{root}}assets/fieldwork.js"></script>
+{% if slug=='classes-and-relations' %}<script defer src="{{root}}assets/explorer.js"></script>{% endif %}
+</head>
+<body class="fieldwork" data-root="{{root}}" data-page="{{slug}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap navrow">
+{{brand()}}
+<nav class="site-nav" aria-label="Site navigation" id="site-menu">
+{% for heading, routes in nav %}
+{% if routes|length==1 %}<a class="navitem{% if group==heading %} current{% endif %}" href="{{url(routes[0])}}">{{heading}}</a>
+{% else %}<div class="navgroup"><button aria-expanded="false" class="navitem{% if group==heading %} current{% endif %}" aria-controls="menu-{{loop.index}}">{{heading}}{{ic('chevron-down',15)}}</button><div id="menu-{{loop.index}}" class="navpanel" hidden>{% for k in routes %}<a href="{{url(k)}}" {% if slug==k %}aria-current="page"{% endif %}>{{menu_labels.get(k,pages[k][0])}}</a>{% endfor %}</div></div>
+{% endif %}{% endfor %}
+</nav>
+<div class="navtools"><button type="button" class="n-ico searchbtn" data-find aria-label="Search CCO">{{ic('search',22)}}</button>{{local('downloads','Downloads','download','btn navdl')}}<button type="button" class="n-ico mobile" id="toggle-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Toggle menu">{{ic('menu',24)}}</button></div>
+</div></header>
+<main id="main">
+{% if slug and slug not in case_keys and slug not in ['design-patterns','classes-and-relations'] %}
+<section class="intro"><div class="wrap"><div class="crumbs"><a href="{{root}}">Home</a>{{ic('chevron-right',14)}}{% if slug=="extension-policy" %}<a href="{{url('extensions')}}">Extensions</a>{{ic('chevron-right',14)}}{% elif slug in ['measurements','information','geospatial-tracking'] %}<a href="{{url('learn')}}">Learn</a>{{ic('chevron-right',14)}}{% endif %}{{title}}</div>
+<h1>{{title}}</h1><p>{{desc}}</p>
+{% if slug=="downloads" %}<div class="actions"><a class="btn primary" href="{{current.files[0].url}}">{{ic("download")}}Download CCO {{current.version}}</a><a class="btn outline" href="{{current.url}}">Release notes</a></div>{% endif %}</div></section>
+{% endif %}
+{% include template %}
+</main>
+<footer class="sitefoot"><div class="wrap"><div class="footgrid">
+<div>{{brand()}}<p>Common Core Ontologies</p><a class="ghlink" href="{{repo}}">{{ic('github',19)}}GitHub repository</a></div>
+{% for heading,keys in foot %}<div><b>{{heading}}</b>{% for k in keys %}<a href="{{url(k)}}">{{menu_labels.get(k,pages[k][0])}}</a>{% endfor %}</div>{% endfor %}</div>
+<div class="credits"><span>CCO {{current.version}} · <a href="{{references['cco-license'].url}}">BSD 3-Clause</a></span><a href="{{repo}}/issues">Report an ontology issue</a><a href="https://github.com/CommonCoreOntology/cco-webpage/issues">Website feedback</a></div>
+</div></footer>
+<dialog id="site-search" aria-label="Search all of CCO"><div class="searchtop">{{ic('search',22)}}<input id="sitequery" type="search" placeholder="Search terms, modules and pages" aria-label="Search" autocomplete="off"><button aria-label="Close search" id="end-search">{{ic('x')}}</button></div><div id="sitehits" aria-live="polite"></div></dialog>
+</body></html>

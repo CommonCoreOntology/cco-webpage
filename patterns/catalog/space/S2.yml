@@ -1,0 +1,6 @@
+title: Reference system
+version: 0.1.0
+requires: [S1]
+triples: |
+  ex:system a cco:ont00000275 .
+  ex:location g:usesSpatialReferenceSystem ex:system .

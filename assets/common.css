@@ -1,0 +1,79 @@
+@font-face{font-family:DM;src:url(type/DMMono_400Regular.ttf);font-display:swap}
+body{--mono:DM,monospace;--head:Inter,Arial,sans-serif;--base:Inter,Arial,sans-serif;--gap:clamp(1.3rem,5.5vw,6rem);--light:#bbb;color:var(--ink);background:var(--paper);--paper:#fff}
+body a{text-decoration-color:currentColor}
+body :is(.btn,.navpanel,.navpanel a,.glyph,.docrow,.tile,.module,.detail,.indexpanel,.iristrip,.filters select,.field-search,.tag,.termlink,.pagerbar button,.notice,.subnavlink,.jump,.review-advice,.guide details,.directory details,#site-search){border-radius:0;box-shadow:none}
+body :is(.navitem,.navitem .ic,.n-ico){color:inherit}
+body .mast :is(.navitem,.n-ico):is(:hover,.current,[aria-expanded=true]){color:var(--mint)}
+body .mast .navdl:hover{background:var(--mint);color:var(--navy)}
+body .navpanel{border-color:var(--line);box-shadow:0 6px 20px rgb(0 0 0 / .08)}
+body .navpanel a:hover{background:var(--tint);color:var(--teal)}
+body .intro:not(.composer *){background:var(--navy);color:white}
+body .intro:after{display:none}
+body :is(.intro p,.crumbs,.sitefoot a,.credits,.footgrid p){color:#ddd}
+body .crumbs a{color:#fff;text-decoration:underline}
+body .sitefoot .wordmark{color:white}
+body .btn.primary{color:var(--navy);background:var(--mint)}
+body .btn.primary:hover{background:white;color:var(--navy)}
+body :is(.tag,.labels .tag:first-child,.termlink){background:var(--tint);color:var(--teal)}
+body .termlink:hover{background:var(--teal);color:white}
+body .kicker,.browser-top .detail h3{font:400 .8rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.065em;color:var(--teal)}
+body .withcheck{font-size:.9rem}
+body .withcheck input{accent-color:var(--teal)}
+body .browser-grid{border-top:2px solid var(--ink);margin-top:1.3rem;gap:0}
+body .indexpanel,body .detail{border:none;background:none}
+body .indexpanel{border-right:1px solid var(--line)}
+body #terms-list{background:none;scrollbar-color:var(--line) transparent}
+body #terms-list a{border-color:var(--line)}
+body #terms-list a:hover{background:var(--ice)}
+body #terms-list a[aria-current]{color:var(--teal);background:var(--tint);box-shadow:inset 4px 0 var(--teal)}
+body #matches-label{font:400 .85rem/1.5 var(--mono);color:var(--ink)}
+body .detail h2{font-size:clamp(2rem,3.25vw,3.6rem)}
+body .iristrip{color:var(--ink);font:400 .86rem/1.55 var(--mono)}
+body .iristrip code{font:inherit;overflow-wrap:anywhere}
+body .filters select,body .field-search{border-color:var(--line);background-color:var(--paper)}
+body .field-search:focus-within{outline-color:var(--teal)}
+body .tile:hover,body .module:hover,body .docrow:hover{border-color:var(--teal);box-shadow:none;transform:none}
+body .glyph{color:var(--teal);background:var(--tint)}
+body :focus-visible{outline-color:var(--teal)}
+body :is(.mast,.sitefoot) :focus-visible{outline-color:var(--mint);outline-offset:2px}
+body .credits{border-color:#ffffff35}
+@media(max-width:1080px){body .navpanel{box-shadow:none}}
+@media(max-width:790px){body .detail{padding:1.5rem 0;border-top:2px solid var(--ink)}body .indexpanel{border:0}body .browser-top .split{margin-bottom:1.4rem}body .browser-top .split .txtlink{display:none}body .iristrip{flex-wrap:wrap;gap:0}body .iristrip .reset{padding-inline:0}body .browser-grid{margin-top:.9rem}}
+/* Keep the ontology diagram's semantic palette independent of the surrounding typography. */
+body .composer{--ink:inherit;--muted:inherit;--teal:inherit;--line:inherit;--navy:inherit;--soft:var(--tint);--faint:var(--ice);background:var(--paper);color:var(--ink);font-family:var(--base)}
+body .composer .appMain{padding:0;width:min(calc(100% - var(--gap) * 2),1440px)}
+body .composer #home{max-width:1280px}
+body .composer #home .intro{color:var(--muted);background:none;border:0}
+body .composer :is(.family,.card,.search,button,.field select,.glyph){box-shadow:none;border-radius:0;border-color:var(--line)}
+body .composer .appMain .eyebrow{font:400 .8rem/1.5 var(--mono);letter-spacing:.065em}
+body .composer .appMain .search{background:transparent;border-color:var(--ink)}
+body .composer #home .search{margin:1.75rem 0 2rem;max-width:min(100%,39rem)}
+body .composer :is(.search svg,.quiet,footer a){color:var(--teal)}
+body .composer .appMain button.primary{background:var(--teal);border-color:var(--teal)}
+body .composer .appMain button.primary:hover{background:var(--ink)}
+body .composer .appMain .family{padding:1.65rem 1.2rem 1.65rem 0;background:none;align-items:baseline;border:0;border-top:1px solid var(--line);gap:1.5rem}
+body .composer .appMain .family:hover{transform:none;box-shadow:none;background:var(--ice)}
+body .composer .appMain .family .desc{color:var(--muted)}
+body .composer .appMain .family .glyph{display:none}
+body .composer #familyGrid{counter-reset:types;gap:0 3rem}
+body .composer #familyGrid .family{counter-increment:types}
+body .composer #familyGrid .family:before{content:"0" counter(types);font:400 .94rem/1.25 var(--mono);color:var(--teal)}
+body .composer #home .family .ft{font-size:1.65rem}
+body .composer #home .family .start{font-weight:500}
+body .composer .item.on,body .composer .item .id{background:var(--tint)}
+body .composer .item:hover{background:var(--ice)}
+body .project-index .intake{background:var(--ice);border-color:var(--teal);color:var(--ink)}
+body .project-index :is(.group-link,.group-link span,.table-count,.registry){border-radius:0}
+body .project-index .group-link{font:600 1rem/1.4 var(--base)}
+body .project-group:before{border-radius:0}
+body .project-index .filters select{min-width:0}
+.fieldwork .composer #home h1,.fieldwork .composer #home .family .ft{text-transform:uppercase;letter-spacing:-.015em}
+.fieldwork .composer .appMain #home .family .ft{font-size:2rem}
+.fieldwork .composer .appMain #familyGrid .family{border-top:3px solid var(--ink)}
+.fieldwork .composer #familyGrid .family:before{background:var(--mint);color:var(--ink);padding:.45rem}
+.fieldwork .composer .appMain #familyGrid .family:hover{border-color:var(--mint)}
+.fieldwork .composer .appMain #home .family .start{color:var(--ink);text-decoration:underline 2px var(--mint);text-underline-offset:4px}
+@media(max-width:960px){
+ body .composer .appMain #home .family{padding-right:0;gap:1rem}
+ body .composer .appMain #familyGrid{grid-template-columns:1fr}
+}

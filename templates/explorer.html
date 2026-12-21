@@ -1,0 +1,15 @@
+<section class="wrap browser-top"><div class="split"><div><div class="kicker">CCO {{current.version}} · Term browser</div><h1>Classes and relations</h1></div>{{local('downloads','Release files','download','txtlink')}}</div>
+<div class="filters">
+<label class="field-search">{{ic('search',21)}}<input id="term-q" type="search" placeholder="Search by name, synonym or IRI" aria-label="Search terms"></label>
+<select id="term-module" aria-label="Module"><option value="">All CCO modules</option>{% for m in mods %}<option>{{m[0]}}</option>{% endfor %}<option value="BFO">BFO namespace</option><option value="all">CCO and BFO</option></select>
+<select id="term-kind" aria-label="Type of term"><option value="">All term types</option>{% for kind in ['Class','Object property','Data property','Annotation property','Named individual'] %}<option>{{kind}}</option>{% endfor %}</select>
+<button class="reset" id="term-reset">Reset</button></div>
+<div class="case-filters"><label class="withcheck"><input type="checkbox" id="oldterms"> Include deprecated terms</label>
+<label for="case-select">Examples</label><select id="case-select"><option value="">All terms</option>{% for c in cases %}<option value="{{c.key}}" data-terms="{{c.used|join(' ')}}">{{c.title}}</option>{% endfor %}</select>
+{% for c in cases %}<a href="{{url(c.key)}}" class="showcase" data-read="{{c.key}}" hidden>Open example</a>{% endfor %}</div>
+<noscript>Enable JavaScript for the interactive browser, or <a href="{{current.url}}">open the release files</a>.</noscript>
+<div class="browser-grid">
+<aside class="indexpanel"><div id="matches-label" role="status"></div><div id="terms-list"></div><div class="pagerbar"><button id="prev-term" aria-label="Previous results">{{ic('chevron-left',18)}}</button><span id="page-no"></span><button id="next-term" aria-label="Next results">{{ic('chevron-right',18)}}</button></div></aside>
+<article class="detail" id="term" data-source="{{current.mergedSource}}" tabindex="-1" aria-label="Selected term"></article></div>
+<p class="caption">This index shows direct named links from the <a href="{{current.url}}">CCO {{current.version}} release</a>. Consult the ontology files for complex expressions and reasoning. Historical links from the previous directory remain available. <a href="{{root}}assets/CCO-LICENSE.txt">CCO license</a> · <a href="{{root}}assets/BFO-LICENSE.txt">BFO attribution</a></p>
+</section>

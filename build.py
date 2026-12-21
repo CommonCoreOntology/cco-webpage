@@ -1,0 +1,172 @@
+"""Rebuild the complete static site from reviewed local content. No network fetches."""
+from pathlib import Path
+import hashlib, json, re, shutil, os, datetime, zipfile
+from collections import Counter
+from urllib.parse import quote
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
+from patterns.build import catalog, render, ROOT
+
+HERE = Path(__file__).resolve().parent
+os.chdir(HERE)
+out = Path("dist")
+if out.exists():
+    shutil.rmtree(out)
+out.mkdir()
+shutil.copytree("assets", out/"assets")
+shutil.copytree("docs/assets",out/"assets",dirs_exist_ok=True)
+for notice in Path("content").glob("*LICENSE*.txt"):
+    shutil.copyfile(notice,out/"assets"/notice.name)
+
+def read(key, default=None):
+    path=Path("content")/(key+".json")
+    return json.loads(path.read_text()) if path.exists() else default
+
+icons=read("icons")
+pages=read("pages")
+rel=read("releases")
+refs={d["key"]:d for d in rel["documents"]}
+if len(refs)!=len(rel["documents"]):
+    raise ValueError("Duplicate key in reference documents")
+terms=read("terms")
+vocab=read("vocabulary")
+if (vocab["release"] != rel["releases"][0]["version"] or
+    vocab["source"] != rel["releases"][0].get("mergedSource") or
+    vocab["index_sha256"] != hashlib.sha256(Path("content/terms.json").read_bytes()).hexdigest()):
+    raise ValueError("The vocabulary index and downloads must come from the same release. See docs/vocabulary.md.")
+community=read("community",{})
+users=read("users",[])
+extensions=read("extensions",[])
+projects={e["key"]:e for e in extensions}
+project_groups=read("extension-groups")
+for group in project_groups:
+    group["records"]=sorted((e for e in extensions if e["status"]==group["status"]), key=lambda e:e["name"].casefold())
+if any(u["project"] not in projects for u in users):
+    raise ValueError("Every use case must link to a directory project")
+mods=read("modules")
+counts=Counter(t["module"] for t in terms if not t["deprecated"] and t["module"]!="BFO")
+canonical="https://commoncoreontology.github.io/cco-webpage/"
+repo="https://github.com/CommonCoreOntology/CommonCoreOntologies"
+env=Environment(loader=FileSystemLoader("templates"), autoescape=select_autoescape(["html"]),trim_blocks=True,lstrip_blocks=True)
+def icon(name, size=20):
+    return Markup(f'<svg class="ic" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">{icons[name]}</svg>')
+def date(value):
+    try:
+        d=datetime.date.fromisoformat(value)
+        return f"{d:%B} {d.day}, {d.year}"
+    except (TypeError,ValueError):return value
+def compact(obj):
+    return json.dumps(obj,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
+def dataset(name,obj):
+    (out/"assets"/(name+".js")).write_text(f'window.CCO_{name.upper()}={compact(obj)};\n')
+
+from field_cases import cases, build_cases
+index=build_cases(out,terms,rel["releases"][0])
+stories=read("module-stories")
+if set(stories) != {c["key"] for c in cases[:3]}:
+    raise ValueError("Each featured example needs its own module story.")
+for key,story in stories.items():
+    story["rows"]=read(story["steps"])
+    if Counter(line[0] for line in story["rows"]) != Counter(m[0] for m in mods):
+        raise ValueError(f"{key} must show each published ontology module exactly once.")
+    for module,term_key,_,phrase,_ in story["rows"]:
+        term=index.get(term_key)
+        if not term or term["module"]!=module or term["deprecated"] or not phrase.strip():
+            raise ValueError(f"Choose a linked, active term in {module} for {key}.")
+featured_extensions=[("Health","bbo"),("Climate","cso"),("Manufacturing","igcv-mao"),
+                     ("Intelligence","jio"),("Linguistics","linguistics"),("Materials science","mds-onto")]
+if any(projects[key]["status"] != "Community extension" for _,key in featured_extensions):
+    raise ValueError("Homepage directory links must point to community extensions.")
+for case in cases:
+    key=case['key']
+    if pages[key][:2] != [case['title'],case['short']]:
+        raise ValueError(f'Sync case text in content/pages.json for {key}.')
+    if case['project'] not in projects or case['tutorial'] not in pages:
+        raise ValueError(f'Unknown project or lesson for {key}.')
+patterns=catalog()
+# The draft examples are packaged separately from the official ontology downloads.
+def pattern_examples():
+    blocks={b["id"]:b for b in patterns["blocks"]}
+    with zipfile.ZipFile(out/"assets/cco-pattern-examples.zip","w") as bundle:
+        def item(name, text):
+            bundle.writestr(zipfile.ZipInfo(name),text.encode("utf-8"),zipfile.ZIP_DEFLATED)
+        item("README.txt","Draft pattern examples for CCO 3.0 review. Contains provisional terms.\n"
+             "See catalog.json for identifiers, versions and dependencies. Each example includes its prerequisites.\n")
+        item("catalog.json",json.dumps(patterns,indent=2,ensure_ascii=False))
+        item("CCO-LICENSE.txt",Path("content/CCO-LICENSE.txt").read_text())
+        item("BFO-LICENSE.txt",Path("content/BFO-LICENSE.txt").read_text())
+        for key in blocks:
+            required={}
+            def add(k):
+                if k in required:return
+                for d in blocks[k]["requires"]:add(d)
+                required[k]=blocks[k]
+            add(key)
+            lines=dict.fromkeys(" ".join(t)+" .\n" for b in required.values() for t in b["triples"])
+            item(key+".ttl","# Draft example for CCO 3.0 review. Uses CCO 2.2 and illustrative vocabulary.\n"+patterns["prefix"]+"".join(lines))
+pattern_examples()
+dataset("terms",terms)
+dataset("history",dict(aliases=read("legacy"),archive=read("historical")))
+navigation=[
+    ("Explore",["explore","classes-and-relations","design-patterns","extensions","standards","conformance"]),
+    ("Examples",[c["key"] for c in cases]),
+    ("Learn",["get-started","learn","quiz","faq","useful-links","publications"]),
+    ("Community",["community","about","board","users","review","office-hours","working-groups","news"])]
+nav_group={route:heading for heading,routes in navigation for route in routes}
+nav_group["extension-policy"]="Explore"
+menu_labels={"explore":"Ontology modules"}
+foot=[("Explore",["explore","design-patterns","extensions"]),
+      ("Learn",["get-started","learn","useful-links"]),
+      ("Community",["board","office-hours","news"])]
+searchpages=[[(k+"/" if k else ""),a[0],a[2],a[1]] for k,a in pages.items() if k!="404"]
+searchpages.extend([["design-patterns/#"+b["id"],b["title"],"Pattern",b["family"]+" "+b["id"]] for b in patterns["blocks"]])
+searchpages.extend([["extensions/#project-"+e["key"],e["name"],e["status"]," ".join([e.get("short",""),e["area"],e["domain"],*e.get("modules",[])])] for e in extensions])
+searchpages.extend([["classes-and-relations/?module="+quote(m[0]),m[0]+" Ontology","Module",m[2]] for m in mods])
+# Expose alternate names without duplicating project entries in global search.
+for u in users:
+    project=projects[u["project"]]
+    if u["name"].casefold()!=project["name"].casefold():
+        for entry in searchpages:
+            if entry[0]=="extensions/#project-"+u["project"]:
+                entry[3]+=" "+u["name"]
+                break
+searchpages.extend([["publications/#paper-"+p["key"],p["title"],"Publication",p["authors"]] for p in community["publications"]])
+searchpages.extend([["useful-links/#ref-"+d["category"].lower(),d["name"],"Reference",d["category"]] for d in rel["documents"]])
+for c in cases:
+    for r in searchpages:
+        if r[0]==c['key']+'/':
+            r[3]+=' '+c['area']+' '+c['question']+' '+' '.join(index[i]['name'] for i in c['used'])
+dataset("pages",searchpages)
+# Integrate the standalone composer without giving its stylesheet control of the site shell.
+raw=render(ROOT/"app",patterns)
+composer_css=raw.split("<style>",1)[1].split("</style>")[0]
+composer_css=composer_css.replace(":root{","&{").replace("\nbody{","\n&{")
+composer_body=raw.split("<body>",1)[1].split("</body>",1)[0]
+composer_body=re.sub(r"<header>.*?</header>",'<div hidden><button id="brand"></button><span id="siteLink"></span></div>',composer_body,flags=re.S)
+composer_body=composer_body.replace("← Pattern types","Pattern types").replace("Pattern library</div>","Draft examples for CCO 3.0 review</div>").replace("Choose a pattern type","Design patterns")
+composer_body=composer_body.replace("Common Core Ontologies · Draft 3.0 examples. Purple includes proposed terms and illustrative data.",'Draft 3.0 examples. Purple includes proposed terms and illustrative data. <a download href="../assets/cco-pattern-examples.zip">Download example library (ZIP)</a>')
+composer_body=composer_body.replace("<main>","<div class=\"appMain\">").replace("</main>","</div>",1)
+composer_body=composer_body.replace("Start with a simple graph. Add patterns from any category to see how they connect.","Choose a pattern type. Add examples and see where they share a node. The examples combine CCO 2.2 with provisional terms in purple.")
+composer_css=composer_css.replace(",main",",.appMain")
+(out/"assets/composer.css").write_text(".composer{"+composer_css+"}\n")
+env.globals.update(cases=cases,stories=stories,featured_extensions=featured_extensions,featured=cases[:3],term_map=index,case_keys=[c["key"] for c in cases],ic=icon, pages=pages, mods=mods, counts=counts, total=f"{sum(counts.values()):,}",nav=navigation, menu_labels=menu_labels,
+                   foot=foot, com=community, rel=rel, current=rel["releases"][0], docs=rel["documents"], references=refs, repo=repo,
+                   users=users, projects=projects, project_groups=project_groups, extensions=extensions, date=date, urlquote=quote, composer=Markup(composer_body))
+names={"":"home","review":"review","design-patterns":"composer","classes-and-relations":"explorer","explore":"explore",
+       "extensions":"extensions","downloads":"downloads","quiz":"quiz","404":"lost"}
+learn={"learn","measurements","information","geospatial-tracking","get-started","faq","useful-links"}
+standard={"extension-policy","conformance","standards"}
+for slug, (title,desc,group,ico) in pages.items():
+    prefix=canonical if slug=="404" else ("../" if slug else "./")
+    dest=out/"404.html" if slug=="404" else out/slug/"index.html"
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    key="case" if group=="Examples" else names.get(slug,"learning" if slug in learn else "policies" if slug in standard else "people")
+    canonical_path=canonical+(slug+"/" if slug else "")
+    html=env.get_template("base.html").render(slug=slug,title=title,desc=desc,group=nav_group.get(slug,group),ico=ico,root=prefix,
+                                               canonical=canonical_path,template=key+".html")
+    dest.write_text(html,encoding="utf-8")
+(out/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+    "".join(f'<url><loc>{canonical}{s}</loc></url>\n' for s in [k+"/" if k else "" for k in pages if k!="404"])+"</urlset>\n")
+(out/"robots.txt").write_text("User-agent: *\nDisallow: /docs/assets/photos/\nDisallow: /archive/\nSitemap: "+canonical+"sitemap.xml\n")
+(out/".nojekyll").write_text("")
+print(f"Generated {len(pages)} HTML routes, {sum(counts.values())} active CCO terms, {len(extensions)} project records and {len(patterns['blocks'])} patterns.")

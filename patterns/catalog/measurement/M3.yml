@@ -1,0 +1,10 @@
+title: Number and unit
+version: 0.2.0
+requires: [M2]
+terms:
+  m:reportsParameter: ["reports parameter", "Example", "relation"]
+triples: |
+  ex:report m:reportsParameter "unit-cell length a" .
+  ex:report a m:DecimalValueReport .
+  ex:report m:reportedDecimal 2.80 .
+  ex:report m:reportedIn cco:ont00001478 .

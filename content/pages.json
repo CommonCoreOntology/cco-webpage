@@ -1,0 +1,194 @@
+{
+  "404": [
+    "Page not found",
+    "The page may have moved. Search the site or return to the homepage.",
+    "Help",
+    "search"
+  ],
+  "": [
+    "Common Core Ontologies",
+    "Eleven mid-level ontologies extend Basic Formal Ontology. Explore shared terms for people, places, artifacts, events and information.",
+    "Home",
+    "layers"
+  ],
+  "get-started": [
+    "Get started",
+    "Open the released ontology and follow one example from a person to an action.",
+    "Learn",
+    "book-open"
+  ],
+  "explore": [
+    "Explore CCO",
+    "Browse the eleven modules that make up the Common Core Ontologies.",
+    "Explore",
+    "boxes"
+  ],
+  "classes-and-relations": [
+    "Classes and relations",
+    "Find a term by name or identifier, then explore its definition, parents and related terms.",
+    "Explore",
+    "search"
+  ],
+  "design-patterns": [
+    "Design patterns",
+    "Combine draft examples using CCO 2.2 and illustrative vocabulary. Download diagrams and Turtle.",
+    "Design patterns",
+    "workflow"
+  ],
+  "extensions": [
+    "Extensions and CCO use",
+    "Compare the CCO 2.2 extension lists with community extensions and projects that use CCO. Each record links to its evidence.",
+    "Extensions",
+    "blocks"
+  ],
+  "extension-policy": [
+    "Review process",
+    "How the Governance Board reviews candidates, recognizes extensions and selects versions for distribution.",
+    "Extensions",
+    "clipboard-check"
+  ],
+  "learn": [
+    "Learn CCO",
+    "Start with a short lesson, follow a worked example or check your understanding.",
+    "Learn",
+    "graduation-cap"
+  ],
+  "quiz": [
+    "Knowledge check",
+    "Practice choosing the right entities and relations for a model.",
+    "Learn",
+    "circle-check"
+  ],
+  "geospatial-tracking": [
+    "Geospatial tracking",
+    "Model a moving truck, the places it crosses and the times at which it was observed.",
+    "Learn",
+    "map-pin"
+  ],
+  "information": [
+    "Information and its bearers",
+    "Distinguish what is communicated from the things that carry it.",
+    "Learn",
+    "files"
+  ],
+  "measurements": [
+    "Model a measurement",
+    "Separate the feature of interest from the result of a measurement and the way the value is expressed.",
+    "Learn",
+    "ruler"
+  ],
+  "faq": [
+    "Frequently asked questions",
+    "Practical answers about using CCO, extending it and contributing changes.",
+    "Learn",
+    "circle-help"
+  ],
+  "useful-links": [
+    "Reference library",
+    "Primary documents, recommended tools and supporting standards.",
+    "Learn",
+    "library"
+  ],
+  "standards": [
+    "Standards and alignment",
+    "How CCO relates to Basic Formal Ontology, OWL and standards work.",
+    "Explore",
+    "landmark"
+  ],
+  "conformance": [
+    "Conformance proposal",
+    "What evidence would support a claim that a representation preserves the meaning of CCO?",
+    "Explore",
+    "list-checks"
+  ],
+  "about": [
+    "About CCO",
+    "Learn how the Common Core Ontologies began and how the project is maintained.",
+    "About",
+    "info"
+  ],
+  "board": [
+    "Governance Board",
+    "Project leadership and governance resources.",
+    "About",
+    "users-round"
+  ],
+  "users": [
+    "CCO in use",
+    "Selected applications of CCO, with the evidence and recognition status of each project.",
+    "About",
+    "briefcase-business"
+  ],
+  "publications": [
+    "Publications",
+    "Research on the foundations, development and applications of the Common Core Ontologies.",
+    "About",
+    "book-open-text"
+  ],
+  "community": [
+    "Community",
+    "Bring a modeling question, discuss a proposed change or follow project news.",
+    "Community",
+    "messages-square"
+  ],
+  "office-hours": [
+    "Office hours",
+    "Join an open conversation about BFO, CCO and practical modeling questions.",
+    "Community",
+    "calendar-days"
+  ],
+  "working-groups": [
+    "Working groups",
+    "Find a discussion relevant to your modeling work and learn how to participate.",
+    "Community",
+    "users-round"
+  ],
+  "news": [
+    "News",
+    "Release announcements, project updates and community activity.",
+    "Community",
+    "newspaper"
+  ],
+  "downloads": [
+    "Downloads",
+    "Get the published ontology files, release notes and documentation directly from their maintainers.",
+    "Downloads",
+    "download"
+  ],
+  "review": [
+    "CCO 3.0 community review",
+    "Review proposed changes, test a modeling example and tell the developers what would change for your implementation.",
+    "Community",
+    "messages-square"
+  ],
+  "maritime": [
+    "Shipping",
+    "A shipping report names a vessel and a channel. What can the report tell us about the vessel’s location?",
+    "Examples",
+    "route"
+  ],
+  "manufacturing": [
+    "Manufacturing",
+    "A shop records the length and mass of a machined shaft. Both readings refer to the same part.",
+    "Examples",
+    "ruler"
+  ],
+  "clinical": [
+    "Medical imaging",
+    "A radiologist reviews an MRI image on screen. A colleague with a printout needs to find the report for that image.",
+    "Examples",
+    "microscope"
+  ],
+  "airlift": [
+    "Airfield imagery",
+    "An overhead image shows a truck beside an aircraft. A separate report identifies the aircraft as AC-17.",
+    "Examples",
+    "scan-line"
+  ],
+  "orbital": [
+    "Satellite sensing",
+    "A collection log names a satellite. Instrument telemetry identifies the camera that collected the data.",
+    "Examples",
+    "earth"
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "mission": "The Common Core Ontologies (CCO) give people working in different fields a shared way to describe the same things. A maintenance record and a procurement database can refer to the same machine while describing different events in its life. CCO supplies reusable terms for the machine, the people, the events and the records. Domain specialists add the details particular to their work.",
+  "history": [
+    {
+      "year": 2010,
+      "title": "Origins at CUBRC",
+      "description": "CUBRC began developing CCO through the IARPA Knowledge Discovery and Dissemination program. Early contributors included Ron Rudnicki, Mark Jensen and Alexander P. Cox.",
+      "url": "https://arxiv.org/abs/2404.17758"
+    },
+    {
+      "year": 2017,
+      "title": "Public release",
+      "description": "CUBRC made CCO openly available under the BSD 3-Clause license. The public repository gave users a place to report problems and propose changes.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/LICENSE"
+    },
+    {
+      "year": 2022,
+      "title": "IEEE standards work",
+      "description": "Work began on IEEE P3195, a project on requirements for mid-level ontologies. IEEE P3195.1 addresses CCO specifically.",
+      "url": "https://standards.ieee.org/ieee/3195.1/11026/"
+    },
+    {
+      "year": 2024,
+      "title": "CCO 2.0",
+      "description": "Version 2.0 introduced a new namespace and opaque identifiers. Teams migrating older data can use the release notes to identify the change.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.0-2024-11-06"
+    },
+    {
+      "year": 2026,
+      "title": "CCO 2.2",
+      "description": "The August release refined communication terms, added temporal relations and expanded automated quality checks.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.2"
+    }
+  ],
+  "governance": [
+    {
+      "name": "Governance Board",
+      "description": "The CCO Governance Board sets priorities, oversees development and releases, and decides which extensions receive official recognition. The Board directs technical work and coordinates with other ontology communities.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/README.md#who-oversees-cco-today"
+    },
+    {
+      "name": "Community review",
+      "description": "Anyone can bring a modeling question to Discussions or report a specific problem in Issues. A short example and the version you used help others reproduce the problem.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/discussions/966"
+    }
+  ],
+  "board": [
+    {
+      "name": "John Beverley",
+      "role": "Board member",
+      "affiliation": "University at Buffalo",
+      "url": "https://johnbeverley.com/"
+    },
+    {
+      "name": "Alexander P. Cox",
+      "role": "Board member",
+      "affiliation": "CUBRC",
+      "url": "https://ncor-network.org/docs/affiliates/individuals#core-contributors"
+    },
+    {
+      "name": "Mark Jensen",
+      "role": "Board member",
+      "affiliation": "U.S. Customs and Border Protection",
+      "url": "https://github.com/mark-jensen"
+    },
+    {
+      "name": "J. Neil Otte",
+      "role": "Board member",
+      "affiliation": "Johns Hopkins University Applied Physics Laboratory",
+      "url": "https://ncor-network.org/docs/affiliates/individuals#core-contributors"
+    },
+    {
+      "name": "Barry Smith",
+      "role": "Board member",
+      "affiliation": "University at Buffalo",
+      "url": "https://barry-smith-ontology.github.io/"
+    }
+  ],
+  "adopters": [
+    {
+      "name": "Additive manufacturing",
+      "description": "Buffalo Manufacturing Works maps its Additive Manufacturing Common Data Model to CCO’s Information Entity Ontology. The model distinguishes data fields from the people and objects those fields describe.",
+      "url": "https://github.com/BuffaloMfgWorks/AM-CDM-Ontology-Map"
+    },
+    {
+      "name": "Digital engineering",
+      "description": "The Digital Engineering Framework for Integration and Interoperability uses CCO to connect engineering models across tools. Its handbook includes a worked example of equipment and its functions.",
+      "url": "https://de-knowledgebase.sercuarc.org/CCO.html"
+    },
+    {
+      "name": "Digital twins",
+      "description": "Wilson and colleagues use BFO and CCO to distinguish digital representations from the systems they track and explain how those representations change over time.",
+      "url": "https://ceur-ws.org/Vol-3882/fomi-4.pdf"
+    },
+    {
+      "name": "Health indicators",
+      "description": "Nicholson and Štotl combine CCO terms for information and measurement units with ISO/IEC 11179 metadata. Their example shows how to document what a health indicator measures.",
+      "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2024.1463989/full"
+    },
+    {
+      "name": "Commercial exchange",
+      "description": "Researchers use CCO to refine definitions of buying and selling, showing how the same exchange can be described from the perspectives of different participants.",
+      "url": "https://ceur-ws.org/Vol-2969/paper75-SoLEE.pdf"
+    },
+    {
+      "name": "Provenance",
+      "description": "The PROV-to-BFO project maps provenance terms to BFO, the Relation Ontology and CCO. Its mappings help trace how records were produced and who participated.",
+      "url": "https://github.com/NCOR-Organization/PROV-to-BFO"
+    },
+    {
+      "name": "Cognitive processes",
+      "description": "The Cognitive Process Ontology study shows how to combine its terms with CCO to describe evidence, judgments and the events they concern.",
+      "url": "https://arxiv.org/abs/2005.08078"
+    },
+    {
+      "name": "Joint doctrine",
+      "description": "A 2015 interoperability study used BFO and CCO to organize shared terminology across military information systems.",
+      "url": "https://stids.c4i.gmu.edu/papers/STIDS_2015_T01_Morosoff_etal.pdf"
+    }
+  ],
+  "publications": [
+    {
+      "title": "The Common Core Ontologies",
+      "authors": "Mark Jensen, Giacomo De Colle, Sean Kindya, Cameron More, Alexander P. Cox and John Beverley",
+      "year": 2024,
+      "venue": "Formal Ontology in Information Systems (FOIS)",
+      "url": "https://doi.org/10.3233/FAIA241292",
+      "openUrl": "https://arxiv.org/abs/2404.17758",
+      "key": "the-common-core-ontologies"
+    },
+    {
+      "title": "Middle Architecture Criteria",
+      "authors": "John Beverley, Giacomo De Colle, Mark Jensen, Carter Benson and Barry Smith",
+      "year": 2024,
+      "venue": "ONTOCOM workshop at FOIS",
+      "url": "https://ceur-ws.org/Vol-3882/ontocom-1.pdf",
+      "key": "middle-architecture-criteria"
+    },
+    {
+      "title": "A semantic approach to mapping the Provenance Ontology to Basic Formal Ontology",
+      "authors": "Tim Prudhomme, Giacomo De Colle, Austin Liebers, Alec Sculley, Peihong Karl Xie, Sydney Cohen and John Beverley",
+      "year": 2025,
+      "venue": "Scientific Data",
+      "url": "https://doi.org/10.1038/s41597-025-04580-1",
+      "key": "a-semantic-approach-to-mapping-the-provenance-ontology-to-basic-formal-ontology"
+    },
+    {
+      "title": "Foundations for Digital Twins",
+      "authors": "Finn Wilson, Regina Hurley, Dan Maxwell, Jon McLellan and John Beverley",
+      "year": 2024,
+      "venue": "FOMI workshop at FOIS",
+      "url": "https://ceur-ws.org/Vol-3882/fomi-4.pdf",
+      "key": "foundations-for-digital-twins"
+    },
+    {
+      "title": "A generic framework for the semantic contextualization of indicators",
+      "authors": "Nicholas Nicholson and Iztok Štotl",
+      "year": 2024,
+      "venue": "Frontiers in Computer Science",
+      "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2024.1463989/full",
+      "key": "a-generic-framework-for-the-semantic-contextualization-of-indicators"
+    },
+    {
+      "title": "A Semantic Approach to Spacecraft Verification Planning Using Bayesian Networks",
+      "authors": "Joe Gregory and Alejandro Salado",
+      "year": 2024,
+      "venue": "IEEE Aerospace Conference",
+      "url": "https://doi.org/10.1109/AERO58975.2024.10521072",
+      "key": "a-semantic-approach-to-spacecraft-verification-planning-using-bayesian-networks"
+    },
+    {
+      "title": "Driving digital engineering integration and interoperability through semantic integration of models with ontologies",
+      "authors": "Daniel Dunbar, Thomas Hagedorn, Mark Blackburn, John Dzielski, Steven Hespelt, Benjamin Kruse, Dinesh Verma and Zhongyuan Yu",
+      "year": 2023,
+      "venue": "Systems Engineering",
+      "url": "https://doi.org/10.1002/sys.21662",
+      "key": "driving-digital-engineering-integration-and-interoperability-through-semantic-integration-of-models-with-ontologies"
+    },
+    {
+      "title": "Common Core Conformant Definitions for an Ontology of Commercial Exchange",
+      "authors": "Eric C. Merrell, Olivier Massin and Barry Smith",
+      "year": 2021,
+      "venue": "Joint Ontology Workshops",
+      "url": "https://ceur-ws.org/Vol-2969/paper75-SoLEE.pdf",
+      "key": "common-core-conformant-definitions-for-an-ontology-of-commercial-exchange"
+    },
+    {
+      "title": "Ontology of Plays for Autonomous Teaming and Collaboration",
+      "authors": "David Kasmier, Eric Merrell, Robert Kelly, Barry Smith, Curtis Heisey, Donald Evan Maki, Marc Brittain, Ronald Ankner and Kevin Bush",
+      "year": 2021,
+      "venue": "ONTOBRAS",
+      "url": "https://ceur-ws.org/Vol-3050/Paper1.pdf",
+      "key": "ontology-of-plays-for-autonomous-teaming-and-collaboration"
+    },
+    {
+      "title": "Ontology and Cognitive Outcomes",
+      "authors": "David Limbaugh, Jobst Landgrebe, David Kasmier, Ronald Rudnicki, James Llinas and Barry Smith",
+      "year": 2020,
+      "venue": "arXiv preprint, revised in 2021",
+      "url": "https://arxiv.org/abs/2005.08078",
+      "key": "ontology-and-cognitive-outcomes"
+    },
+    {
+      "title": "Joint Doctrine Ontology: A Benchmark for Military Information Systems Interoperability",
+      "authors": "Peter Morosoff, Ron Rudnicki, Jason Bryant, Robert Farrell and Barry Smith",
+      "year": 2015,
+      "venue": "STIDS",
+      "url": "https://stids.c4i.gmu.edu/papers/STIDS_2015_T01_Morosoff_etal.pdf",
+      "key": "joint-doctrine-ontology-a-benchmark-for-military-information-systems-interoperability"
+    }
+  ],
+  "officeHours": {
+    "title": "BFO–CCO office hours",
+    "description": "Bring a modeling question, a small example or an issue you encountered while using BFO or CCO. Participants set the agenda with the developers. Email NCOR for a Teams invitation or access to the office hours Slack channel. Check your invitation for the next date.",
+    "schedule": "Alternate Fridays, 11 a.m. to noon Eastern · Microsoft Teams",
+    "url": "https://ncor-network.org/docs/events/office-hours",
+    "contact": "info@ncornetwork.org"
+  },
+  "groups": [
+    {
+      "name": "NCOR CCO Working Group",
+      "description": "Discuss design patterns, alignment with other ontologies and proposals for the shared modules. Contact NCOR for current meeting details.",
+      "url": "mailto:info@ncornetwork.org?subject=CCO%20Working%20Group"
+    },
+    {
+      "name": "CCO Developers Group",
+      "description": "The Developers Group implements changes under the direction of the CCO Governance Board. Contributors can help refine definitions, test changes and maintain release tools.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/contributing.md"
+    },
+    {
+      "name": "IEEE Ontology Standards Working Group",
+      "description": "Follow P3195 on mid-level ontologies and P3195.1 on CCO. The project record explains how to join the standards development process.",
+      "url": "https://standards.ieee.org/ieee/3195.1/11026/"
+    },
+    {
+      "name": "NCOR Ontology 101",
+      "description": "A forum for newcomers to practice ontology modeling and discuss technical questions.",
+      "url": "https://ncor-network.org/docs/events/ontology-101"
+    },
+    {
+      "name": "Working group minutes",
+      "description": "Read the archived meeting summaries from the earlier CCO website.",
+      "url": "https://github.com/CommonCoreOntology/cco-webpage/blob/61a7d292584f3df17b85fd7869dc5db51beb1948/docs/working-groups.md#minutes"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12-20",
+      "title": "CCO 3.0 community review",
+      "description": "The requested deadline for general comments is December 29 at noon Eastern. Use the relevant pull request for a specific revision, or Discussion #966 for questions that span proposals.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/discussions/966"
+    },
+    {
+      "date": "2026-08-14",
+      "title": "CCO 2.2 released",
+      "description": "The release updates communication terms, introduces relations for the first and last instants of a process, and improves imports and quality checks.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.2"
+    },
+    {
+      "date": "2026-04-04",
+      "title": "CCO 2.1 released",
+      "description": "The changelog collects revisions to the ontology modules, documentation and tooling, with links to the individual contributions.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.1"
+    },
+    {
+      "date": "2024-11-06",
+      "title": "CCO 2.0 introduced new identifiers",
+      "description": "The release moved CCO terms to a new namespace with opaque identifiers. The notes explain the change for users of earlier versions.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.0-2024-11-06"
+    }
+  ],
+  "contact": [
+    {
+      "name": "Ask a modeling question",
+      "description": "Share an example, explain what you want to represent and describe the inference you expect.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/discussions"
+    },
+    {
+      "name": "Report an issue",
+      "description": "Include your CCO version, the identifiers involved and a minimal example that shows the problem.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/issues"
+    },
+    {
+      "name": "Request an invitation",
+      "description": "Email NCOR to join office hours, ask about a working group or request Slack access.",
+      "url": "mailto:info@ncornetwork.org"
+    },
+    {
+      "name": "Propose a change",
+      "description": "Read the contribution guide before opening a pull request against the development branch.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/contributing.md"
+    }
+  ],
+  "faq": [
+    {
+      "question": "What are the Common Core Ontologies?",
+      "answer": "CCO is a suite of eleven mid-level ontologies built on Basic Formal Ontology (BFO). Its modules cover entities such as people, artifacts, places, events and information that occur across many fields.",
+      "url": "https://arxiv.org/abs/2404.17758"
+    },
+    {
+      "question": "How do BFO, CCO and domain ontologies fit together?",
+      "answer": "BFO supplies general categories such as object and process. CCO adds terms shared across fields. A domain ontology can then describe a particular kind of instrument or procedure using those terms.",
+      "url": "https://github.com/BFO-ontology/BFO-2020"
+    },
+    {
+      "question": "Which release should I use?",
+      "answer": "CCO 2.2 is the current stable release. Use a fixed release tag for reproducible work. CCO 3.0 is under review. For implementations that require stability, the Governance Board recommends waiting until CCO 4.0, planned for June 30, 2027, before a general migration.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/discussions/966"
+    },
+    {
+      "question": "Should I use the merged file or individual modules?",
+      "answer": "Open the merged file for a first look in an ontology editor. Use the modules when your project needs particular imports or you want to trace where a term is defined. Resolve dependencies from the same release.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/latest"
+    },
+    {
+      "question": "How do I suggest a new term?",
+      "answer": "Search the vocabulary and existing issues first. If the meaning is missing, describe the proposed term, give a definition and an example, and explain where it belongs. A term specific to one field may fit better in a domain extension.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/Instructions%20for%20Creating%20a%20New%20Term%20Request.md"
+    },
+    {
+      "question": "Where should I ask a modeling question?",
+      "answer": "Use GitHub Discussions for an open question and Issues for a reproducible problem or a concrete proposal. For a live conversation, bring a small example to BFO–CCO office hours.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/discussions"
+    },
+    {
+      "question": "Who maintains CCO?",
+      "answer": "CUBRC began the project in 2010. The CCO Governance Board directs development and oversees releases. Community members can participate through public discussions, issues and pull requests.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies#who-oversees-cco-today"
+    },
+    {
+      "question": "Can I reuse CCO in a commercial project?",
+      "answer": "CCO is available under the BSD 3-Clause license. Review its requirements for notices, redistribution and use of the copyright holder’s and contributors’ names. The repository license identifies CUBRC as copyright holder.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/LICENSE"
+    },
+    {
+      "question": "Does citing a CCO term make an ontology an official extension?",
+      "answer": "Reusing a term establishes a connection to CCO. Official recognition requires a separate governance decision. When describing reuse, identify the release, imported modules and mappings you rely on.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies#what-is-cco"
+    }
+  ],
+  "learn": [
+    {
+      "title": "A tour of the eleven CCO modules",
+      "description": "Read the open manuscript by the CCO authors. Start with the module closest to the data you model.",
+      "url": "https://arxiv.org/abs/2404.17758",
+      "type": "Guide"
+    },
+    {
+      "title": "The World’s Ontology Ecosystem",
+      "description": "Explore the five-day summer school led by John Beverley and Barry Smith. The course repository pairs recordings with exercises.",
+      "url": "https://github.com/Applied-Ontology-Education/World-s-Ontology-Ecosystem",
+      "type": "Course"
+    },
+    {
+      "title": "What makes an ontology mid-level?",
+      "description": "Read the authors’ proposed criteria and compare shared terms with domain-specific ones.",
+      "url": "https://ceur-ws.org/Vol-3882/ontocom-1.pdf",
+      "type": "Primer"
+    },
+    {
+      "title": "Basic Formal Ontology",
+      "description": "Consult BFO 2020 definitions, OWL files and logical axioms for the categories underlying CCO.",
+      "url": "https://github.com/BFO-ontology/BFO-2020",
+      "type": "Reference"
+    },
+    {
+      "title": "How to request a new term",
+      "description": "Check what a reviewer needs to evaluate your definition, proposed parent and example.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/Instructions%20for%20Creating%20a%20New%20Term%20Request.md",
+      "type": "Guide"
+    },
+    {
+      "title": "Contribute a change",
+      "description": "Follow the project workflow from a GitHub issue to a branch and a pull request.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/contributing.md",
+      "type": "Guide"
+    },
+    {
+      "title": "OWL 2 Primer",
+      "description": "Work through W3C examples of classes, individuals, properties, restrictions and inference.",
+      "url": "https://www.w3.org/TR/owl2-primer/",
+      "type": "Tutorial"
+    },
+    {
+      "type": "Lecture",
+      "title": "Introduction and what you need to succeed",
+      "description": "Summer school, day 1. Meet the tools and practices of ontology engineering and prepare a first example.",
+      "url": "https://www.youtube.com/watch?v=BxRlOgPpNUk",
+      "duration": "4h 53m",
+      "videoId": "BxRlOgPpNUk"
+    },
+    {
+      "type": "Lecture",
+      "title": "Careful modeling",
+      "description": "Summer school, day 2. Work through examples from law and systems engineering and examine how to represent what may not exist.",
+      "url": "https://www.youtube.com/watch?v=z704786jXgs",
+      "duration": "4h 57m",
+      "videoId": "z704786jXgs"
+    },
+    {
+      "type": "Lecture",
+      "title": "The good, bad and ugly of AI",
+      "description": "Summer school, day 3. Assess the output of AI tools on ontology engineering tasks.",
+      "url": "https://www.youtube.com/watch?v=xReLOMPbQf0",
+      "duration": "5h 23m",
+      "videoId": "xReLOMPbQf0"
+    },
+    {
+      "type": "Lecture",
+      "title": "Ontology engineering in a contemporary AI workflow",
+      "description": "Summer school, day 4. Follow how ontology terms, validation and semantic data processing fit into an AI workflow.",
+      "url": "https://www.youtube.com/watch?v=SR0qAvjkgHI",
+      "duration": "5h 39m",
+      "videoId": "SR0qAvjkgHI"
+    },
+    {
+      "type": "Lecture",
+      "title": "The future of ontology engineering",
+      "description": "Summer school, day 5. Bring the week’s exercises together and consider emerging directions for the field.",
+      "url": "https://www.youtube.com/watch?v=sZtLctB6UBk",
+      "duration": "4h 33m",
+      "videoId": "sZtLctB6UBk"
+    }
+  ]
+}

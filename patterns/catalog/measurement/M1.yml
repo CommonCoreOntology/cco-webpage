@@ -1,0 +1,10 @@
+title: Measurement result
+version: 0.2.0
+requires: []
+tags: [crystal, lattice structure, unit-cell length]
+triples: |
+  ex:crystal a bfo:0000040 .
+  ex:structure a bfo:0000019 .
+  ex:structure bfo:0000197 ex:crystal .
+  ex:result a cco:ont00001163 .
+  ex:result cco:ont00001983 ex:structure .

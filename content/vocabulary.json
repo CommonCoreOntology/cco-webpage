@@ -1,0 +1,6 @@
+{
+  "release": "2.2",
+  "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-merged/CommonCoreOntologiesMerged.ttl",
+  "merged_sha256": "a9453382b25b40781c181d6ba44981f228abb76d90d548846713adba9baadb42",
+  "index_sha256": "9051e90606e5c8472e08600e46120e3fc47d5b463d665ea1835c3fa7a20a7718"
+}

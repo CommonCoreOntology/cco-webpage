@@ -1,0 +1,13 @@
+[
+  ["Facility","ont00001098","A ","hospital"," offers MRI scans at two sites."],
+  ["Geospatial","ont00000487","A patient chooses the ","location"," closest to home."],
+  ["Artifact","ont00000771","A technologist prepares the ","MRI scanner","."],
+  ["Quality","ont00000541","The two scanners differ in the ","diameter"," of their openings."],
+  ["Units of Measure","ont00001397","This opening measures 70 ","centimeters"," across."],
+  ["Agent","ont00001262","The ","technologist"," positions the patient for a brain scan."],
+  ["Time","ont00000085","The scan takes twenty ","minutes","."],
+  ["Extended Relation","ont00001857","Acquiring the images ","is part of"," the examination."],
+  ["Information Entity","ont00002004","A monitor and a printout show the same ","image","."],
+  ["Event","ont00000151","A radiologist ","reports"," what the image shows."],
+  ["Currency Unit","ont00001618","The hospital bills for the scan in ","U.S. dollars","."]
+]

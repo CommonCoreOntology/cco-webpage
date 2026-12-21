@@ -1,0 +1,6 @@
+title: Value report
+version: 0.2.0
+requires: [M1]
+triples: |
+  ex:report a m:MeasurementValueReport .
+  ex:report m:reportsValueOf ex:result .

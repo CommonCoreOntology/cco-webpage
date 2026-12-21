@@ -1,0 +1,56 @@
+{# Decorative side elevation. The ship approaches the quay as the text scrolls. #}
+<svg class="port-drawing" viewBox="0 0 640 282" fill="none" aria-hidden="true" focusable="false">
+ <defs>
+  <pattern id="ribs" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0v4" stroke="#171914" opacity=".38" stroke-width="1.25"/></pattern>
+  <pattern id="pilings" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M2 0v10M3 0l8 10" stroke="#4f524e" stroke-width="1.5"/></pattern>
+  <pattern id="windows" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M1 2h2" stroke="#ebede9" stroke-width="2"/></pattern>
+  <g id="dock-crane" stroke="#424642" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M4 0L8-109h41L64 0M4-8l46-93M57-24L8-94M7-62h48M6-52h50" stroke-width="3.6"/>
+   <path d="M4-110l16-49h5l21 49m-16 0l-7-47-6 47" stroke-width="2.6"/>
+   <path d="M-87-112l109-46 65 46M-51-112l73-46 48 46" stroke-width="1.7"/>
+   <path d="M-92-111H90v6H-92zm-9-3h9v9h-9zm163-9h21v12H62z" fill="#424642"/>
+   <path d="M-91-114h163m-164 12H90" stroke-width="1.4"/>
+   <path d="M-61-104v40m10-40v40m-11 0h13"/>
+   <path d="M-66-106h19v7h-19zM-4-4h14v5H-4zm60 0h14v5H56z" fill="#424642"/>
+  </g>
+ </defs>
+ <circle cx="445" cy="98" r="64" fill="#ffbd21"/>
+ <path d="M0 192l50-13 22 4 20-8 13 1 15-6 24 3 40-9 16 2 26-10 40-3 27 1 27-14 20 1 9-5 18-1 28-14 14 3 16-3 19 2 5-4 13 2 23-12 21 3 28 15 20-4 42 12 36-15 8-1v91H0z" fill="#d6d8d1"/>
+ <path d="M0 196l49-4 30-7 30 5 25-4 20 3 37-10 19 2 38-15 8 4 18-2 58 5 27-5 22-13 29-1 65-21 30 1 25 12 50-8 39-4 21-4v83H0z" fill="#b5b9b1"/>
+ <g fill="#8c918b">
+  {% for x,w,h in [(256,21,34),(279,14,56),(294,13,44),(309,16,52),(328,13,39),(348,18,46),(366,13,32),(385,8,61),(397,12,76),(411,16,53),(431,12,42),(449,21,50),(514,14,60),(601,34,71)] %}
+  <rect x="{{x}}" y="{{209-h}}" width="{{w}}" height="{{h}}"/>
+  <rect x="{{x}}" y="{{210-h}}" width="{{w}}" height="{{h}}" fill="url(#windows)" opacity=".5"/>
+  {% endfor %}
+  <path d="M391 164v-35h3v35m7-1v-44h2v44m-2-36v-14h1v14m183 80v-91h6v91m8 0v-99h5v99"/>
+ </g>
+ <g fill="#595e56"><path d="M390 210v-26l25-12 22 12v26zm111 0v-34l25-10 22 10v34zm49 0v-34l25-10 23 10v34zm47 0v-47h43v47z"/></g>
+ <g transform="translate(473 202) scale(.65)" opacity=".68"><use href="#dock-crane"/></g>
+ <g transform="translate(604 207) scale(.82)" opacity=".82"><use href="#dock-crane"/></g>
+ <g transform="translate(497 209) scale(1.08)"><use href="#dock-crane"/></g>
+ <path d="M436 203H640v7H436z" fill="#252922"/><path d="M436 210h204v9H436z" fill="url(#pilings)"/>
+ <path d="M0 216H640M396 220h131m-71 3h157m-113 3h140m-115 5h59m-544-3h125m-149 4h50m-66-9h140m-73 17h66m205 7h126m89-10h54" stroke="#747a71"/>
+ <g class="voyage-ship">
+  <path d="M22 198h335l5-8h57l-8 10-10 18H44l-16-10z" fill="#171a17"/>
+  <path d="M39 214h365l-3 5H44z" fill="#64675e"/>
+  <path d="M23 201h346l9-3h34m-24 4h11m-6 3h5M40 205h14" stroke="#f6f7f3" stroke-width="1"/>
+  <path d="M411 188v-17m-5 8h9M35 196v-16m-5 4h10M61 196v-39h18v39" stroke="#181b17" stroke-width="2"/>
+  <path d="M51 188h35v9H51zm10-33h19v23H61z" fill="#171a17"/>
+  <path d="M62 162h17v7H62z" fill="#ffbd21"/>
+  <path d="M84 197v-53h-6l-3-13h49l-3 13h-7v53z" stroke="#1d211d" stroke-width="2" fill="#fafaf6"/>
+  <path d="M74 131h51v3H74zm5 4h4v5h-3zm6 0h5v5h-5zm7 0h5v5h-5zm7 0h5v5h-5zm7 0h5v5h-5zm7 0h5v5h-5z" fill="#1c201c"/>
+  {% for yy in [147,156,165,174,183,192] %}
+   <path d="M82 {{yy}}h34m-29 4h24" stroke="#232622" stroke-width="1.7" stroke-dasharray="34 0 3 3"/>
+  {% endfor %}
+  <path d="M96 131v-24m-7 8h16m-14-4h10m5 20v-15m-16 13v-9m-10 8h39m-23-8 9 10m-9-10-7 10" stroke="#1a1e18" stroke-width="1.8"/>
+  {% for ht in [3,4,5,4,4,5,5,4,3,3] %}{% set stack=loop.index0 %}
+  {% for tier in range(ht) %}{% set tone=['#fcfcf6','#747974','#d0d1ca','#3c413b'][(stack+tier*3)%4] %}
+  <rect x="{{119+stack*25}}" y="{{186-tier*11}}" width="23.6" height="10.25" fill="{{tone}}" stroke="#20251f" stroke-width="1"/>
+  <rect x="{{119+stack*25}}" y="{{186-tier*11}}" width="23.6" height="10.25" fill="url(#ribs)"/>
+  {% endfor %}{% endfor %}
+  <path d="M21 198h352l4-8h42M374 188v-3h34v3" stroke="#1b1e19" stroke-width="1.6"/>
+  <path d="M21 218h383m-335 4h317m-348 4h127m82 0h150m-269 5h205m-118 5h78" stroke="#30352e" stroke-width="1.7"/>
+ </g>
+ <g stroke="#1c201a" stroke-linecap="round" stroke-width="2"><path d="M178 74q8-2 15 4 3-8 12-10m15 24q6-2 12 3 3-7 11-8m-89-25q5-1 10 3 2-6 7-7"/></g>
+ <path d="M17 242h25m-42 6h74m39 4h90m89-10h125m-333-5h145m95 17h32m68-16h100m-174 24H170m355-16h72m-172 5h57m-87 10h30m-32-35h17" stroke="#9fa59b" stroke-width="1.35"/>
+</svg>

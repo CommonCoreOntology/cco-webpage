@@ -1,0 +1,15 @@
+{% macro picture(c,small=false) %}
+<div class="scene-image image-{{c.image}}{% if small %} smallscene{% endif %}" style="--ratio:{{c.size[0]}}/{{c.size[1]}};--wide:{{(100*c.size[0]/c.size[1])|round(3)}}cqh">
+ <div class="frame">
+ <img width="{{c.size[0]}}" height="{{c.size[1]}}" src="{{root}}assets/art/{{c.image}}.webp" alt="{{c.alt}}" {% if c.key=="maritime" or small %}fetchpriority="high"{% endif %}>
+ <div class="targets">
+ {% for id,x,y,rise in c.pins %}
+ <a class="locator point-{{loop.index}}" href="{{url('classes-and-relations')}}#{{id}}" style="--x:{{x}}%;--y:{{y}}%;--rise:{{rise}}%" aria-label="Look up {{term_map[id].name}}">{% if small %}<b>0{{loop.index}}</b>{% else %}<span>{{term_map[id].name}}</span>{% endif %}</a>
+ {% endfor %}
+ </div>
+ </div>
+</div>
+{% endmacro %}
+{% macro legend(c) %}
+<div class="point-list">{% for id,x,y,rise in c.pins %}<a href="{{url('classes-and-relations')}}#{{id}}"><span>0{{loop.index}}</span> {{term_map[id].name}}</a>{% endfor %}</div>
+{% endmacro %}
