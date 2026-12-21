@@ -8,7 +8,7 @@
 <div class="doclist">{% for i in ['qudt', 'geosparql', 'iof'] %}{{doc(i)}}{% endfor %}</div>
 {{links(['conformance','extension-policy','useful-links'])}}
 {% elif slug=='extension-policy' %}
-<div class="notice"><div><strong>Submissions closed</strong><p>The CCO Governance Board will announce when nominations open. This will be after the release of CCO 4.0 and after June 2027.</p></div></div>
+<div class="notice"><div><strong>Extension nominations</strong><p>The Governance Board determines when it accepts nominations. Use <a href="{{repo}}/discussions">GitHub Discussions</a> to ask about eligibility and submission instructions.</p></div></div>
 <div class="prose"><h2>Who decides?</h2>
 <p>The CCO Governance Board decides whether an extension receives vetted status and which versions may be distributed with CCO. Technical reviewers evaluate the evidence and report their findings to the Board.</p>
 <h2>What the directory records</h2>
@@ -18,17 +18,17 @@
 <li><a href="{{url('extensions')}}#community">Community extensions</a> specialize CCO vocabulary or document an extension. Listing one gives it visibility without granting Board approval.</li>
 <li><a href="{{url('extensions')}}#uses">Projects that use CCO</a> include imports, applications, mappings and documented reuse. An import by itself is insufficient for extension status.</li></ul>
 <h2>How review works</h2>
-<ol><li><b>Submit a version.</b> Once intake opens, link the independently maintained repository, review branch and fixed release or commit. Give the scope, responsible maintainer, license, documentation and supported CCO version. Identify the CCO terms being extended.</li>
+<ol><li><b>Identify the version.</b> Link the independently maintained repository, review branch and fixed release or commit. Give the scope, responsible maintainer, license, documentation and supported CCO version. Identify the CCO terms being extended.</li>
 <li><b>Supply a worked example.</b> Include the domain axioms, a question the model should answer, the expected result and a case that should fail. Provide SPARQL quality checks and instructions for running them.</li>
 <li><b>Review the model.</b> Reviewers resolve the imports, inspect the use of CCO identifiers, check for unintended inferences and reproduce the tests. They post findings for community feedback and request any necessary changes.</li>
 <li><b>Record the decision.</b> The Board reviews the findings and the maintainer’s response. It records the decision, version, scope and any conditions for recognition. The directory reflects that decision.</li></ol>
 <h2>Maintenance and release packaging</h2>
 <p>Authors maintain their extensions in their own repositories outside the CCO organization. Maintainers of vetted extensions track each CCO release. Maintainers document the compatible version, run the quality checks against that version and publish the results.</p>
 <p>For distribution with CCO, the Board also checks licensing, support and compatibility. The release identifies and pins the exact extension version and its dependencies. The project’s own repository remains the source of record.</p>
-<p>The directory preserves the historical CCO 2.2 repository classifications while this workflow takes effect.</p></div>
+<p>The directory records the classifications in each cited release.</p></div>
 <div class="actions">{{local('extensions','View directory','blocks')}}<a class="btn secondary" href="{{repo}}/discussions">Discuss the review process</a></div>
 {% else %}
-<div class="notice"><div><strong>For discussion · CCO 3.0</strong><p>This proposal describes ways to evaluate conformance. It creates no certification program, badges or application process.</p></div></div>
+<div class="notice"><div><strong>For discussion</strong><p>This proposal describes ways to evaluate conformance. It creates no certification program, badges or application process.</p></div></div>
 <div class="prose"><h2>Make a claim someone can check</h2>
 <p>Identify the artifact, exact CCO version, included modules, imports, semantics, vocabulary and intended use. Publish the transformation rules and evidence so that a reviewer can reproduce the comparison.</p>
 <h2>Choose the claim</h2>

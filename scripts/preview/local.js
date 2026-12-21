@@ -72,7 +72,7 @@ function render(f,model,path,params,restoreY){
  f.srcdoc=html;
 }
 const stack=[];
-const primary=['','maritime/','manufacturing/','clinical/','airlift/','orbital/','classes-and-relations/','design-patterns/','downloads/','extensions/','review/'];
+const primary=['','maritime/','manufacturing/','clinical/','airlift/','orbital/','classes-and-relations/','design-patterns/','downloads/','extensions/'];
 const opt=[...primary,...Object.keys(registry.names).filter(p=>!primary.includes(p)).sort((a,b)=>registry.names[a].localeCompare(registry.names[b]))];
 for(const p of opt)page.add(new Option(p?registry.names[p]:'Homepage',p));
 let here=new URL('https://cco.invalid/');

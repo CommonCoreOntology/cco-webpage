@@ -90,7 +90,7 @@ def pattern_examples():
     with zipfile.ZipFile(out/"assets/cco-pattern-examples.zip","w") as bundle:
         def item(name, text):
             bundle.writestr(zipfile.ZipInfo(name),text.encode("utf-8"),zipfile.ZIP_DEFLATED)
-        item("README.txt","Draft pattern examples for CCO 3.0 review. Contains provisional terms.\n"
+        item("README.txt","Draft pattern examples. Some use provisional terms.\n"
              "See catalog.json for identifiers, versions and dependencies. Each example includes its prerequisites.\n")
         item("catalog.json",json.dumps(patterns,indent=2,ensure_ascii=False))
         item("CCO-LICENSE.txt",Path("content/CCO-LICENSE.txt").read_text())
@@ -103,7 +103,7 @@ def pattern_examples():
                 required[k]=blocks[k]
             add(key)
             lines=dict.fromkeys(" ".join(t)+" .\n" for b in required.values() for t in b["triples"])
-            item(key+".ttl","# Draft example for CCO 3.0 review. Uses CCO 2.2 and illustrative vocabulary.\n"+patterns["prefix"]+"".join(lines))
+            item(key+".ttl",f"# Draft example. Uses CCO {vocab['release']} and illustrative vocabulary.\n"+patterns["prefix"]+"".join(lines))
 pattern_examples()
 dataset("terms",terms)
 dataset("history",dict(aliases=read("legacy"),archive=read("historical")))
@@ -111,7 +111,7 @@ navigation=[
     ("Explore",["explore","classes-and-relations","design-patterns","extensions","standards","conformance"]),
     ("Examples",[c["key"] for c in cases]),
     ("Learn",["get-started","learn","quiz","faq","useful-links","publications"]),
-    ("Community",["community","about","board","users","review","office-hours","working-groups","news"])]
+    ("Community",["community","about","board","users","office-hours","working-groups","news"])]
 nav_group={route:heading for heading,routes in navigation for route in routes}
 nav_group["extension-policy"]="Explore"
 menu_labels={"explore":"Ontology modules"}
@@ -143,16 +143,16 @@ composer_css=raw.split("<style>",1)[1].split("</style>")[0]
 composer_css=composer_css.replace(":root{","&{").replace("\nbody{","\n&{")
 composer_body=raw.split("<body>",1)[1].split("</body>",1)[0]
 composer_body=re.sub(r"<header>.*?</header>",'<div hidden><button id="brand"></button><span id="siteLink"></span></div>',composer_body,flags=re.S)
-composer_body=composer_body.replace("← Pattern types","Pattern types").replace("Pattern library</div>","Draft examples for CCO 3.0 review</div>").replace("Choose a pattern type","Design patterns")
-composer_body=composer_body.replace("Common Core Ontologies · Draft 3.0 examples. Purple includes proposed terms and illustrative data.",'Draft 3.0 examples. Purple includes proposed terms and illustrative data. <a download href="../assets/cco-pattern-examples.zip">Download example library (ZIP)</a>')
+composer_body=composer_body.replace("← Pattern types","Pattern types").replace("Pattern library</div>","Draft examples</div>").replace("Choose a pattern type","Design patterns")
+composer_body=composer_body.replace("</footer>",' <a download href="../assets/cco-pattern-examples.zip">Download example library (ZIP)</a></footer>',1)
 composer_body=composer_body.replace("<main>","<div class=\"appMain\">").replace("</main>","</div>",1)
-composer_body=composer_body.replace("Start with a simple graph. Add patterns from any category to see how they connect.","Choose a pattern type. Add examples and see where they share a node. The examples combine CCO 2.2 with provisional terms in purple.")
+composer_body=composer_body.replace("Start with a simple graph. Add patterns from any category to see how they connect.",f"Choose a pattern type. Add examples to see where they share a node. The examples use CCO {vocab['release']}. Purple marks illustrative data and provisional terms.")
 composer_css=composer_css.replace(",main",",.appMain")
 (out/"assets/composer.css").write_text(".composer{"+composer_css+"}\n")
 env.globals.update(cases=cases,stories=stories,featured_extensions=featured_extensions,featured=cases[:3],term_map=index,case_keys=[c["key"] for c in cases],ic=icon, pages=pages, mods=mods, counts=counts, total=f"{sum(counts.values()):,}",nav=navigation, menu_labels=menu_labels,
                    foot=foot, com=community, rel=rel, current=rel["releases"][0], docs=rel["documents"], references=refs, repo=repo,
                    users=users, projects=projects, project_groups=project_groups, extensions=extensions, date=date, urlquote=quote, composer=Markup(composer_body))
-names={"":"home","review":"review","design-patterns":"composer","classes-and-relations":"explorer","explore":"explore",
+names={"":"home","design-patterns":"composer","classes-and-relations":"explorer","explore":"explore",
        "extensions":"extensions","downloads":"downloads","quiz":"quiz","404":"lost"}
 learn={"learn","measurements","information","geospatial-tracking","get-started","faq","useful-links"}
 standard={"extension-policy","conformance","standards"}

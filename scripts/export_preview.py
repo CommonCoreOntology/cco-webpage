@@ -35,7 +35,8 @@ for style,folder in [('fieldwork','')]:
   assert raw.count('@@START@@')==1 and raw.count('@@END@@')==1
   assert not re.findall(r'<(?:script|img) [^>]*src="(?!data:)',raw)
   pages[slug]=raw
- assert len(pages)==31
+ expected=json.loads((preview.parents[1]/'content'/'pages.json').read_text())
+ assert set(pages)=={k+'/' if k else '' for k in expected if k!='404'}, "Preview and public routes differ"
 viewer=(preview/'review-header.html').read_text()
 viewer+='<script id="release" type="application/json">'+json.dumps(r,sort_keys=True,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>\n'
 viewer+='<script>\n'+(preview/'local.js').read_text()+'\n</script></body></html>'

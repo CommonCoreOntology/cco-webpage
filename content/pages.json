@@ -127,7 +127,7 @@
   ],
   "community": [
     "Community",
-    "Bring a modeling question, discuss a proposed change or follow project news.",
+    "Ask a modeling question, report a problem or contribute to CCO.",
     "Community",
     "messages-square"
   ],
@@ -144,8 +144,8 @@
     "users-round"
   ],
   "news": [
-    "News",
-    "Release announcements, project updates and community activity.",
+    "Project updates",
+    "Follow published releases, proposed revisions and discussions in the CCO repository.",
     "Community",
     "newspaper"
   ],
@@ -154,12 +154,6 @@
     "Get the published ontology files, release notes and documentation directly from their maintainers.",
     "Downloads",
     "download"
-  ],
-  "review": [
-    "CCO 3.0 community review",
-    "Review proposed changes, test a modeling example and tell the developers what would change for your implementation.",
-    "Community",
-    "messages-square"
   ],
   "maritime": [
     "Shipping",

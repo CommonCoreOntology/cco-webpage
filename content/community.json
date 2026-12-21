@@ -37,11 +37,6 @@
       "name": "Governance Board",
       "description": "The CCO Governance Board sets priorities, oversees development and releases, and decides which extensions receive official recognition. The Board directs technical work and coordinates with other ontology communities.",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/README.md#who-oversees-cco-today"
-    },
-    {
-      "name": "Community review",
-      "description": "Anyone can bring a modeling question to Discussions or report a specific problem in Issues. A short example and the version you used help others reproduce the problem.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/discussions/966"
     }
   ],
   "board": [
@@ -211,8 +206,7 @@
   ],
   "officeHours": {
     "title": "BFO–CCO office hours",
-    "description": "Bring a modeling question, a small example or an issue you encountered while using BFO or CCO. Participants set the agenda with the developers. Email NCOR for a Teams invitation or access to the office hours Slack channel. Check your invitation for the next date.",
-    "schedule": "Alternate Fridays, 11 a.m. to noon Eastern · Microsoft Teams",
+    "description": "Bring a modeling question or a small example to a conversation with the BFO and CCO developers. NCOR maintains the meeting schedule and joining instructions.",
     "url": "https://ncor-network.org/docs/events/office-hours",
     "contact": "info@ncornetwork.org"
   },
@@ -243,32 +237,6 @@
       "url": "https://github.com/CommonCoreOntology/cco-webpage/blob/61a7d292584f3df17b85fd7869dc5db51beb1948/docs/working-groups.md#minutes"
     }
   ],
-  "news": [
-    {
-      "date": "2026-12-20",
-      "title": "CCO 3.0 community review",
-      "description": "The requested deadline for general comments is December 29 at noon Eastern. Use the relevant pull request for a specific revision, or Discussion #966 for questions that span proposals.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/discussions/966"
-    },
-    {
-      "date": "2026-08-14",
-      "title": "CCO 2.2 released",
-      "description": "The release updates communication terms, introduces relations for the first and last instants of a process, and improves imports and quality checks.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.2"
-    },
-    {
-      "date": "2026-04-04",
-      "title": "CCO 2.1 released",
-      "description": "The changelog collects revisions to the ontology modules, documentation and tooling, with links to the individual contributions.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.1"
-    },
-    {
-      "date": "2024-11-06",
-      "title": "CCO 2.0 introduced new identifiers",
-      "description": "The release moved CCO terms to a new namespace with opaque identifiers. The notes explain the change for users of earlier versions.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.0-2024-11-06"
-    }
-  ],
   "contact": [
     {
       "name": "Ask a modeling question",
@@ -279,11 +247,6 @@
       "name": "Report an issue",
       "description": "Include your CCO version, the identifiers involved and a minimal example that shows the problem.",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/issues"
-    },
-    {
-      "name": "Request an invitation",
-      "description": "Email NCOR to join office hours, ask about a working group or request Slack access.",
-      "url": "mailto:info@ncornetwork.org"
     },
     {
       "name": "Propose a change",
@@ -304,8 +267,8 @@
     },
     {
       "question": "Which release should I use?",
-      "answer": "CCO 2.2 is the current stable release. Use a fixed release tag for reproducible work. CCO 3.0 is under review. For implementations that require stability, the Governance Board recommends waiting until CCO 4.0, planned for June 30, 2027, before a general migration.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/discussions/966"
+      "answer": "For a new project, start with a published release and record its tag. For an existing project, compare the release notes with the terms and relations you use. Test your imports, queries and expected inferences before switching versions.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases"
     },
     {
       "question": "Should I use the merged file or individual modules?",

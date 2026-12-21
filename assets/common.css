@@ -1,7 +1,7 @@
 @font-face{font-family:DM;src:url(type/DMMono_400Regular.ttf);font-display:swap}
 body{--mono:DM,monospace;--head:Inter,Arial,sans-serif;--base:Inter,Arial,sans-serif;--gap:clamp(1.3rem,5.5vw,6rem);--light:#bbb;color:var(--ink);background:var(--paper);--paper:#fff}
 body a{text-decoration-color:currentColor}
-body :is(.btn,.navpanel,.navpanel a,.glyph,.docrow,.tile,.module,.detail,.indexpanel,.iristrip,.filters select,.field-search,.tag,.termlink,.pagerbar button,.notice,.subnavlink,.jump,.review-advice,.guide details,.directory details,#site-search){border-radius:0;box-shadow:none}
+body :is(.btn,.navpanel,.navpanel a,.glyph,.docrow,.tile,.module,.detail,.indexpanel,.iristrip,.filters select,.field-search,.tag,.termlink,.pagerbar button,.notice,.subnavlink,.jump,.guide details,.directory details,#site-search){border-radius:0;box-shadow:none}
 body :is(.navitem,.navitem .ic,.n-ico){color:inherit}
 body .mast :is(.navitem,.n-ico):is(:hover,.current,[aria-expanded=true]){color:var(--mint)}
 body .mast .navdl:hover{background:var(--mint);color:var(--navy)}

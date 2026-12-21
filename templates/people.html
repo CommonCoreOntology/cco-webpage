@@ -1,7 +1,6 @@
 {% macro items(s,icon='file-text') %}<div class="doclist">{% for t in s %}{{row(t.url,t.name,t.description,'',icon)}}{% endfor %}</div>{% endmacro %}
-{% macro newsfeed(articles) %}<div class="timeline">{% for a in articles %}<article><div class="date">{{date(a.date)}}</div><div><h3><a href="{{a.url}}">{{a.title}}</a></h3><p>{{a.description}}</p></div></article>{% endfor %}</div>{% endmacro %}
-{% macro office() %}<div class="featurebox"><span class="glyph">{{ic('calendar-days',26)}}</span><h2>{{com.officeHours.title}}</h2><p><b>{{com.officeHours.schedule}}</b></p><p>{{com.officeHours.description}}</p>
-<div class="actions"><a class="btn mainbtn" href="mailto:{{com.officeHours.contact}}?subject=BFO%20and%20CCO%20office%20hours">{{ic('mail')}}Request an invitation</a><a class="btn secondary" href="{{com.officeHours.url}}">Schedule and details</a></div></div>{% endmacro %}
+{% macro office() %}<div class="featurebox"><span class="glyph">{{ic('calendar-days',26)}}</span><h2>{{com.officeHours.title}}</h2><p>{{com.officeHours.description}}</p>
+<div class="actions"><a class="btn mainbtn" href="mailto:{{com.officeHours.contact}}?subject=BFO%20and%20CCO%20office%20hours">{{ic('mail')}}Contact NCOR</a><a class="btn secondary" href="{{com.officeHours.url}}">Schedule and joining details</a></div></div>{% endmacro %}
 <div class="wrap band{% if slug not in ['users','community','about'] %} reading{% endif %}">
 {% if slug=='about' %}
 <div class="aboutgrid"><div><div class="kicker">Mission</div><h2>One machine, many records</h2><p>{{com.mission}}</p>{{links(['explore','get-started','users'])}}</div><div class="featurebox"><h3>Where CCO fits</h3><p>Basic Formal Ontology supplies categories such as object and process. CCO supplies terms such as {{term('ont00000995','Material Artifact')}} and {{term('ont00000005','Act')}}. A domain ontology can then add a specific type of machine or maintenance activity.</p>{{local('extensions','Explore extensions','','txtlink')}}</div></div>
@@ -23,10 +22,17 @@
 <div class="usergrid">{% for u in users %}<article id="use-{{u.key}}" data-entry="{{u.name}}" data-category="{{u.category}}"><div class="kicker">{{u.category}}</div><h3>{{u.name}}</h3><p>{{u.description}}</p><p><a class="role-link" href="{{url('extensions')}}#project-{{u.project}}">{{projects[u.project].status}}</a></p><div class="jump">{{source(u.url,'View resource','link')}}{% if u.source!=u.url %}{{source(u.source,'Evidence')}}{% endif %}</div></article>{% endfor %}</div>
 <p hidden class="callout" data-empty>No examples match these filters.</p></div>
 <div class="callout"><p>Sources describe particular uses or versions. For details about domain ontology extensions and candidates, see the {{source(url('extensions'),'project directory')}}.</p></div>
-{% elif slug=='news' %}<span id="news"></span><span id="coming-soon"></span>{{newsfeed(com.news)}}{{source(repo+'/releases','Release archive','github')}}
+{% elif slug=='news' %}<span id="news"></span><span id="coming-soon"></span>
+<div class="doclist">
+{{row(repo+'/releases','Releases','Find published versions, release notes and downloadable ontology files.','GitHub','tag')}}
+{{row(repo+'/discussions','Discussions','Follow announcements and join conversations about modeling decisions.','GitHub','messages-square')}}
+{{row(repo+'/pulls','Pull requests','Inspect proposed changes and comment on the relevant files.','GitHub','files')}}
+{{row(repo+'/issues','Issues','Check reported problems and requests for new terms.','GitHub','message-circle')}}
+</div>
+{{links(['downloads','community'])}}
 {% elif slug=='community' %}
 <div class="aboutgrid"><div><h2>Get involved</h2>{{items(com.contact,'message-circle')}}</div>{{office()}}</div>
-{{section('Latest updates')}}{{newsfeed(com.news[:2])}}{{links(['review','news','working-groups','office-hours','faq'])}}
+{{links(['news','working-groups','office-hours','faq'])}}
 {% elif slug=='office-hours' %}
 {{office()}}{{section('Bring a small example')}}<div class="prose"><p>Describe the question your data should answer, the terms you have tried and one outcome you did not expect. Include your CCO version. A short diagram or a few Turtle statements help others reproduce the issue.</p><p>For an example you can share in the meeting, open the pattern composer, choose the relevant patterns and copy the address from your browser.</p></div>{{links(['design-patterns','faq','working-groups'])}}
 {{section('Questions from the community')}}{% for faq in com.faq[:4] %}<details class="guide"><summary>{{faq.question}}{{ic('chevron-down')}}</summary><div>{{faq.answer}}</div></details>{% endfor %}

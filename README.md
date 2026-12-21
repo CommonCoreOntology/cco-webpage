@@ -4,7 +4,7 @@ Source for [the CCO website](https://commoncoreontology.github.io/cco-webpage/).
 
 ## Fieldwork
 
-The homepage features shipping, manufacturing and medical imaging. Visitors can swipe or scroll sideways through the photographs or select their titles by mouse or keyboard. Each label links to its term. A separate satellite example follows the module list. Explore contains the module list, patterns and project directory. The Examples menu also includes airfield imagery and satellite sensing. Each example uses CCO 2.2 with fictional records and illustrative imagery. Featured examples are the first three in the case list. CCO 3.0 examples in the pattern composer remain separate.
+The homepage features shipping, manufacturing and medical imaging. Visitors can swipe or scroll sideways through the photographs or select their titles by mouse or keyboard. Each label links to its term. A separate satellite example follows the module list. Explore contains the module list, patterns and project directory. The Examples menu also includes airfield imagery and satellite sensing. Each example uses CCO 2.2 with fictional records and illustrative imagery. Featured examples are the first three in the case list. The pattern composer identifies draft examples and provisional terms separately.
 
 The three homepage stories are listed in [module-stories.json](content/module-stories.json). Selecting a photograph or using the story menu updates the photograph, case summary, illustration and eleven links together. Direct links use `?case=maritime#modules`, `?case=manufacturing#modules` or `?case=clinical#modules`. The illustrations respond to normal scrolling and respect reduced-motion settings.
 
@@ -48,7 +48,7 @@ After the build, run `python scripts/export_preview.py CCO-Fieldwork.html` to cr
 | Update downloads and reference documents | `content/releases.json` | Keep the newest published tag first. Its first file is the merged ontology. Keep document keys stable and verify checksums. |
 | Refresh term definitions, classifications or synonyms | [Vocabulary rebuild guide](docs/vocabulary.md) | Regenerate against a release tag. Keep old identifiers and aliases resolvable. Check removals and changed module assignments. |
 | Update a project or add evidence | `content/extensions.json`, `content/extension-groups.json` and `content/users.json` | Use a stable `key` for links. Include a primary source, the observed relationship and its limits. |
-| Update board, working groups, news, meetings, lectures or publications | `content/community.json` and `templates/people.html`, `templates/learning.html` | Check current names, dates, channels, recordings and primary sources. |
+| Update board, working groups, contact links, lectures or publications | `content/community.json` and `templates/people.html`, `templates/learning.html` | Check current names, dates, channels, recordings and primary sources. |
 | Update editorial copy, policy or a lesson | `templates/` | Keep proposals labeled. Get approval before presenting a policy as adopted. |
 | Add a page or module | `content/pages.json`, `content/modules.json`, `build.py` and `templates/` | Register its template, navigation and search entry. Preserve published paths. |
 | Adjust appearance or interactions | `assets/` and `patterns/app/` | Test a phone, a desktop, keyboard focus, reduced motion, direct links and downloaded files. |
@@ -60,8 +60,8 @@ Search is built from the same sources as the public pages. Term data loads when 
 - Choose exactly one status per record. Vetted and candidate designations require a documented Board decision or the corresponding location in the official release. For community extensions, cite a project-specific CCO specialization or an explicit description from the authors. For simple imports, reuse, alignment of other vocabularies, examples and applications, use **Uses CCO**. Omit entries with only a shared BFO foundation or a passing reference.
 - Each project needs a stable `key` and an evidence link. Every record in `content/users.json` must reference the corresponding directory key through its `project` field. The public status then follows the directory automatically. Keep historical evidence version-specific. Use the optional `historical` flag for a snapshot or archived project, `modules` for a searchable suite inventory, and `alternate` with `alternateLabel` for a second source.
 - Cite a file or publication demonstrating the relationship. Prefer versioned links or specific commits. Keep the permission to bundle an extension separate from listing it.
-- Keep release downloads, browsable vocabulary, examples under review, training material and proposed conformance criteria clearly distinguished. Confirm the opening conditions in the extension policy before enabling intake.
-- For a model release, update `latest` and `releases` together. Check the tag's files and publisher checksums. Refresh the vocabulary, worked examples, pattern term registry, candidate locations, notices and editorial text in one pull request. Search the source for version-specific wording and stale paths. Never predict release asset names.
+- Keep release downloads, browsable vocabulary, draft examples, training material and proposed conformance criteria clearly distinguished.
+- For a model release, update `latest` and `releases` together. Check the tag's files and publisher checksums. Refresh the vocabulary, worked examples, pattern term registry, candidate locations and editorial text in one pull request. Search the source for version-specific wording and stale paths. Never predict release asset names.
 - The browser shows selected explicit assertions in a tagged OWL release. A successful website build checks the files and links. Ontology review and reasoning remain separate.
 
 ## Pull requests and deployment
@@ -77,8 +77,10 @@ Revert a later change through a pull request to restore a previous version. For 
 
 The ontology material includes [CCO](content/CCO-LICENSE.txt) and [BFO](content/BFO-LICENSE.txt) attribution and license notices. Preserve both with extracted content. The site uses [Lucide icons](assets/lucide-LICENSE.txt), [Barlow Condensed](assets/type/barlow-condensed.txt), [DM Mono](assets/type/dm-mono.txt), [Inter](assets/fonts/inter-LICENSE.txt), [Manrope](assets/fonts/manrope-LICENSE.txt) and [Dagre with Graphlib](patterns/app/DAGRE-LICENSE.txt). The GitHub icon is from [Font Awesome Free](https://fontawesome.com/license/free) by Fonticons, Inc., used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and scaled for the footer. Project names and logos belong to their respective owners.
 
-## Updating the review page
+## Maintaining the public site
 
-The active review is at `templates/review.html`. The banner is in `templates/home.html`. At the comment deadline the script in `assets/site.js` replaces the deadline reminder with a schedule link. Before releasing a later site, revise the banner, review page, news, FAQ, downloads, lessons, draft notices and extension classifications together. A calendar date alone never changes the ontology version. Verify the published release and follow [the vocabulary checks](docs/vocabulary.md#release-checks).
+Put announcements, deadlines and invitations to comment in GitHub Discussions. Keep the release record in GitHub Releases. The Project updates page preserves the old /news/ address and links to these sources. NCOR maintains the schedule for office hours. Check the Board list, working groups, contact information and outbound links periodically.
+
+Dates in project history, publication records and release evidence identify sources. Keep those dates with the records. Describe the ontology version actually indexed here and follow [the vocabulary checks](docs/vocabulary.md#release-checks) to adopt a new release.
 
 Development links for Barcode, Familial Relations and MRO go to the independent repositories. Their historical evidence remains pinned to the CCO 2.2 tag. A change of repository does not by itself change the ontology IRI, confer vetting for a later release or authorize distribution.

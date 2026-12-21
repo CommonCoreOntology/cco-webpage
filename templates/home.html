@@ -2,10 +2,10 @@
 <div class="field-home">
 <section class="cover" aria-labelledby="site-title">
  <div class="wrap cover-copy">
-  <div class="imprint"><i></i>Release {{current.version}} <span>/</span> {{mods|length}} modules</div>
+  <div class="imprint"><i></i>{{mods|length}} modules <span>/</span> {{total}} terms</div>
   <h1 id="site-title">Common Core<br>Ontologies</h1>
   <p>CCO is a suite of mid-level ontologies extending Basic Formal Ontology. It provides shared terms for people, places, artifacts, events and information.</p>
-  <div class="cover-actions"><a class="field-button" href="{{url('classes-and-relations')}}">Browse {{total}} terms</a><a href="{{url('get-started')}}">Get started</a></div>
+  <div class="cover-actions"><a class="field-button" href="{{url('classes-and-relations')}}">Browse terms</a><a href="{{url('get-started')}}">Get started</a></div>
  </div>
  <div class="photo-strip" role="group" aria-label="Illustrated examples">
  {% for c in featured %}
@@ -76,5 +76,4 @@
   <li><a href="{{url('extensions')}}#project-{{key}}"><span>{{field}}</span><strong>{{projects[key].name}}</strong></a></li>
  {% endfor %}</ul>
 </section>
-<aside class="wrap dispatch"><a href="{{url('review')}}">CCO 3.0 community review</a><span class="review-date">Comments due December 29, 2026 at noon ET</span></aside>
 </div>

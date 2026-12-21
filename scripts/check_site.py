@@ -91,7 +91,17 @@ for path,p in pages.items():
     for link in p.refs:validate(link,path)
 for row in json.loads((dist/"assets/pages.js").read_text().split("=",1)[1].strip().rstrip(";")):
     if row[0]:validate(row[0],"index.html")
-ET.parse(dist/"sitemap.xml")
+# Keep the permanent sources accessible without a calendar or hand-written feed.
+community=content("community")
+check("news" not in community and "schedule" not in community["officeHours"],"Keep announcements and meeting times at their source")
+check(community["officeHours"]["url"] in pages["office-hours/index.html"].refs,"Missing office hours schedule")
+check({"news","coming-soon"} <= pages["news/index.html"].ids,"Missing historic News anchors")
+for route in ("releases","discussions","issues","pulls"):
+    check("https://github.com/CommonCoreOntology/CommonCoreOntologies/"+route in pages["news/index.html"].refs, "Missing project source "+route)
+check("../assets/cco-pattern-examples.zip" in pages["design-patterns/index.html"].refs,"Missing pattern download")
+sitemap=ET.parse(dist/"sitemap.xml")
+published={e.text for e in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+check(published=={base+(slug+"/" if slug else "") for slug in content("pages") if slug!="404"}, "Sitemap and published routes differ")
 check(len(Graph().parse(dist/"assets/inspection.ttl",format="turtle"))==3,"Lesson data error")
 with ZipFile(dist/"assets/cco-pattern-examples.zip") as z:
     check(z.testzip() is None,"Damaged example ZIP")

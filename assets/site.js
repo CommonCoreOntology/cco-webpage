@@ -10,8 +10,6 @@ localize();
 one('.skip').addEventListener('click',e=>{
  e.preventDefault(); const main=one('#main');main.tabIndex=-1;main.focus({preventScroll:true});main.scrollIntoView();
 });
-const deadline=Date.parse('2026-12-29T12:00:00-05:00');
-if(Date.now()>=deadline && one('.review-date'))one('.review-date').textContent='See the review schedule and migration guidance';
 
 const nav=one('#site-menu'), hamburger=one('#toggle-menu');
 const panels=all('.navgroup button');
