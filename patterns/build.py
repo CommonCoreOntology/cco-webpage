@@ -151,21 +151,25 @@ def catalog(root=ROOT):
     order = list(families)
     blocks.sort(key=lambda b: (order.index(b["family"]), b["id"] != families[b["family"]]["start"],
                                [int(s) if s.isdigit() else s for s in re.split(r"(\d+)", b["id"])]))
-    data = dict(version=settings["version"], source=settings["source"], prefix=header,
+    data = dict(version=settings["version"], source=settings["source"], prefix=header, namespaces=ns,
                 families=list(families.values()), blocks=blocks)
     for i, key in enumerate(["labels", "vocabulary", "kinds"]):
         data[key] = {k: v[i] for k, v in terms.items()}
-    data["labels"]["a"] = "rdf:type"
+    data["labels"]["a"] = "is an instance of"
     return data
 
 
 def render(source, data):
     def read(name):
         return (source / name).read_text(encoding="utf-8")
+    # Keep the parser's syntax and release notes out of the public diagram data.
+    diagram = {key: data[key] for key in ("families", "namespaces", "labels", "vocabulary", "kinds")}
+    diagram["blocks"] = [{key: b[key] for key in ("id", "family", "title", "tags", "requires", "triples")}
+                         for b in data["blocks"]]
     replacements = {
         "LICENSE": read("DAGRE-LICENSE.txt"), "SEARCH": SEARCH, "DAGRE": read("dagre.min.js"),
         "APP": read("composer.js") + "\n" + read("ui.js"),
-        "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c"),
+        "DATA": json.dumps(diagram, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c"),
     }
     return re.sub(r"@@([A-Z]+)@@", lambda match: replacements[match[1]], read("layout.html"))
 

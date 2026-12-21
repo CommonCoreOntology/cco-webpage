@@ -1,5 +1,5 @@
 title: QUDT lookup
-version: 0.2.0
+version: 0.2.1
 requires: [M3]
 triples: |
   cco:ont00001478 bridge:unitCode unit:ANGSTROM .

@@ -1,6 +1,6 @@
 # Contributing a CCO design pattern
 
-Each pattern is a small YAML file. GitHub assembles the catalog, checks the input and builds the composer. Its public location is `design-patterns/` relative to the CCO homepage. The starting eight entries are draft examples for review.
+Each pattern is a small YAML file. GitHub assembles the catalog, checks the input and builds the composer. Its public location is `design-patterns/` relative to the CCO homepage. The site displays each pattern as a diagram and a table of labeled relationships. Only the diagram is available to save as an SVG image. The build checks each pattern’s source data before rendering it.
 
 ## Add or edit a pattern from GitHub
 
@@ -16,15 +16,15 @@ Each pattern is a small YAML file. GitHub assembles the catalog, checks the inpu
 | `catalog/measurement` | Measurement | M1 |
 | `catalog/space` | Geospatial | S1 |
 | `catalog/information` | Information & roles | P1 |
-| `catalog/grounding` | Grounding realizables | R1 |
+| `catalog/grounding` | Dispositions and their grounds | R1 |
 
 ## An example contribution
 
 Copy `example.yml` into `catalog/measurement/M5.yml`. It contributes a second result for the same lattice structure by importing M1, reusing `ex:structure` and introducing `ex:secondResult`. You should see two results, one lattice structure and one crystal. The assertions alone do not establish that separate measurement processes occurred. This demonstration file is outside the catalog until you intentionally submit it.
 
 - Use prefixed names, `a` for type, decimals or integers, true/false, or a double-quoted string with an optional language or XSD datatype. The accepted syntax is a small, line-oriented subset of Turtle. Avoid blank nodes, lists, multiline strings, abbreviations for repeated subjects and inline comments.
-- Each entry under `terms` is a three-item array of label, vocabulary and kind. Kinds are `class`, `instance` and `relation`. Use `Example` for proposed terms or illustrative individuals. Reserve `CCO` and `BFO` for verified identifiers in those vocabularies. Check all additions against the intended version. Existing seeds reference CCO 2.2 terms plus provisional proposals.
-- Use `requires: []` for an independent example. Shared IRIs join automatically. Equal labels alone never merge nodes. Shared metadata must agree wherever a term is defined. Move reusable term declarations into `settings.yml` if several patterns rely on them.
+- Each entry under `terms` is a three-item array of label, vocabulary and kind. Kinds are `class`, `instance` and `relation`. Use `Example` for proposed terms or illustrative individuals. Reserve `CCO` and `BFO` for verified identifiers in those vocabularies. Check all additions against the intended version. Record the release behind the vocabulary in the source field in `settings.yml`.
+- Use `requires: []` for an independent example. Shared identifiers join automatically. Equal labels alone never merge nodes. Shared metadata must agree wherever a term is defined. Move reusable term declarations into `settings.yml` if several patterns rely on them.
 - To add a new type, add its title, description, ID and default pattern under `families` in `settings.yml` and give it a matching catalog folder. To add an external namespace, review its prefix and source once in settings. New layouts or interactions are developer work.
 
 ## Review and publishing
