@@ -3,7 +3,7 @@ const icons={
  pin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.6"/>',
  flow:'<path d="M7 6h5a4 4 0 0 1 4 4v3m-8 5h4m3-7 1 2 2-2"/><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="2" y="15" width="6" height="6" rx="1"/><path d="m12 18 5-4 5 4-5 4z"/>',
  layers:'<path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/>'};
-let chosen=new Set(),data=build(chosen),spec=null,pos=null,svg='',focus=null,selectedTab='triples',homePage=0,sidePage=0,tablePage=0,zoom=1;
+let chosen=new Set(),data=build(chosen),spec=null,pos=null,svg='',focus=null,homePage=0,sidePage=0,tablePage=0,zoom=1;
 const per=12;
 function pager(el,total,page,step,go){
  el.replaceChildren();el.hidden=total<=step;if(el.hidden)return;
@@ -32,7 +32,7 @@ function start(key){
  const b=byId.get(key);if(!b)return;
  chosen=new Set([key]);sidePage=0;$('home').hidden=true;$('workspace').hidden=false;
  $('family').value=b.family;$('search').value='';$('types').checked=true;$('flow').value='auto';
- $('data').open=false;selectedTab='triples';update();window.scrollTo(0,0);if(matchMedia('(max-width:730px)').matches)$('board').scrollIntoView({block:'start'});
+ $('data').open=false;update();window.scrollTo(0,0);if(matchMedia('(max-width:730px)').matches)$('board').scrollIntoView({block:'start'});
 }
 function library(){
  const needle=$('search').value.trim(),filtered=matches(needle,needle?'':$('family').value);
@@ -73,10 +73,10 @@ function showFocus(which){
   const node=el.hasAttribute('data-node'),i=Number(el.dataset.node??el.dataset.arc??el.dataset.edge);
   el.classList.toggle('dim',!!which&&!(node?nodeSet:edgeSet).has(i));el.classList.toggle('active',!!which&&i===which.num&&node===(which.kind==='node'));
  }
- if(!which){$('reader').textContent=chosen.size?'Select a node or relation to see its identifier and the patterns that use it.':'No patterns selected.';return}
+ if(!which){$('reader').textContent=chosen.size?'Select a node or relation to see which patterns use it.':'No patterns selected.';return}
  const idx=which.num,isNode=which.kind==='node',rec=isNode?spec.nodes[idx]:spec.edges[idx],t=isNode?rec:rec.p;
  const details=isNode?(rec.types.size?'Type · '+[...rec.types].join(', '):''):(rec.a.name+' → '+rec.p.name+' → '+rec.o.name);
- $('reader').innerHTML='<button class="quiet" id="unfocus">Clear focus</button><div><b style="color:'+t.color+'">'+esc(t.name)+'</b> &nbsp; '+esc(t.origin)+' · '+(isNode?rec.shape:'relation')+' · '+esc([...rec.sources].join(' + '))+'</div><div class="mono">'+esc(t.key)+'</div>'+(details?'<div>'+esc(details)+'</div>':'');
+ $('reader').innerHTML='<button class="quiet" id="unfocus">Clear focus</button><div><b style="color:'+t.color+'">'+esc(t.name)+'</b> &nbsp; '+esc(t.origin)+' · '+(isNode?rec.shape:'relation')+' · '+esc([...rec.sources].join(' + '))+'</div>'+(t.lit?'':'<div class="mono">'+esc(t.key)+'</div>')+(details?'<div>'+esc(details)+'</div>':'');
  $('unfocus').onclick=()=>showFocus(null)
 }
 function setSize(reset=false){
@@ -90,32 +90,30 @@ function setSize(reset=false){
 }
 function draw(){
  spec=plan(data,$('types').checked);const v=$('viewport');
- $('stat').textContent=spec.nodes.length+' nodes · '+spec.edges.length+' visible edges · '+data.triples.length+' triples';
+ $('stat').textContent=spec.nodes.length+' nodes · '+spec.edges.length+' of '+data.triples.length+' connections shown';
  $('drawing').style.cssText='';svg='';pos=null;
  if(spec.nodes.length){
   pos=positionGraph(spec,$('flow').value,v.clientWidth,v.clientHeight);
   svg=svgFor(spec,pos);$('drawing').innerHTML=svg;setSize(true);
  }else{$('drawing').innerHTML='<p class="blank">Choose a pattern to start a graph.</p>'}
  for(const i of ['svg','more','less','fit'])$(i).disabled=!svg;
- $('ttl').disabled=!data.triples.length;
  showFocus(null)
 }
 function inspect(){
  if(!$('data').open)return;
  const parent=$('dataContents');
- for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===selectedTab));
- if(selectedTab==='turtle'){parent.innerHTML='<pre></pre>';parent.firstChild.textContent=data.ttl;return}
- const cells=ts=>ts.map(t=>'<td class="mono" style="color:'+t.color+'" title="'+esc(t.key)+'">'+esc(t.v==='a'?'rdf:type':t.v)+'</td>').join('');
- parent.innerHTML='<div class="tablewrap"><table><thead><tr><th>Subject</th><th>Relation</th><th>Object</th><th>From</th></tr></thead><tbody>'+data.triples.slice(tablePage*50,tablePage*50+50).map(t=>'<tr>'+cells([t.a,t.p,t.o])+'<td>'+esc([...t.sources].join(', '))+'</td></tr>').join('')+'</tbody></table></div><div id="tablePager"></div>';
+ if(!data.triples.length){parent.textContent='Choose a pattern to see its relationships.';return}
+ const cell=t=>'<td style="color:'+t.color+'"'+(t.lit?'':' title="'+esc(t.key)+'"')+'>'+esc(t.name)+'</td>';
+ const row=t=>'<tr>'+[t.a,t.p,t.o].map(cell).join('')+'<td>'+esc([...t.sources].join(', '))+'</td></tr>';
+ parent.innerHTML='<div class="tablewrap"><table><thead><tr><th>Subject</th><th>Relation</th><th>Object</th><th>Pattern</th></tr></thead><tbody>'+
+  data.triples.slice(tablePage*50,tablePage*50+50).map(row).join('')+'</tbody></table></div><div id="tablePager"></div>';
  pager($('tablePager'),data.triples.length,tablePage,50,n=>{tablePage=n;inspect()})
 }
-function save(ext){
- const type=ext==='ttl'?'text/turtle':'image/svg+xml';
- const blob=new Blob([ext==='ttl'?data.ttl:svg],{type:type+';charset=utf-8'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CCO-'+(data.parts.length<=8?data.parts.map(b=>b.id).join('-'):'combined-pattern')+'.'+ext;
+$('svg').onclick=()=>{
+ const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CCO-'+(data.parts.length<=8?data.parts.map(b=>b.id).join('-'):'combined-pattern')+'.svg';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
-}
-$('ttl').onclick=()=>save('ttl');$('svg').onclick=()=>save('svg');
+};
 $('clear').onclick=()=>{chosen.clear();update()};
 $('home').onclick=e=>{const target=e.target.closest('[data-start]');if(target)start(target.dataset.start)};
 $('back').onclick=$('brand').onclick=goHome;
@@ -136,7 +134,7 @@ $('drawing').onclick=e=>{
 $('drawing').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
 $('expand').hidden=!document.fullscreenEnabled;
 $('expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('board').requestFullscreen()}catch(_){$('expand').hidden=true}};
-$('data').ontoggle=inspect;for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{selectedTab=b.dataset.tab;inspect()};
+$('data').ontoggle=inspect;
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!$('workspace').hidden)draw()},100)});
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&focus)showFocus(null)});

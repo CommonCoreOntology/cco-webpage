@@ -12,7 +12,7 @@ header{background:var(--navy);color:#fff;border-top:3px solid #36ba96}
 .navbar,footer,main{max-width:1610px;margin:auto;padding:0 clamp(16px,3%,55px)}
 .navbar{display:flex;align-items:center;gap:14px;min-height:66px}
 .brand{display:flex;gap:10px;align-items:center;background:none;border:0;color:white;font-size:17px;font-weight:700;padding:6px 0;letter-spacing:.4px}.brand:hover{background:transparent}.navname{color:#ddebea;font-size:15px;border-left:1px solid #40606a;padding-left:15px}
-.homeLink{color:#cae9de;text-decoration:none;margin-left:auto;font-size:13px;white-space:nowrap}.homeLink[hidden]+.version{margin-left:auto!important}.homeLink:hover{text-decoration:underline}.version{margin-left:auto;font-size:12px;color:#c1ddd9;white-space:nowrap;letter-spacing:.3px}
+.homeLink{color:#cae9de;text-decoration:none;margin-left:auto;font-size:13px;white-space:nowrap}.homeLink:hover{text-decoration:underline}
 .row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.spread{justify-content:space-between}.card{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 6px #16364504}.padded{padding:19px}
 #home{max-width:1030px;margin:auto;padding:clamp(34px,5.2vh,72px) 0 24px}#home h1{margin:9px 0 12px}#home .intro{font-size:16px;color:#516672;max-width:42rem}
 .search{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #beced3;background:#fff;border-radius:9px;width:100%}.search svg{flex:none;color:#497078}.search input{width:100%;min-width:0;outline:none;border:0;background:none;font-size:14px}.search:focus-within{outline:2px solid #5bafa1;outline-offset:1px}
@@ -48,28 +48,28 @@ button.item{border:0;border-bottom:1px solid var(--line);border-radius:0;padding
 #drawing g:focus-visible{outline:2px solid #ddb060;outline-offset:2px}#drawing g.dim{opacity:.16}
 #reader{font-size:13px;background:#f6f9fa;padding:12px 18px;overflow-wrap:anywhere;color:#445d6c}#reader b{font-size:14px}#reader div+div{margin-top:5px}#reader .quiet{float:right;padding:0 4px}.mono,.id,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
 #data{margin-top:15px;min-width:0}.exports{padding:13px 17px}.exports .small{max-width:27rem}.exports button{font-size:13px}
-details>summary{font-size:16px;font-weight:650;cursor:pointer;padding:16px 19px}details[open]>summary{border-bottom:1px solid var(--line)}.tabs{padding:14px;display:flex;gap:6px}.tabs button{font-size:13px}.tabs button[aria-pressed=true]{background:#204656;color:white;border-color:#204656}
-#dataContents{padding:0 14px 14px}pre{background:#102e3b;color:#edfaf8;font:13px/1.6 ui-monospace,monospace;border-radius:9px;padding:17px;overflow:auto;max-height:410px;margin:0}
-table{border-collapse:collapse;white-space:nowrap;font-size:13px;width:100%}td,th{padding:9px;text-align:left;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#f0f5f5}table .mono{font-size:12px}.tablewrap{overflow:auto;max-height:365px}
+details>summary{font-size:16px;font-weight:650;cursor:pointer;padding:16px 19px}details[open]>summary{border-bottom:1px solid var(--line)}
+#dataContents{padding:14px}
+table{border-collapse:collapse;overflow-wrap:anywhere;font-size:13px;width:100%;min-width:460px}td,th{padding:9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#f0f5f5}.tablewrap{overflow:auto;max-height:365px}
 footer{padding-block:14px 28px;color:#637580;font-size:12px;text-align:center}
 .blank{line-height:1.6;max-width:19rem;margin:auto;text-align:center;padding:18px;color:var(--muted)}
 @media (max-width:960px){.navbar,main,footer{padding-inline:14px}.columns{gap:12px;grid-template-columns:232px minmax(0,1fr)}aside,.padded{padding:13px}.family{padding:17px;gap:11px}.family .ft{font-size:18px}.legends{padding:0 13px 13px}.navname{font-size:14px}}
-@media (max-width:730px){#home{padding-top:27px}.columns,#familyGrid{grid-template-columns:minmax(0,1fr)}.family{padding:18px 15px}#familyGrid{gap:11px}#home .search{margin:15px 0}#home h1{font-size:33px;letter-spacing:-.8px}#home .intro{font-size:14px}.navbar{gap:9px;min-height:55px}.navname{font-size:12px;padding-left:10px}.brand{font-size:15px}.version{font-size:10px}.navbar:has(.homeLink:not([hidden])) .version{display:none}#workspace{padding:11px 0 0}.crumb{margin-bottom:10px}.crumb span{display:none}#viewport{height:52vh;min-height:335px}.item{font-size:13px;padding:8px}.item .id{font-size:10px}#matches{max-height:215px;overflow:auto}#chosen{display:flex;flex-wrap:wrap;max-height:120px}.chip{padding:4px 8px}.legends{font-size:11px}.toolbar{gap:6px}.toolbar button{padding:6px 8px}.key{gap:6px 10px}#selected{margin-top:9px;padding-top:9px}.exports{padding:12px}.exports .small{font-size:12px}.field{margin:7px 0}.field select,.search input{font-size:16px}.padded{padding:12px}#graphname{font-size:17px}.family .glyph{height:40px;width:40px}#home .desc{font-size:13px}}
+@media (max-width:730px){#home{padding-top:27px}.columns,#familyGrid{grid-template-columns:minmax(0,1fr)}.family{padding:18px 15px}#familyGrid{gap:11px}#home .search{margin:15px 0}#home h1{font-size:33px;letter-spacing:-.8px}#home .intro{font-size:14px}.navbar{gap:9px;min-height:55px}.navname{font-size:12px;padding-left:10px}.brand{font-size:15px}#workspace{padding:11px 0 0}.crumb{margin-bottom:10px}.crumb span{display:none}#viewport{height:52vh;min-height:335px}.item{font-size:13px;padding:8px}.item .id{font-size:10px}#matches{max-height:215px;overflow:auto}#chosen{display:flex;flex-wrap:wrap;max-height:120px}.chip{padding:4px 8px}.legends{font-size:11px}.toolbar{gap:6px}.toolbar button{padding:6px 8px}.key{gap:6px 10px}#selected{margin-top:9px;padding-top:9px}.exports{padding:12px}.exports .small{font-size:12px}.field{margin:7px 0}.field select,.search input{font-size:16px}.padded{padding:12px}#graphname{font-size:17px}.family .glyph{height:40px;width:40px}#home .desc{font-size:13px}}
 @media print{header,aside,button,footer,.crumb,.toolbar,#data,#reader,.exports{display:none!important}#board{overflow:visible}#viewport{height:auto;overflow:visible;min-height:0}#stage{width:100%}#drawing{width:100%!important}.columns{display:block}}
 </style></head>
 <body>
-<header><div class="navbar"><button class="brand" id="brand" aria-label="CCO pattern types"><svg width="33" height="30" viewBox="0 0 36 32" fill="none" stroke="#85e1ca" stroke-width="1.9"><path d="M8 10l8 10m3 1 9-10"/><rect x="2" y="2" width="11" height="8" rx="2"/><rect x="23" y="2" width="11" height="8" rx="2"/><path d="M17.5 16l7 7-7 7-7-7z" fill="#caefe8"/></svg>CCO</button><span class="navname">Design pattern composer</span><a class="homeLink" id="siteLink" href="../" hidden>CCO home</a><span class="version" style="margin-left:0">Draft examples</span></div></header>
+<header><div class="navbar"><button class="brand" id="brand" aria-label="CCO pattern types"><svg width="33" height="30" viewBox="0 0 36 32" fill="none" stroke="#85e1ca" stroke-width="1.9"><path d="M8 10l8 10m3 1 9-10"/><rect x="2" y="2" width="11" height="8" rx="2"/><rect x="23" y="2" width="11" height="8" rx="2"/><path d="M17.5 16l7 7-7 7-7-7z" fill="#caefe8"/></svg>CCO</button><span class="navname">Design pattern composer</span><a class="homeLink" id="siteLink" href="../" hidden>CCO home</a></div></header>
 <main>
 <section id="home">
 <p class="small" id="linkWarning" role="alert" hidden style="margin-bottom:18px">This link includes an unknown pattern. Choose a pattern below or check the ID.</p><div class="eyebrow">Pattern library</div>
 <h1>Choose a pattern type</h1>
-<p class="intro">Start with a simple graph. Add patterns from any category to see how they connect.</p>
+<p class="intro">Start with one pattern, then add others. If two patterns refer to the same crystal by the same identifier, it appears once.</p>
 <label class="search">@@SEARCH@@<input type="search" id="homeSearch" placeholder="Find a pattern, term or identifier" aria-label="Search all patterns"></label>
 <div id="familyGrid"></div>
 <div id="results" hidden class="card"><div class="padded row spread"><h2>Matching patterns</h2><small id="found" role="status"></small></div><div id="hits"></div><div id="homePage" class="padded"></div></div>
 </section>
 <section id="workspace" hidden>
-<div class="crumb"><button id="back">Pattern types</button><span>Combine patterns from any category. Purple marks examples and provisional terms.</span></div>
+<div class="crumb"><button id="back">Pattern types</button><span>Select a shape or an arrow label to explore its connections.</span></div>
 <div class="columns"><aside class="card">
 <div class="spread row"><h2>Patterns</h2><button class="quiet" id="clear">Clear selection</button></div>
 <label class="field">Browse by type<select id="family"></select></label>
@@ -81,7 +81,7 @@ footer{padding-block:14px 28px;color:#637580;font-size:12px;text-align:center}
 <div style="min-width:0">
 <section id="board" class="card">
 <div class="row spread padded">
-<div><h2 id="graphname"></h2><p id="stat" role="status"></p><p class="small draft-status">Draft example · CCO 2.2 and illustrative terms</p></div>
+<div><h2 id="graphname"></h2><p id="stat" role="status"></p></div>
 <div class="toolbar"><label><input id="types" type="checkbox" checked>Show types</label>
 <select id="flow" aria-label="Graph direction"><option value="auto">Auto</option><option value="LR">Across</option><option value="TB">Down</option></select>
 <button id="less" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit graph to window">Fit</button><button id="more" aria-label="Zoom in">+</button><button id="expand" aria-label="Full screen" title="Full screen"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.8" style="vertical-align:middle"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button></div></div>
@@ -90,14 +90,13 @@ footer{padding-block:14px 28px;color:#637580;font-size:12px;text-align:center}
 <div class="key shape"><span><i class="round"></i>Class</span><span><i class="diamond"></i>Instance</span><span><i></i>Literal</span></div></div>
 <div id="viewport" tabindex="0" aria-label="Graph, scroll to explore zoomed content"><div id="stage"><div id="drawing"></div></div></div>
 <div id="reader" aria-live="polite"></div>
-<div class="exports row spread"><p class="small">SVG saves this view. Turtle includes all triples.</p><div class="row"><button id="ttl">Turtle</button><button class="primary" id="svg">SVG diagram</button></div></div>
+<div class="exports row spread"><p class="small">The image uses the current layout and visible connections.</p><button class="primary" id="svg">Save diagram (SVG)</button></div>
 </section>
-<details class="card" id="data"><summary>Inspect the data</summary>
-<div class="tabs"><button data-tab="triples" aria-pressed="true">Triples &amp; sources</button><button data-tab="turtle" aria-pressed="false">Turtle</button></div>
+<details class="card" id="data"><summary>Relationships and their sources</summary>
 <div id="dataContents"></div></details></div></div>
 </section>
 </main>
-<footer>Draft examples. Purple marks illustrative data and provisional terms.</footer>
+<footer>These patterns are drafts. Purple marks examples and proposed terms.</footer>
 <script id="catalog" type="application/json">@@DATA@@</script>
 <script>/* @dagrejs/dagre 1.1.5 and @dagrejs/graphlib 2.2.4
 @@LICENSE@@ */

@@ -1,5 +1,5 @@
 title: Location record
-version: 0.1.0
+version: 0.1.1
 requires: []
 triples: |
   ex:crystal a bfo:0000040 .

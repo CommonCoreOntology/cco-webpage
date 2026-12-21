@@ -1,5 +1,6 @@
-title: GDC and execution
-version: 0.3.0
+title: Algorithm and execution
+version: 0.3.1
+tags: [GDC, role, participant]
 requires: []
 triples: |
   ex:algorithm a bfo:0000031 .

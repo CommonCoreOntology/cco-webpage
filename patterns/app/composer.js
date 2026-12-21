@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.getElementById(s), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const R=JSON.parse($('catalog').textContent),byId=new Map(R.blocks.map(b=>[b.id,b])),families=new Map(R.families.map(f=>[f.id,f]));
-const prefixes=Object.fromEntries(Array.from(R.prefix.matchAll(/@prefix (\w+): <([^>]+)>/g),m=>[m[1],m[2]]));
+const prefixes=R.namespaces;
 const rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#',xsd='http://www.w3.org/2001/XMLSchema#';
 const palette={BFO:'#000000',CCO:'#124ac8',Example:'#7330aa',QUDT:'#4b606f',RDF:'#4b606f',External:'#4b606f'};
 const facts=new Map(),knownOrigins=new Map(),knownKinds=new Map(),knownLabels=new Map();
@@ -49,7 +49,7 @@ function build(chosen){
  const map=new Map(),entities=new Map(),classes=new Set();
  for(const b of parts)for(const vs of b.triples){
   const [a,p,o]=vs.map(term),k=JSON.stringify([a.key,p.key,o.key]);
-  if(!map.has(k))map.set(k,{a,p,o,sources:new Set(),text:vs.join(' ')+' .'});
+  if(!map.has(k))map.set(k,{a,p,o,sources:new Set()});
   map.get(k).sources.add(b.id);
   for(const t of [a,o]){
    if(!entities.has(t.key))entities.set(t.key,{...t,sources:new Set(),types:new Set()});
@@ -59,8 +59,7 @@ function build(chosen){
  }
  for(const n of entities.values())n.shape=n.lit?'literal':n.kind==='class'||classes.has(n.key)?'class':'instance';
  const triples=[...map.values()];
- const ttl='# Provisional CCO examples · '+R.version+'\n'+R.prefix+triples.map(t=>t.text).join('\n')+'\n';
- return {entities,parts,triples,seen,ttl};
+ return {entities,parts,triples,seen};
 }
 const CTX=document.createElement('canvas').getContext('2d');
 function width(s,size=15,bold=600){
@@ -163,7 +162,7 @@ function routeEdges(spec,pos,nodes){
 
 function svgFor(spec,pos){
  const w=Math.ceil(pos.w),h=Math.ceil(pos.h),nodes=spec.nodes.map((n,i)=>({...n,...pos.nodes[i]}));
- const out=['<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" font-family="Arial, Helvetica, sans-serif" role="group" aria-label="Composed design pattern"><title>CCO design pattern</title><desc>BFO black, CCO blue, examples purple, other vocabulary slate. Diamonds are instances, rounded boxes are classes and square boxes are literals. Draft examples.</desc><rect width="100%" height="100%" fill="#fff"/>'];
+ const out=['<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" font-family="Arial, Helvetica, sans-serif" role="group" aria-label="Composed design pattern"><title>CCO design pattern</title><desc>BFO black, CCO blue, examples purple, other vocabulary slate. Diamonds are instances, rounded boxes are classes and square-cornered boxes are literals.</desc><rect width="100%" height="100%" fill="#fff"/>'];
  const labels=[],route=routeEdges(spec,pos,nodes);
  for(const [i,t] of spec.edges.entries()){
   let {x,y}=pos.edges[i],ps=route(i,t);
@@ -177,7 +176,7 @@ function svgFor(spec,pos){
  }
  out.push(...labels);
  for(const [i,n] of nodes.entries()){
-  const label=esc(n.name+' · '+n.shape+' · '+n.origin+'\n'+n.key+'\n'+[...n.sources].join(' + ')),w=n.w,h=n.h;
+  const label=esc(n.name+' · '+n.shape+' · '+n.origin+(n.lit?'':'\n'+n.key)+'\n'+[...n.sources].join(' + ')),w=n.w,h=n.h;
   const shape=n.shape==='instance'?'<polygon points="0,'+(-h/2)+' '+w/2+',0 0,'+h/2+' '+(-w/2)+',0"':'<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(n.shape==='class'?13:0)+'"';
   const fill=n.origin==='CCO'?'#eef4ff':n.origin==='BFO'?'#fafafa':n.origin==='Example'?'#f8f2ff':'#f1f5f7';
   out.push('<g data-id="'+esc(n.key)+'" data-node="'+i+'" data-kind="'+n.shape+'" data-origin="'+esc(n.origin)+'" role="button" tabindex="0" aria-label="'+label+'" transform="translate('+num(n.x)+','+num(n.y)+')"><title>'+label+'</title>'+shape+' class="node" fill="'+fill+'" stroke="'+n.color+'" stroke-width="1.9"/>'+textLines(0,0,n.lines,n.color,15,18)+'</g>');

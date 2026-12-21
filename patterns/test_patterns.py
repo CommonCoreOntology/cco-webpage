@@ -28,6 +28,13 @@ class PatternTests(unittest.TestCase):
         self.assertIn("ReviewExample999", render(ROOT / "app", data))
         self.assertIn("ex:secondResult", data["labels"])
 
+    def test_diagram_output(self):
+        html = render(ROOT / "app", catalog(self.root))
+        self.assertIn('id="svg"', html)
+        self.assertIn('id="dataContents"', html)
+        for token in ('id="ttl"', 'data-tab="turtle"', 'text/turtle', '@prefix ', '.ttl', '.rq', 'sparql-query'):
+            self.assertNotIn(token, html)
+
     def test_dangling_reference(self):
         with self.assertRaisesRegex(ValueError, "Missing dependency"):
             self.make(requires=["DOES_NOT_EXIST_999"])

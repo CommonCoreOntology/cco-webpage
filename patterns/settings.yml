@@ -1,25 +1,25 @@
-version: 0.3.1
+version: 0.3.2
 source: CCO v2.2 merged graph and its BFO vocabulary. Draft vocabulary is marked as example.
 families:
 - id: measurement
   title: Measurement
   start: M1
-  description: Connect a result to a measured quality and its bearer. Add a report, number, unit or QUDT link.
+  description: Follow a measurement result back to a crystal’s lattice structure. Add the recorded value and unit.
   icon: ruler
 - id: space
   title: Geospatial
   start: S1
-  description: Identify what a location record locates and the reference system used to interpret it.
+  description: See how a lab record identifies what was located and which reference system was used.
   icon: pin
 - id: information
   title: Information & roles
   start: P1
-  description: See how running an algorithm can realize the role of a human operator.
+  description: Distinguish an algorithm from a particular run and see how a person participates in that run.
   icon: flow
 - id: grounding
-  title: Grounding realizables
+  title: Dispositions and their grounds
   start: R1
-  description: Explore how a quality helps explain why a bearer has a disposition.
+  description: Explore how a crystal’s lattice structure helps explain its tendency to dissolve.
   icon: layers
 prefixes:
   ex: https://example.org/cco-pattern-demo/
@@ -53,14 +53,14 @@ terms:
   ex:crystal: ["Crystal", "Example", "instance"]
   ex:disposition: ["Disposition to dissolve", "Example", "instance"]
   ex:execution: ["Execution", "Example", "instance"]
-  ex:location: ["Location record", "Example", "instance"]
+  ex:location: ["Lab record", "Example", "instance"]
   ex:report: ["Value report", "Example", "instance"]
   ex:result: ["Measurement result", "Example", "instance"]
-  ex:operator: ["Operator", "Example", "instance"]
-  ex:role: ["Operator role", "Example", "instance"]
+  ex:operator: ["Participant", "Example", "instance"]
+  ex:role: ["Assigned role", "Example", "instance"]
   ex:structure: ["Lattice structure", "Example", "instance"]
   ex:system: ["Lab system", "Example", "instance"]
-  g:SpatialLocationInformation: ["Spatial location ICE", "Example", "class"]
+  g:SpatialLocationInformation: ["Location record", "Example", "class"]
   g:specifiesLocationOf: ["specifies spatial location of", "Example", "relation"]
   g:usesSpatialReferenceSystem: ["uses spatial reference system for interpretation", "Example", "relation"]
   gr:hasQualitativeGround: ["has qualitative ground", "Example", "relation"]
@@ -69,4 +69,4 @@ terms:
   m:reportedDecimal: ["reported decimal", "Example", "relation"]
   m:reportedIn: ["reported in", "Example", "relation"]
   m:reportsValueOf: ["reports value of", "Example", "relation"]
-  unit:ANGSTROM: ["unit:ANGSTROM", "QUDT", "instance"]
+  unit:ANGSTROM: ["Angstrom (QUDT)", "QUDT", "instance"]
