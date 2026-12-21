@@ -1,8 +1,8 @@
 const $=id=>document.getElementById(id), panel=$('panel'),page=$('page'),phone=$('phone'),live=$('live');
 const registry=JSON.parse($('release').textContent);
 const toCode=s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'<\/script>';
-// Trigger a named download from the main document in file previews.
-window.saveCaseFile=(file,name)=>{
+// Save bundled license text from the main document in file previews.
+window.saveLicense=(file,name)=>{
  const a=document.createElement('a'), href=URL.createObjectURL(file);
  a.href=href;
  a.download=name;
@@ -26,8 +26,8 @@ function embedded(restoreY){
      const file=new Blob([bytes],{type:head.slice(5,-7)});
      a.href=URL.createObjectURL(file);
      a.addEventListener('click',ev=>{
-       if(ev.button||ev.altKey||ev.shiftKey||ev.ctrlKey||ev.metaKey||!parent.saveCaseFile)return;
-       parent.saveCaseFile(file,a.download);
+       if(ev.button||ev.altKey||ev.shiftKey||ev.ctrlKey||ev.metaKey||!parent.saveLicense)return;
+       parent.saveLicense(file,a.download);
        ev.preventDefault();
      });
    }

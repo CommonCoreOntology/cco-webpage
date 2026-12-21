@@ -115,13 +115,4 @@
   addEventListener('pageshow',update);addEventListener('load',update);
   motion.addEventListener?.('change',update);update();
  }
- const include=document.querySelector('[data-include]');
- if(include){
-  const change=()=>{
-    document.querySelector('[data-key-row]').classList.toggle('excluded',!include.checked);
-    document.querySelector('[data-positive]').hidden=!include.checked;
-    document.querySelector('[data-negative]').hidden=include.checked;
-  };
-  include.addEventListener('change',change);change();
- }
 })();

@@ -4,20 +4,20 @@ Source for [the CCO website](https://commoncoreontology.github.io/cco-webpage/).
 
 ## Fieldwork
 
-The homepage features shipping, manufacturing and medical imaging. Visitors can swipe or scroll sideways through the photographs or select their titles by mouse or keyboard. Each label links to its term. A separate satellite example follows the module list. Explore contains the module list, patterns and project directory. The Examples menu also includes airfield imagery and satellite sensing. Each example uses CCO 2.2 with fictional records and illustrative imagery. Featured examples are the first three in the case list. The pattern composer identifies draft examples and provisional terms separately.
+The homepage features shipping, manufacturing and medical imaging. Visitors can swipe or scroll sideways through the photographs or select their titles by mouse or keyboard. Each label links to its term. A separate satellite example follows the module list. Explore contains the module list, patterns and project directory. The Examples menu also includes airfield imagery and satellite sensing. Featured examples are the first three in the case list. The pattern composer identifies draft examples and provisional terms separately.
 
 The three homepage stories are listed in [module-stories.json](content/module-stories.json). Selecting a photograph or using the story menu updates the photograph, case summary, illustration and eleven links together. Direct links use `?case=maritime#modules`, `?case=manufacturing#modules` or `?case=clinical#modules`. The illustrations respond to normal scrolling and respect reduced-motion settings.
 
-The [voyage](content/voyage.json), [inspection](content/inspection.json) and [scan](content/scan.json) each pair every module with one active term. Each row contains the module, identifier, text before the link, linked phrase and text after the link. The build checks module coverage, term ownership and active status. The site checks verify the generated links in each story separately. These fictional stories add narrative context to the smaller downloadable example graphs.
+The [voyage](content/voyage.json), [inspection](content/inspection.json) and [scan](content/scan.json) each pair every module with one active term. Each row contains the module, identifier, text before the link, linked phrase and text after the link. The build checks module coverage, term ownership and active status. The site checks verify the generated links in each story separately.
 
 
 Edit the cases in [field_cases.py](field_cases.py), the corresponding search descriptions in [pages.json](content/pages.json) and the image annotation layout in [scene.html](templates/scene.html). The pin coordinates use percentages of each full image. Keep the labels legible on both phone and desktop. The homepage, case pages and term browser share case identifiers.
 
-The build verifies all case terms against the local release index, runs each SPARQL query against its Turtle graph and repeats it after removing the last assertion. The second run must have no match. This checks simple graph matching without inference. The website switches between these verified results. The downloads directory is `dist/assets/cases/`. A release change requires reviewing these cases and updating the version check explicitly.
+The build checks the terms used in the five guides against the local release index. Each guide separates the observations from the conclusions they support. Keep the walkthroughs readable without a code editor. Check the diagrams against the catalog in the repository. Only official releases belong in Downloads.
 
 ## Preview and test
 
-Use Python 3.12 and a current Node.js installation. No server-side application or API key is required. Once the Python dependencies are installed the build runs offline. The website and downloadable examples are generated together.
+Use Python 3.12 and a current Node.js installation. No server-side application or API key is required. Once the Python dependencies are installed the build runs offline.
 
 ```sh
 python3 -m venv .venv
@@ -44,7 +44,7 @@ After the build, run `python scripts/export_preview.py CCO-Fieldwork.html` to cr
 
 | Task | Source | Review |
 |---|---|---|
-| Add a pattern using the GitHub editor | [Pattern contributor guide](patterns/README.md), `patterns/catalog/` | Check a graph by itself, with its dependencies and joined to another pattern. Confirm the assertions and exported triples. |
+| Add a pattern using the GitHub editor | [Pattern contributor guide](patterns/README.md), `patterns/catalog/` | Check a graph by itself, with its dependencies and joined to another pattern. Confirm the labels, direction of each relation and saved diagram. |
 | Update downloads and reference documents | `content/releases.json` | Keep the newest published tag first. Its first file is the merged ontology. Keep document keys stable and verify checksums. |
 | Refresh term definitions, classifications or synonyms | [Vocabulary rebuild guide](docs/vocabulary.md) | Regenerate against a release tag. Keep old identifiers and aliases resolvable. Check removals and changed module assignments. |
 | Update a project or add evidence | `content/extensions.json`, `content/extension-groups.json` and `content/users.json` | Use a stable `key` for links. Include a primary source, the observed relationship and its limits. |
