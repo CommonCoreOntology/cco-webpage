@@ -2,7 +2,7 @@
 {% if slug=='standards' %}
 {{section('Foundations')}}<p>CCO is a mid-level suite. Its terms specialize the top-level categories and relationships in Basic Formal Ontology (BFO). ISO/IEC 21838-2 specifies BFO. The IEEE project records describe separate standards work on mid-level ontologies and CCO.</p>
 <div class="doclist">{% for i in ['iso-bfo', 'bfo', 'ieee-cco', 'ieee-mid'] %}{{doc(i)}}{% endfor %}</div>
-{{section('Representations')}}<p>The published release uses OWL expressed in Turtle. JSON-LD can encode RDF data as JSON. Common Logic provides a framework for logical theories, and CLIF is a syntax for writing them. For the actual artifacts published with each version, consult <a href="{{url('downloads')}}">Downloads</a>.</p>
+{{section('Representations')}}<p>CCO {{current.version}} uses OWL expressed in Turtle. JSON-LD can encode RDF data as JSON. Common Logic provides a framework for logical theories, and CLIF is a syntax for writing them. For the actual artifacts published with each version, consult <a href="{{url('downloads')}}">Downloads</a>.</p>
 <div class="doclist">{% for i in ['owl', 'turtle', 'jsonld', 'clif'] %}{{doc(i)}}{% endfor %}</div>
 {{section('Interoperability')}}<p>Compare vocabulary and meaning at the level of specific terms, versions and intended use. These projects are useful reference points for alignment work. A link carries no assertion of equivalence.</p>
 <div class="doclist">{% for i in ['qudt', 'geosparql', 'iof'] %}{{doc(i)}}{% endfor %}</div>

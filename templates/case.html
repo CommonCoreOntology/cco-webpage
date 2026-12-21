@@ -34,6 +34,6 @@
 </div>
 <div class="file-row"><a download href="{{root}}assets/cases/CCO-field-cases.zip">{{ic('download',18)}} All five examples (ZIP)</a><span>Files include the full assertions. Run each query against its matching Turtle file without inference.</span></div>
 </section>
-<section class="paths"><div><h2>Related material</h2><a href="{{url(c.tutorial)}}">{{pages[c.tutorial][0]}}</a><a href="{{url('extensions')}}#project-{{c.project}}">{{projects[c.project].name}}</a><small>{{projects[c.project].status}}</small></div>
+<section class="paths"><div><h2>Related material</h2><a href="{{url(c.tutorial)}}">{{pages[c.tutorial][0]}}</a><a href="{{url('extensions')}}#project-{{c.project}}">{{projects[c.project].name}}</a><small>{{projects[c.project].status_label}}</small></div>
 <div><h2>Other examples</h2>{% for other in cases if other.key!=slug %}<a href="{{url(other.key)}}">{{other.title}}</a>{% endfor %}</div></section>
 </div></article>

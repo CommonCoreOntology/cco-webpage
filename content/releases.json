@@ -57,7 +57,7 @@
       "version": "2.0",
       "date": "2024-11-06",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.0-2024-11-06",
-      "description": "This release introduced the current CCO namespace and opaque term identifiers. Use the IRI mapping when migrating earlier models.",
+      "description": "CCO 2.0 introduced a new namespace and opaque term identifiers. Use the IRI mapping when migrating earlier models.",
       "files": [
         {
           "name": "Merged ontology",
@@ -78,7 +78,7 @@
     {
       "key": "release-guide",
       "name": "CCO release guide",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/README.md#contributing",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies#contributing",
       "description": "Choose between the merged ontology and individual modules and find the repository’s instructions for opening CCO.",
       "category": "Guides"
     },
@@ -120,15 +120,8 @@
     {
       "key": "governance",
       "name": "Project stewardship",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/README.md#who-oversees-cco-today",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies#who-oversees-cco-today",
       "description": "The CCO Governance Board oversees CCO. The project welcomes community feedback through its public forums.",
-      "category": "Governance"
-    },
-    {
-      "key": "roadmap",
-      "name": "CCO modernization roadmap",
-      "url": "https://raw.githubusercontent.com/CommonCoreOntology/CommonCoreOntologies/v2.2/documentation/briefs/NSOF%20CCO%20Modernization%20Brief.pdf",
-      "description": "Planning slides for the modernization program. For actual publication dates and delivered files, consult the release records. PDF.",
       "category": "Governance"
     },
     {
@@ -141,7 +134,7 @@
     {
       "key": "contributing",
       "name": "Contributing guidelines and code of conduct",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/contributing.md",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/contributing.md",
       "description": "How to prepare a focused change, review branch differences and submit work for consideration.",
       "category": "Contributing"
     },
@@ -155,7 +148,7 @@
     {
       "key": "requests",
       "name": "New term requests",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/Instructions%20for%20Creating%20a%20New%20Term%20Request.md",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/Instructions%20for%20Creating%20a%20New%20Term%20Request.md",
       "description": "What to include when proposing a term, including its label, definition, source and proposed parent class.",
       "category": "Contributing"
     },
@@ -163,7 +156,7 @@
       "key": "ieee-cco",
       "name": "IEEE P3195.1",
       "url": "https://standards.ieee.org/ieee/3195.1/11026/",
-      "description": "IEEE’s standards project for the Common Core Ontology. The project record lists an active Project Authorization Request.",
+      "description": "IEEE’s standards project for the Common Core Ontology.",
       "category": "Standards"
     },
     {

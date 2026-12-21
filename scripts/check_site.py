@@ -89,7 +89,8 @@ for path,p in pages.items():
     for which in ("h1","main","title"):
         check(p.counts[which]==1,f"Expected one {which} on {path}, got {p.counts[which]}")
     for link in p.refs:validate(link,path)
-for row in json.loads((dist/"assets/pages.js").read_text().split("=",1)[1].strip().rstrip(";")):
+search_rows = json.loads((dist/"assets/pages.js").read_text().split("=",1)[1].strip().rstrip(";"))
+for row in search_rows:
     if row[0]:validate(row[0],"index.html")
 # Keep the permanent sources accessible without a calendar or hand-written feed.
 community=content("community")
@@ -108,6 +109,16 @@ with ZipFile(dist/"assets/cco-pattern-examples.zip") as z:
     for key in patterns:
         check(len(Graph().parse(data=z.read(key+".ttl"),format="turtle")),f"No triples in {key}")
 rels=content("releases")
+check(all(doc["key"] != "roadmap" for doc in rels["documents"]), "Keep release plans in the repository")
+check(not any("active project authorization request" in doc["description"].lower() for doc in rels["documents"]),
+      "Leave project status to the IEEE record")
+for href in external:
+    if href.startswith("https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/"):
+        path = urlsplit(href).path
+        if "/documentation/contributing/" in path and path.endswith(".md"):
+            check("/blob/HEAD/" in path, "Link to maintained contributor instructions: "+href)
+        check(urlsplit(href).fragment not in {"who-oversees-cco-today", "contributing"},
+              "Link to the maintained repository section: "+href)
 check(rels["latest"]["version"]==rels["releases"][0]["version"],"Version mismatch")
 check(rels["latest"]["url"] == rels["releases"][0]["url"], "Current tag mismatch")
 for name in ("users", "extensions"):
@@ -128,8 +139,16 @@ check([g["id"] for g in groups] == ["vetted","candidates","community","uses"], "
 directory = pages["extensions/index.html"]
 check(directory.counts["table"]==4, "Expected four separate project tables")
 check(directory.counts["tr"] == len(projects)+4, "Missing or repeated project rows")
+search_labels = {row[0]:row[2] for row in search_rows}
 for group in groups:
     check(group["id"] in directory.ids and any(e["status"]==group["status"] for e in projects.values()),"Missing project group")
+    if group["id"] in ("vetted", "candidates"):
+        release = group.get("release")
+        check(release and f"/blob/v{release}/" in group["source"], "Classification release must match its evidence")
+        for key, project in projects.items():
+            if project["status"] == group["status"]:
+                check(search_labels.get("extensions/#project-"+key) == f"{group['status']} · CCO {release}",
+                      "Missing release in search for "+key)
 for row in content("users"):
     check(row["project"] in projects, "Unmatched application "+row["key"])
 for key,item in projects.items():
