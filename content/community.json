@@ -36,7 +36,7 @@
     {
       "name": "Governance Board",
       "description": "The CCO Governance Board sets priorities, oversees development and releases, and decides which extensions receive official recognition. The Board directs technical work and coordinates with other ontology communities.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/README.md#who-oversees-cco-today"
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies#who-oversees-cco-today"
     }
   ],
   "board": [
@@ -219,7 +219,7 @@
     {
       "name": "CCO Developers Group",
       "description": "The Developers Group implements changes under the direction of the CCO Governance Board. Contributors can help refine definitions, test changes and maintain release tools.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/contributing.md"
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/contributing.md"
     },
     {
       "name": "IEEE Ontology Standards Working Group",
@@ -251,7 +251,7 @@
     {
       "name": "Propose a change",
       "description": "Read the contribution guide before opening a pull request against the development branch.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/contributing.md"
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/contributing.md"
     }
   ],
   "faq": [
@@ -278,7 +278,7 @@
     {
       "question": "How do I suggest a new term?",
       "answer": "Search the vocabulary and existing issues first. If the meaning is missing, describe the proposed term, give a definition and an example, and explain where it belongs. A term specific to one field may fit better in a domain extension.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/Instructions%20for%20Creating%20a%20New%20Term%20Request.md"
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/Instructions%20for%20Creating%20a%20New%20Term%20Request.md"
     },
     {
       "question": "Where should I ask a modeling question?",
@@ -329,13 +329,13 @@
     {
       "title": "How to request a new term",
       "description": "Check what a reviewer needs to evaluate your definition, proposed parent and example.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/Instructions%20for%20Creating%20a%20New%20Term%20Request.md",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/Instructions%20for%20Creating%20a%20New%20Term%20Request.md",
       "type": "Guide"
     },
     {
       "title": "Contribute a change",
       "description": "Follow the project workflow from a GitHub issue to a branch and a pull request.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/contributing/contributing.md",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/contributing.md",
       "type": "Guide"
     },
     {

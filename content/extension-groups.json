@@ -3,7 +3,8 @@
     "id": "vetted",
     "label": "Vetted",
     "status": "Vetted repository extension",
-    "title": "Vetted repository extensions · CCO 2.2",
+    "title": "Vetted repository extensions",
+    "release": "2.2",
     "description": "These three extensions appear in the 2.2 repository. Project names link to the independent development repositories. The evidence links preserve the 2.2 sources. Only MRO was a separate release download.",
     "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/README.md",
     "sourceLabel": "CCO 2.2 extension list"
@@ -12,7 +13,8 @@
     "id": "candidates",
     "label": "Candidates",
     "status": "Candidate extension",
-    "title": "Candidate extensions · CCO 2.2",
+    "title": "Candidate extensions",
+    "release": "2.2",
     "description": "These projects appear in the CCO 2.2 candidate directory. Their listing records the status of that release. Vetting and release packaging require separate decisions.",
     "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/candidates/README.md",
     "sourceLabel": "Candidate criteria"

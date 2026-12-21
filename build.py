@@ -41,6 +41,11 @@ projects={e["key"]:e for e in extensions}
 project_groups=read("extension-groups")
 for group in project_groups:
     group["records"]=sorted((e for e in extensions if e["status"]==group["status"]), key=lambda e:e["name"].casefold())
+    # The release belongs to the classification evidence, independent of the term browser.
+    suffix = " · CCO " + group["release"] if group.get("release") else ""
+    group["title"] += suffix
+    for project in group["records"]:
+        project["status_label"] = group["status"] + suffix
 if any(u["project"] not in projects for u in users):
     raise ValueError("Every use case must link to a directory project")
 mods=read("modules")
@@ -120,7 +125,7 @@ foot=[("Explore",["explore","design-patterns","extensions"]),
       ("Community",["board","office-hours","news"])]
 searchpages=[[(k+"/" if k else ""),a[0],a[2],a[1]] for k,a in pages.items() if k!="404"]
 searchpages.extend([["design-patterns/#"+b["id"],b["title"],"Pattern",b["family"]+" "+b["id"]] for b in patterns["blocks"]])
-searchpages.extend([["extensions/#project-"+e["key"],e["name"],e["status"]," ".join([e.get("short",""),e["area"],e["domain"],*e.get("modules",[])])] for e in extensions])
+searchpages.extend([["extensions/#project-"+e["key"],e["name"],e["status_label"]," ".join([e.get("short",""),e["area"],e["domain"],*e.get("modules",[])])] for e in extensions])
 searchpages.extend([["classes-and-relations/?module="+quote(m[0]),m[0]+" Ontology","Module",m[2]] for m in mods])
 # Expose alternate names without duplicating project entries in global search.
 for u in users:

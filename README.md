@@ -81,6 +81,8 @@ The ontology material includes [CCO](content/CCO-LICENSE.txt) and [BFO](content/
 
 Put announcements, deadlines and invitations to comment in GitHub Discussions. Keep the release record in GitHub Releases. The Project updates page preserves the old /news/ address and links to these sources. NCOR maintains the schedule for office hours. Check the Board list, working groups, contact information and outbound links periodically.
 
+Link to the maintained repository sections for governance and release instructions. The two contribution guides use GitHub’s `blob/HEAD` URLs so they follow the default branch. Keep release files, versioned documents and extension evidence pinned. For vetted and candidate groups, set `release` in `content/extension-groups.json` to the version that documents the classification. It supplies the label in the directory, search and project cards.
+
 Dates in project history, publication records and release evidence identify sources. Keep those dates with the records. Describe the ontology version actually indexed here and follow [the vocabulary checks](docs/vocabulary.md#release-checks) to adopt a new release.
 
 Development links for Barcode, Familial Relations and MRO go to the independent repositories. Their historical evidence remains pinned to the CCO 2.2 tag. A change of repository does not by itself change the ontology IRI, confer vetting for a later release or authorize distribution.
