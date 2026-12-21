@@ -1,13 +1,13 @@
 [
-  ["Facility","ont00000782","A ","factory"," makes drive shafts for electric motors."],
+  ["Facility","ont00000782","Workers at a ","factory"," make drive shafts for electric motors."],
   ["Artifact","ont00000249","An inspector selects one ","shaft"," from the batch."],
   ["Geospatial","ont00000387","She spins the shaft about its ","axis of rotation"," to check for wobble."],
   ["Agent","ont00001813","She ","uses"," a vernier caliper for the next check."],
   ["Quality","ont00000738","The jaws span the full ","length"," of the shaft."],
   ["Units of Measure","ont00001642","The caliper reads 180 ","millimeters","."],
   ["Event","ont00000345","She then ","measures"," the shaft’s mass on a balance."],
-  ["Extended Relation","ont00001857","Each measurement ","is part of"," the same inspection."],
+  ["Extended Relation","ont00001857","Each measuring step ","is part of"," the same inspection."],
   ["Information Entity","ont00002043","The inspector enters both readings in one ","report","."],
   ["Time","ont00000921","The buyer receives it the next ","calendar day","."],
-  ["Currency Unit","ont00001618","The factory quotes a price per shaft in ","U.S. dollars","."]
+  ["Currency Unit","ont00001618","The manufacturer quotes a price per shaft in ","U.S. dollars","."]
 ]

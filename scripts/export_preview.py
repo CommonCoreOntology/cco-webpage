@@ -8,7 +8,7 @@ if not (dist/'index.html').is_file():
 designs=dist/'assets'
 base=dist/'assets'
 def data(path):
- mime={'.ttf':'font/ttf','.woff2':'font/woff2','.webp':'image/webp','.ttl':'text/turtle','.rq':'application/sparql-query','.zip':'application/zip'}.get(path.suffix) or mimetypes.guess_type(path.name)[0] or 'application/octet-stream'
+ mime={'.ttf':'font/ttf','.woff2':'font/woff2','.webp':'image/webp'}.get(path.suffix) or mimetypes.guess_type(path.name)[0] or 'application/octet-stream'
  return 'data:'+mime+';base64,'+base64.b64encode(path.read_bytes()).decode()
 def styles(p):
  return re.sub(r'url\(((?:type|fonts)/[^)]+)\)',lambda m:'url('+data(p.parent/m[1])+')',p.read_text())

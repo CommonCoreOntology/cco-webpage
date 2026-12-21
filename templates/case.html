@@ -1,38 +1,23 @@
 {% from 'scene.html' import picture,legend with context %}
 {% set c = cases|selectattr('key','equalto',slug)|first %}
-{% macro lookup(i) %}<a href="{{url('classes-and-relations')}}#{{i}}" title="{{i}}">{{term_map[i].name}}</a>{% endmacro %}
-{% macro named(id) %}<div class="entity-name">{{c.labels[id]}}</div><div class="class-list">{% for k in c.types[id] %}{{lookup(k)}}{% if not loop.last %}, {% endif %}{% endfor %}</div>{% endmacro %}
 <article class="field-article">
 <section class="case-header"><div class="wrap two-part">
 <div><div class="imprint"><i></i> Example {{c.number}} <span>/</span> {{c.area}}</div>
-<h1>{{c.titlelong}}</h1><p>{{c.observation}}</p><span class="case-note">Fictional example &nbsp; / &nbsp; CCO {{current.version}}</span></div>
+<h1>{{c.titlelong}}</h1><p>{{c.observation}}</p></div>
 <figure>{{picture(c,true)}}<figcaption>{{legend(c)}}</figcaption></figure>
 </div></section>
 <div class="wrap">
 <section class="case-insight"><h2>{{c.question}}</h2><div><p>{{c.finding}}</p><p>{{c.limit}}</p></div></section>
 <section class="model" id="model">
 <div class="model-title"><h2>How to model the evidence</h2><a href="{{url('classes-and-relations')}}?case={{c.key}}">Browse {{c.used|length}} terms for this example</a></div>
-<p class="model-key">Each row connects two individuals. The links beneath their names identify their classes in CCO. Select a relation to read its definition.</p>
-<div class="case-columns">
-<div class="assertions">
- <table><thead><tr><th>Subject</th><th>Relation</th><th>Object</th></tr></thead>
- <tbody>{% for a,r,b in c.edges %}<tr {% if loop.last %}data-key-row{% endif %}><td>{{named(a)}}</td><td>{{lookup(r)}}<small>{{'BFO' if r.startswith('BFO') else 'CCO'}}</small></td><td>{{named(b)}}</td></tr>{% endfor %}</tbody>
- </table>
-</div>
-<aside class="test-evidence">
- <div class="kicker">Query result</div>
- <h3>{{c.lookup}}</h3>
- <div class="result" aria-live="polite"><b data-positive>{% for name in c.result %}{{c.labels[name]}}{% if not loop.last %} &amp; {% endif %}{% endfor %}</b><b data-negative hidden>No matching record</b></div>
- <label><input type="checkbox" checked data-include> <span>Include {{c.toggle}}</span></label>
- <p>Compare the results with and without the highlighted assertion. The site computed both results in advance without inference. A missing match leaves the question open.</p>
-</aside>
-</div>
-<p class="context-note">{{c.context}}</p>
-<div class="model-files">
-<details><summary>Turtle data <span>.ttl</span></summary><div><pre><code>{{c.ttl}}</code></pre><a download href="{{root}}assets/cases/{{c.key}}.ttl">Download Turtle</a></div></details>
-<details><summary>SPARQL query <span>.rq</span></summary><div><pre><code>{{c.rq}}</code></pre><a download href="{{root}}assets/cases/{{c.key}}.rq">Download query</a></div></details>
-</div>
-<div class="file-row"><a download href="{{root}}assets/cases/CCO-field-cases.zip">{{ic('download',18)}} All five examples (ZIP)</a><span>Files include the full assertions. Run each query against its matching Turtle file without inference.</span></div>
+<ol class="model-steps" role="list">
+{% for heading,term_id,before,phrase,after in c.steps %}
+ <li>
+  <h3><span aria-hidden="true">0{{loop.index}}</span>{{heading}}</h3>
+  <p>{{before}}<a href="{{url('classes-and-relations')}}#{{term_id}}" title="{{term_map[term_id].name}}" aria-label="{{phrase}} · Look up {{term_map[term_id].name}}">{{phrase}}</a>{{after}}</p>
+ </li>
+{% endfor %}
+</ol>
 </section>
 <section class="paths"><div><h2>Related material</h2><a href="{{url(c.tutorial)}}">{{pages[c.tutorial][0]}}</a><a href="{{url('extensions')}}#project-{{c.project}}">{{projects[c.project].name}}</a><small>{{projects[c.project].status_label}}</small></div>
 <div><h2>Other examples</h2>{% for other in cases if other.key!=slug %}<a href="{{url(other.key)}}">{{other.title}}</a>{% endfor %}</div></section>

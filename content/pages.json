@@ -31,7 +31,7 @@
   ],
   "design-patterns": [
     "Design patterns",
-    "Combine draft examples using CCO 2.2 and illustrative vocabulary. Download diagrams and Turtle.",
+    "Explore diagrams, see how the examples connect and save a diagram as an image.",
     "Design patterns",
     "workflow"
   ],
@@ -49,15 +49,9 @@
   ],
   "learn": [
     "Learn CCO",
-    "Start with a short lesson, follow a worked example or check your understanding.",
+    "Follow a worked example or explore how CCO represents information, measurements and movement.",
     "Learn",
     "graduation-cap"
-  ],
-  "quiz": [
-    "Knowledge check",
-    "Practice choosing the right entities and relations for a model.",
-    "Learn",
-    "circle-check"
   ],
   "geospatial-tracking": [
     "Geospatial tracking",
@@ -181,7 +175,7 @@
   ],
   "orbital": [
     "Satellite sensing",
-    "A collection log names a satellite. Instrument telemetry identifies the camera that collected the data.",
+    "A collection log names a satellite. The camera’s own records show which images it captured.",
     "Examples",
     "earth"
   ]

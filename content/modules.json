@@ -23,7 +23,7 @@
   [
     "Information Entity",
     "files",
-    "Measurements, plans, names and other information.",
+    "Measurement results, names and other information, and the entities that bear it.",
     "Information Content Entity",
     "ont00000958"
   ],
@@ -45,7 +45,7 @@
   [
     "Facility",
     "building-2",
-    "Buildings and sites designed for specific purposes."
+    "Buildings and campuses designed for specific purposes."
   ],
   [
     "Extended Relation",

@@ -100,15 +100,4 @@ for(const catalog of all('[data-filterlist]')){
  }
  goAnchor();window.addEventListener('hashchange',goAnchor);
 }
-for(const tester of all('.selftest')){
- const fields=[...tester.querySelectorAll('fieldset')];
- tester.onsubmit=e=>{e.preventDefault();let score=0;
-  fields.forEach(el=>{const choice=el.querySelector(':checked'),correct=choice?.value===el.dataset.answer;if(correct)score++;
-   const fb=el.querySelector('.feedback');fb.hidden=false;fb.classList.toggle('error',!correct);
-   fb.querySelector('b').textContent=correct?'Correct. ':choice?'Review this one. ':'Unanswered. '});
-  const total=tester.querySelector('.score');total.textContent=score+' of '+fields.length+' correct';total.focus();
- };
- tester.onreset=()=>{tester.querySelectorAll('.feedback').forEach(f=>f.hidden=true);tester.querySelector('.score').textContent='';tester.scrollIntoView()};
- tester.onchange=e=>{e.target.closest('fieldset').querySelector('.feedback').hidden=true;tester.querySelector('.score').textContent=''}
-}
 })();

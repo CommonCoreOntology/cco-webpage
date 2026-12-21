@@ -13,7 +13,6 @@
 .prose li::marker{font-weight:700;color:var(--teal)}
 .prose b{color:var(--ink)}
 .prose a{font-weight:560}
-.codeblock{background:var(--navy);color:#d3faf5;border-radius:12px;margin:1.4rem 0;padding:1.6rem;font-size:.94rem;overflow-x:auto}
 code{font: inherit;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
 .notice,.callout,.featurebox{padding:1.75rem 2rem;border-radius:14px;background:#eff7f6;border:1px solid #cdeadf}
 .notice{display:flex;align-items:center;justify-content:space-between;gap:1.8rem;margin-bottom:2.7rem}
@@ -77,14 +76,8 @@ code{font: inherit;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
 .reset:hover{text-decoration:underline}
 .numline,.caption,.withcheck{font-size:.92rem;color:var(--muted);line-height:1.65;margin:1.2rem 0}
 .withcheck{display:flex;width:fit-content;gap:.5rem;align-items:center;cursor:pointer;margin-top:.82rem}
-.withcheck input,.selftest input{accent-color:#006e68;width:17px;height:17px;margin:0;flex:none}
-.selftest{margin:2.1rem 0 3rem}
-.selftest fieldset{border:0;border-bottom:1px solid var(--line);margin:0 0 2rem;padding:0 0 1.8rem}
-.selftest legend{font-weight:650;letter-spacing:-.015em;font-size:1.12rem;margin-bottom:.85rem}
-.selftest label{display:flex;align-items:center;gap:.75rem;cursor:pointer;color:var(--muted);padding:.65rem .95rem;margin:.45rem 0;border:1px solid var(--line);border-radius:9px}
-.selftest label:has(:checked){background:var(--tint);border-color:#5fc3b9;color:var(--ink)}
-.feedback{padding:.9rem 1.2rem;background:#e4f8ec;color:#16543c;border-radius:9px;margin-top:1.25rem}
-.feedback.error,.alert{background:#fff4e1;color:#71400c}
+.withcheck input{accent-color:#006e68;width:17px;height:17px;margin:0;flex:none}
+.alert{background:#fff4e1;color:#71400c}
 .browser-top{padding:2.7rem 0 3.25rem}
 .browser-top h1{font-size:clamp(2.1rem,3.3vw,3.25rem)}
 .browser-grid{display:grid;grid-template-columns:clamp(280px,31%,405px) minmax(0,1fr);gap:1.5rem;align-items:start}

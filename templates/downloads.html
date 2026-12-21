@@ -1,10 +1,8 @@
 {% macro files(r) %}<div class="doclist">{% for file in r.files %}{{row(file.url,file.name,file.detail,file.format,'file-archive' if file.format=='ZIP' else 'file-down')}}{% endfor %}</div>{% endmacro %}
 <div class="wrap band reading">
-<div class="split"><div><div class="kicker">Release used on this site</div><h2>CCO {{current.version}}</h2></div><span class="muted">{{date(current.date)}}</span></div>
+<div class="split"><div><h2>Ontology files</h2><span class="muted">This site uses CCO {{current.version}}</span></div><span class="muted">{{date(current.date)}}</span></div>
 <p>{{current.description}}</p>{{files(current)}}
 <div class="notice"><div><strong>Opening CCO for the first time?</strong><p>The merged file contains all eleven modules and BFO. Open the Turtle file in an OWL editor or browse the definitions online. The file uses Turtle syntax to express an OWL ontology.</p></div>{{local('get-started','Quick start','','btn secondary')}}</div>
-<h2>Example data and queries</h2><p>These fictional examples use CCO {{current.version}} and BFO. Each Turtle dataset comes with a SPARQL query and its expected result.</p>
-{{row(root+'assets/cases/CCO-field-cases.zip','Download all five examples','Shipping, manufacturing, medical imaging, airfield imagery and satellite sensing','ZIP','file-archive')}}
 {{section('Previous releases')}}
 {% for r in rel.releases[1:] %}
 <details class="guide"><summary>CCO {{r.version}} · {{date(r.date)}} {{ic('chevron-down')}}</summary><div><p>{{r.description}}</p>{{files(r)}}{{source(r.url,'Release notes','book-open')}}</div></details>

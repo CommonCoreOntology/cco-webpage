@@ -4,13 +4,15 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
-from zipfile import ZipFile
+import sys
 import json
 import xml.etree.ElementTree as ET
-from rdflib import Graph, Namespace
 from hashlib import sha256
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+from patterns.build import catalog
+
 dist = root / "dist"
 base = "https://commoncoreontology.github.io/cco-webpage/"
 
@@ -99,15 +101,21 @@ check(community["officeHours"]["url"] in pages["office-hours/index.html"].refs,"
 check({"news","coming-soon"} <= pages["news/index.html"].ids,"Missing historic News anchors")
 for route in ("releases","discussions","issues","pulls"):
     check("https://github.com/CommonCoreOntology/CommonCoreOntologies/"+route in pages["news/index.html"].refs, "Missing project source "+route)
-check("../assets/cco-pattern-examples.zip" in pages["design-patterns/index.html"].refs,"Missing pattern download")
+# The site publishes illustrated lessons. Keep data and query files out of Pages.
+for path in dist.rglob("*"):
+    check(path.suffix.lower() not in (".ttl", ".rq", ".sparql", ".trig", ".nt", ".rdf", ".owl")
+          and not (path.suffix.lower()==".zip" and re.search("example|cases|inspection",path.name,re.I)),
+          f"Unexpected local data download: {path}")
+for slug, page in pages.items():
+    text=page.path.read_text()
+    check(not re.search(r"(?i)\b(?:quiz|fictional example|knowledge check)\b|data-include|test-evidence|model-files", text),
+          "Retired lesson content in "+slug)
+    check(not re.search(r"(?is)\b(?:SELECT|ASK|CONSTRUCT|DESCRIBE)\s+[^<]{0,220}\bWHERE\s*\{|application/sparql-query", text),
+          "Embedded query in "+slug)
+check(not (dist/"quiz").exists() and not any(row[0]=="quiz/" for row in search_rows), "Retired quiz in build")
 sitemap=ET.parse(dist/"sitemap.xml")
 published={e.text for e in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
 check(published=={base+(slug+"/" if slug else "") for slug in content("pages") if slug!="404"}, "Sitemap and published routes differ")
-check(len(Graph().parse(dist/"assets/inspection.ttl",format="turtle"))==3,"Lesson data error")
-with ZipFile(dist/"assets/cco-pattern-examples.zip") as z:
-    check(z.testzip() is None,"Damaged example ZIP")
-    for key in patterns:
-        check(len(Graph().parse(data=z.read(key+".ttl"),format="turtle")),f"No triples in {key}")
 rels=content("releases")
 check(all(doc["key"] != "roadmap" for doc in rels["documents"]), "Keep release plans in the repository")
 check(not any("active project authorization request" in doc["description"].lower() for doc in rels["documents"]),
@@ -156,10 +164,14 @@ for key,item in projects.items():
     check(re.fullmatch(r"[a-z0-9-]+",key), "Nonportable project URL "+key)
     check(len(item.get("modules",[]))==len(set(item.get("modules",[]))), "Repeated module in "+key)
 check(not (dist/"affiliates").exists(), "Retired page in build")
-with ZipFile(dist/"assets/cco-pattern-examples.zip") as z:
-    a,b = (z.read(k+".ttl").decode() for k in ("M1","R1"))
-    triple = "ex:structure bfo:0000197 ex:crystal ."
-    check(triple in a and triple in b and "ex:spacing" not in a+b, "Measurement and grounding must share the same lattice structure")
+# Validate the source of the illustrated patterns without shipping test files.
+cat=catalog()
+blocks={b["id"]: b for b in cat["blocks"]}
+check(set(blocks)==patterns, "Catalog and pattern files differ")
+for key in ("M1","R1"):
+    rows=blocks[key]["triples"]
+    check(["ex:structure","bfo:0000197","ex:crystal"] in rows and all("ex:spacing" not in r for r in rows),
+          "Measurement and grounding must share the same lattice structure")
 for release in rels["releases"]:
     tag=release["url"].split("/")[-1]
     check(release["url"]=="https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/"+tag and tag.lstrip("v").split("-")[0]==release["version"], "Unversioned release or incorrect tag "+tag)
@@ -176,39 +188,27 @@ check({r[0] for r in content("modules")}=={t["module"] for t in terms if t["modu
 check(not any("CommonCoreOntology/CommonCoreOntologies/"+part+"/develop/" in href for href in external for part in ("tree","blob")),"Development file link in public content")
 for key in ["barcode","familial-relations","mro"]:
     rec=projects[key]
-    check(rec["url"].startswith("https://github.com/") and not rec["url"].startswith("https://github.com/CommonCoreOntology/CommonCoreOntologies/") and "/v2.2/" in rec["source"],"Separate the development project from its 2.2 evidence")
-with ZipFile(dist/"assets/cco-pattern-examples.zip") as z:
-    ex=Namespace("https://example.org/cco-pattern-demo/")
-    bfo=Namespace("http://purl.obolibrary.org/obo/BFO_")
-    p=Graph().parse(data=z.read("P1.ttl"),format="turtle")
-    check((ex.role,bfo["0000197"],ex.operator) in p and (ex.execution,bfo["0000057"],ex.operator) in p,"Role and participant inconsistent")
-    check((ex.role,bfo["0000197"],ex.algorithm) not in p,"Algorithm wrongly asserted as bearer")
-    for key in patterns:
-        check(z.read(key+".ttl").startswith(b"# Draft example"), "Unmarked draft "+key)
-    terms_by_iri={row["iri"]:row for row in terms}
-    cat=json.loads(z.read("catalog.json"))
-    for key,label in cat["labels"].items():
-        if key=="a":continue  # RDF type shorthand
-        origin,kind=cat["vocabulary"][key],cat["kinds"][key]
-        if origin not in ("BFO","CCO"):continue
-        iri=key.replace("cco:","https://www.commoncoreontologies.org/").replace("bfo:","http://purl.obolibrary.org/obo/BFO_")
-        row=terms_by_iri[iri]
-        check(row["name"]==label and not row["deprecated"],"Pattern label or status mismatch "+key)
-        check(kind=={"Object property":"relation","Data property":"relation","Class":"class","Named individual":"instance"}[row["kind"]],"Pattern type mismatch "+key)
-# Check the distributable files independently of the builder.
-with ZipFile(dist/'assets/cases/CCO-field-cases.zip') as z:
-    check(z.testzip() is None and len(z.namelist())==11, "Damaged or incomplete case archive")
-    for slug,expected in [('airlift',['image14','report7']),('maritime',['vessel9']),('manufacturing',['reading7']),('clinical',['report12']),('orbital',['camera2'])]:
-        check(slug+'/index.html' in pages, 'Missing field case '+slug)
-        graph=Graph().parse(data=z.read(slug+'.ttl'), format='turtle')
-        query=z.read(slug+'.rq').decode()
-        for ext in ('.ttl','.rq'):
-            check((dist/'assets/cases'/(slug+ext)).read_bytes()==z.read(slug+ext),'Inconsistent case download '+slug)
-        scope=Namespace('https://example.org/cco/'+slug+'/')
-        check([list(row) for row in graph.query(query)]==[[scope[x] for x in expected]],'Unexpected case query result '+slug)
-        key={'airlift':(scope['AC-17'],scope.aircraft),'maritime':(scope.vessel9,scope.northChannel),'manufacturing':(scope.reading7,scope.length7),'clinical':(scope.print4,scope.image8),'orbital':(scope.collection6,scope.camera2)}[slug]
-        graph.remove((key[0],None,key[1]))
-        check(not list(graph.query(query)),'Incomplete case still returns a match '+slug)
+    check(rec["url"].startswith("https://github.com/") and not rec["url"].startswith("https://github.com/CommonCoreOntology/CommonCoreOntologies/") and f"/v{groups[0]['release']}/" in rec["source"],"Separate development from the release evidence")
+p=blocks["P1"]["triples"]
+check(["ex:role","bfo:0000197","ex:operator"] in p and ["ex:execution","bfo:0000057","ex:operator"] in p,
+      "Role and participant inconsistent")
+check(["ex:role","bfo:0000197","ex:algorithm"] not in p, "Algorithm wrongly asserted as bearer")
+terms_by_iri={row["iri"]:row for row in terms}
+for key,label in cat["labels"].items():
+    if key=="a":continue
+    origin,kind=cat["vocabulary"][key],cat["kinds"][key]
+    if origin not in ("BFO","CCO"):continue
+    iri=key.replace("cco:","https://www.commoncoreontologies.org/").replace("bfo:","http://purl.obolibrary.org/obo/BFO_")
+    row=terms_by_iri[iri]
+    check(row["name"]==label and not row["deprecated"],"Pattern label or status mismatch "+key)
+    check(kind=={"Object property":"relation","Data property":"relation","Class":"class","Named individual":"instance"}[row["kind"]],"Pattern type mismatch "+key)
+for slug in ("airlift", "maritime", "manufacturing", "clinical", "orbital"):
+    page=pages[slug+"/index.html"]
+    check("model" in page.ids and "../classes-and-relations/?case="+slug in page.refs, "Missing guide or term filter "+slug)
+    steps=re.findall(r'<ol class="model-steps"[^>]*>(.*?)</ol>',page.path.read_text(),flags=re.S)
+    check(len(steps)==1 and steps[0].count("<li>")==3 and steps[0].count('href="../classes-and-relations/#')==3,
+          "Each guide needs three linked steps "+slug)
+    check(not page.counts["pre"] and not page.counts["table"], "Unexpected technical panel in "+slug)
 # Check each list separately. A repeated term in another story cannot mask a missing link.
 home=pages["index.html"]
 markup=home.path.read_text()
@@ -231,7 +231,7 @@ for key,story in stories.items():
 featured_projects=[projects[ref.split("#project-")[-1]] for ref in home.refs if ref.startswith("./extensions/#project-")]
 check(len({item["key"] for item in featured_projects})==6 and all(item["status"]=="Community extension" for item in featured_projects), "Unexpected community extension links")
 print("Verified all three eleven-module stories and six community extension links.")
-print("Checked all five examples with and without the key assertion.")
-print("Verified release binding, module inventory, extension provenance, draft labels, role bearer and pattern identifiers.")
+print("Verified all five guides, their term links and the absence of downloadable examples.")
+print("Verified release binding, module inventory, extension provenance, role bearer and pattern identifiers.")
 print(f"Passed. {len(pages)} pages. {n} internal references. {len(external)} external targets (syntax only). "
       f"{len(legacy)} legacy ID and alias pairs. {len(patterns)} examples.")

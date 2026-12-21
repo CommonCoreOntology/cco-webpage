@@ -1,6 +1,6 @@
 """Rebuild the complete static site from reviewed local content. No network fetches."""
 from pathlib import Path
-import hashlib, json, re, shutil, os, datetime, zipfile
+import hashlib, json, re, shutil, os, datetime
 from collections import Counter
 from urllib.parse import quote
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -66,7 +66,7 @@ def dataset(name,obj):
     (out/"assets"/(name+".js")).write_text(f'window.CCO_{name.upper()}={compact(obj)};\n')
 
 from field_cases import cases, build_cases
-index=build_cases(out,terms,rel["releases"][0])
+index=build_cases(terms)
 stories=read("module-stories")
 if set(stories) != {c["key"] for c in cases[:3]}:
     raise ValueError("Each featured example needs its own module story.")
@@ -89,33 +89,12 @@ for case in cases:
     if case['project'] not in projects or case['tutorial'] not in pages:
         raise ValueError(f'Unknown project or lesson for {key}.')
 patterns=catalog()
-# The draft examples are packaged separately from the official ontology downloads.
-def pattern_examples():
-    blocks={b["id"]:b for b in patterns["blocks"]}
-    with zipfile.ZipFile(out/"assets/cco-pattern-examples.zip","w") as bundle:
-        def item(name, text):
-            bundle.writestr(zipfile.ZipInfo(name),text.encode("utf-8"),zipfile.ZIP_DEFLATED)
-        item("README.txt","Draft pattern examples. Some use provisional terms.\n"
-             "See catalog.json for identifiers, versions and dependencies. Each example includes its prerequisites.\n")
-        item("catalog.json",json.dumps(patterns,indent=2,ensure_ascii=False))
-        item("CCO-LICENSE.txt",Path("content/CCO-LICENSE.txt").read_text())
-        item("BFO-LICENSE.txt",Path("content/BFO-LICENSE.txt").read_text())
-        for key in blocks:
-            required={}
-            def add(k):
-                if k in required:return
-                for d in blocks[k]["requires"]:add(d)
-                required[k]=blocks[k]
-            add(key)
-            lines=dict.fromkeys(" ".join(t)+" .\n" for b in required.values() for t in b["triples"])
-            item(key+".ttl",f"# Draft example. Uses CCO {vocab['release']} and illustrative vocabulary.\n"+patterns["prefix"]+"".join(lines))
-pattern_examples()
 dataset("terms",terms)
 dataset("history",dict(aliases=read("legacy"),archive=read("historical")))
 navigation=[
     ("Explore",["explore","classes-and-relations","design-patterns","extensions","standards","conformance"]),
     ("Examples",[c["key"] for c in cases]),
-    ("Learn",["get-started","learn","quiz","faq","useful-links","publications"]),
+    ("Learn",["get-started","learn","faq","useful-links","publications"]),
     ("Community",["community","about","board","users","office-hours","working-groups","news"])]
 nav_group={route:heading for heading,routes in navigation for route in routes}
 nav_group["extension-policy"]="Explore"
@@ -148,17 +127,15 @@ composer_css=raw.split("<style>",1)[1].split("</style>")[0]
 composer_css=composer_css.replace(":root{","&{").replace("\nbody{","\n&{")
 composer_body=raw.split("<body>",1)[1].split("</body>",1)[0]
 composer_body=re.sub(r"<header>.*?</header>",'<div hidden><button id="brand"></button><span id="siteLink"></span></div>',composer_body,flags=re.S)
-composer_body=composer_body.replace("← Pattern types","Pattern types").replace("Pattern library</div>","Draft examples</div>").replace("Choose a pattern type","Design patterns")
-composer_body=composer_body.replace("</footer>",' <a download href="../assets/cco-pattern-examples.zip">Download example library (ZIP)</a></footer>',1)
+composer_body=composer_body.replace("Choose a pattern type","Design patterns")
 composer_body=composer_body.replace("<main>","<div class=\"appMain\">").replace("</main>","</div>",1)
-composer_body=composer_body.replace("Start with a simple graph. Add patterns from any category to see how they connect.",f"Choose a pattern type. Add examples to see where they share a node. The examples use CCO {vocab['release']}. Purple marks illustrative data and provisional terms.")
 composer_css=composer_css.replace(",main",",.appMain")
 (out/"assets/composer.css").write_text(".composer{"+composer_css+"}\n")
 env.globals.update(cases=cases,stories=stories,featured_extensions=featured_extensions,featured=cases[:3],term_map=index,case_keys=[c["key"] for c in cases],ic=icon, pages=pages, mods=mods, counts=counts, total=f"{sum(counts.values()):,}",nav=navigation, menu_labels=menu_labels,
                    foot=foot, com=community, rel=rel, current=rel["releases"][0], docs=rel["documents"], references=refs, repo=repo,
                    users=users, projects=projects, project_groups=project_groups, extensions=extensions, date=date, urlquote=quote, composer=Markup(composer_body))
 names={"":"home","design-patterns":"composer","classes-and-relations":"explorer","explore":"explore",
-       "extensions":"extensions","downloads":"downloads","quiz":"quiz","404":"lost"}
+       "extensions":"extensions","downloads":"downloads","404":"lost"}
 learn={"learn","measurements","information","geospatial-tracking","get-started","faq","useful-links"}
 standard={"extension-policy","conformance","standards"}
 for slug, (title,desc,group,ico) in pages.items():
