@@ -99,6 +99,10 @@ community=content("community")
 check("news" not in community and "schedule" not in community["officeHours"],"Keep announcements and meeting times at their source")
 check(community["officeHours"]["url"] in pages["office-hours/index.html"].refs,"Missing office hours schedule")
 check({"news","coming-soon"} <= pages["news/index.html"].ids,"Missing historic News anchors")
+for key in ("working-groups", "community", "about", "board"):
+    page=pages[key+"/index.html"].path.read_text().lower()
+    check("cco working group" not in page and "working group minutes" not in page, "Outdated governance reference in "+key)
+check("CCO Developer Group" in pages["working-groups/index.html"].path.read_text(), "Missing Developer Group")
 for route in ("releases","discussions","issues","pulls"):
     check("https://github.com/CommonCoreOntology/CommonCoreOntologies/"+route in pages["news/index.html"].refs, "Missing project source "+route)
 # The site publishes illustrated lessons. Keep data and query files out of Pages.
@@ -153,14 +157,18 @@ for group in groups:
     if group["id"] in ("vetted", "candidates"):
         release = group.get("release")
         check(release and f"/blob/v{release}/" in group["source"], "Classification release must match its evidence")
-        for key, project in projects.items():
-            if project["status"] == group["status"]:
-                check(search_labels.get("extensions/#project-"+key) == f"{group['status']} · CCO {release}",
-                      "Missing release in search for "+key)
+        check(group["source"] in directory.refs, "Missing evidence for "+group["id"])
+    for key, project in projects.items():
+        if project["status"] == group["status"]:
+            check(search_labels.get("extensions/#project-"+key) == group["status"],
+                  "Search status differs from directory for "+key)
 for row in content("users"):
     check(row["project"] in projects, "Unmatched application "+row["key"])
+    check(row["source"] in pages["users/index.html"].refs, "Missing application evidence "+row["key"])
 for key,item in projects.items():
-    check("project-"+key in directory.ids and item["source"] in external, "Missing source or project "+key)
+    check("project-"+key in directory.ids and item["source"] in directory.refs, "Missing source or project "+key)
+    if item.get("alternate"):
+        check(item["alternate"] in directory.refs and item.get("alternateLabel"), "Missing second source or label "+key)
     check(re.fullmatch(r"[a-z0-9-]+",key), "Nonportable project URL "+key)
     check(len(item.get("modules",[]))==len(set(item.get("modules",[]))), "Repeated module in "+key)
 check(not (dist/"affiliates").exists(), "Retired page in build")

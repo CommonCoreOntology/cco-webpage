@@ -10,19 +10,19 @@
           "name": "Merged ontology",
           "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/download/v2.2/CommonCoreOntologiesMerged-2.2.ttl",
           "format": "Turtle",
-          "detail": "Start here for one OWL file containing all eleven CCO modules and BFO."
+          "detail": "One OWL file with all eleven CCO modules and BFO 2020 Core. Use it offline without configuring imports."
         },
         {
           "name": "Individual modules",
           "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/download/v2.2/CCO-2.2-modules.zip",
           "format": "ZIP",
-          "detail": "Eleven OWL modules in Turtle and AllCoreOntology.ttl. Use this package to manage imports separately."
+          "detail": "Eleven modules and AllCoreOntology.ttl. Match each CCO import identifier to its local file in this ZIP. Resolve BFO 2020 Core separately using bfo-core.ttl from the release’s src/cco-imports directory."
         },
         {
           "name": "Modal Relation Ontology",
           "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/download/v2.2/ModalRelationOntology-2.2.ttl",
           "format": "Turtle",
-          "detail": "A separate ontology of modal counterparts to CCO and BFO relations, distributed with 2.2."
+          "detail": "A separate ontology of modal counterparts to CCO and BFO relations."
         },
         {
           "name": "SHA-256 checksums",
@@ -37,7 +37,7 @@
       "version": "2.1",
       "date": "2026-04-04",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.1",
-      "description": "Use this earlier release to reproduce 2.1 work or compare it with the 2.2 modules.",
+      "description": "Use these files to reproduce work based on this release or compare modules across versions.",
       "files": [
         {
           "name": "Merged ontology",
@@ -57,7 +57,7 @@
       "version": "2.0",
       "date": "2024-11-06",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.0-2024-11-06",
-      "description": "CCO 2.0 introduced a new namespace and opaque term identifiers. Use the IRI mapping when migrating earlier models.",
+      "description": "CCO 2.0 introduced a new namespace and opaque term identifiers. Use the identifier mapping when migrating earlier models.",
       "files": [
         {
           "name": "Merged ontology",
@@ -93,7 +93,7 @@
       "key": "patterns",
       "name": "Pattern documentation",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/user-guides/design-patterns/README.md",
-      "description": "The repository’s description of how diagrams, modeling questions and SPARQL queries fit together in a design pattern.",
+      "description": "The project’s guide to modeling questions and diagrams in a design pattern.",
       "category": "Guides"
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "key": "migration",
-      "name": "IRI migration instructions",
+      "name": "Identifier migration instructions",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/documentation/mapping-new-iris/README.md",
       "description": "How to migrate CCO 1.5 through 1.7 identifiers to the 2.0 scheme with ROBOT, with a separate path for earlier versions.",
       "category": "Migration"
@@ -121,14 +121,14 @@
       "key": "governance",
       "name": "Project stewardship",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies#who-oversees-cco-today",
-      "description": "The CCO Governance Board oversees CCO. The project welcomes community feedback through its public forums.",
+      "description": "The CCO Governance Board oversees development and releases. Under the Board’s direction, the CCO Developer Group coordinates technical work, implements changes and responds to user feedback.",
       "category": "Governance"
     },
     {
       "key": "cco-license",
       "name": "CCO license",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/LICENSE",
-      "description": "The BSD 3-Clause terms published with CCO 2.2, including redistribution conditions and the copyright notice.",
+      "description": "The BSD 3-Clause terms published with CCO, including redistribution conditions and the copyright notice.",
       "category": "Governance"
     },
     {
@@ -191,7 +191,7 @@
       "key": "turtle",
       "name": "RDF 1.1 Turtle",
       "url": "https://www.w3.org/TR/turtle/",
-      "description": "The W3C specification for the RDF syntax used in the CCO 2.2 files.",
+      "description": "The W3C specification for the syntax used in CCO’s Turtle files.",
       "category": "Standards"
     },
     {

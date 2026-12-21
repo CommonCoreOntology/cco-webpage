@@ -117,11 +117,11 @@
     "project": "omssa"
   },
   {
-    "name": "Mat-O-Lab Brinell Test Ontology",
-    "description": "Models Brinell hardness testing as part of the Materials Open Lab project.",
+    "name": "Mat-o-Lab Brinell hardness testing",
+    "description": "Extends legacy CCO terms to model Brinell hardness and the act of measuring it.",
     "category": "Materials science",
-    "url": "https://matportal.org/ontologies/MOL_BRINELL",
-    "source": "https://matportal.org/ontologies/MOL_BRINELL",
+    "url": "https://link.springer.com/article/10.1007/s40192-022-00279-y",
+    "source": "https://github.com/BAMresearch/Ontopanel-BrinellHardnessData/blob/e4b9ae3fde60df2270f368cfc1cdf9ca87ae773a/BrinellTesting.ttl#L30995-L31023",
     "key": "mol-brinell",
     "project": "mol-brinell"
   },
@@ -226,8 +226,8 @@
   },
   {
     "name": "Pizza Manufacturing Ontology",
-    "description": "A teaching project for pizza manufacturing that imports an earlier CCO release.",
-    "category": "Education",
+    "description": "An example ontology file that imports the September 2020 merged CCO.",
+    "category": "Ontology examples",
     "url": "https://github.com/TrustedAI-KG-NLP/cco-pizza",
     "source": "https://github.com/TrustedAI-KG-NLP/cco-pizza/blob/6a110315a8df6ab56486ec96ac8d03cee6bd0483/src/ontology/pizza-edit.ttl#L12-L22",
     "key": "pizza-manufacturing-ontology",
@@ -253,10 +253,10 @@
   },
   {
     "name": "PROV-O to CCO mapping",
-    "description": "Provides explicit mappings between W3C PROV-O and CCO for provenance modeling.",
+    "description": "Documents proposed correspondences between W3C PROV-O and legacy CCO terms.",
     "category": "Mappings",
     "url": "https://github.com/NCOR-Organization/PROV-to-BFO/blob/0ebed419d2584e4ea7a0dcecd93aeb17caafe11a/prov-cco-directmappings.ttl",
-    "source": "https://github.com/NCOR-Organization/PROV-to-BFO/blob/0ebed419d2584e4ea7a0dcecd93aeb17caafe11a/prov-cco-directmappings.ttl",
+    "source": "https://github.com/NCOR-Organization/PROV-to-BFO/blob/0ebed419d2584e4ea7a0dcecd93aeb17caafe11a/prov-cco-directmappings.ttl#L29-L52",
     "key": "prov-o-to-cco-mapping",
     "project": "prov-cco"
   },
@@ -289,10 +289,10 @@
   },
   {
     "name": "ROXANA 1.0",
-    "description": "Version 1.0 imports CCO modules to model manufacturing processes that depend on human expertise.",
+    "description": "Version 1.0 imports the legacy CCO Event and Units of Measure ontologies to model manufacturing processes that depend on human expertise.",
     "category": "Manufacturing",
     "url": "https://github.com/pfaffmanja/ROXANA-ontology",
-    "source": "https://github.com/pfaffmanja/ROXANA-ontology",
+    "source": "https://github.com/pfaffmanja/ROXANA-ontology/blob/90cc4d89e7bdbbb9d56b2e8fbec1bbee4a50c2fa/releases/20221207_ROXANA_v1.owl#L16-L27",
     "key": "roxana-1-0",
     "project": "roxana"
   },
@@ -370,10 +370,10 @@
   },
   {
     "name": "Wind Turbine Material Analysis Project",
-    "description": "Combines CCO and CHAMP product life cycle ontologies to compare materials for wind turbine blades.",
+    "description": "The project’s application ontology supports material selection for wind turbine blades.",
     "category": "Energy",
     "url": "https://github.com/standardgalactic/WindTurbineProject",
-    "source": "https://github.com/standardgalactic/WindTurbineProject",
+    "source": "https://github.com/standardgalactic/WindTurbineProject/blob/33f1b3756eb369ff25e472cb3e293836b427ea70/src/RDF%20and%20Application%20Ontology%20Files/WTBA.ttl#L29-L43",
     "key": "wind-turbine-material-analysis-project",
     "project": "wind-materials"
   }

@@ -1,9 +1,9 @@
 <div class="wrap band project-index" id="directory">
 <div class="intake">
- <span><b>Extension status.</b> The Governance Board decides which extensions receive official recognition.</span>
+ <span><b>Reading the directory.</b> Each entry describes a documented relationship to CCO. Inclusion alone does not establish Board approval.</span>
  {{local('extension-policy','Review process','clipboard-check','txtlink')}}
 </div>
-<div data-filterlist="projects">
+<div data-filterlist="directory entries">
 <nav class="jump-groups" aria-label="Jump to a project table">
 {% for g in project_groups %}
 <a href="#{{g.id}}" class="group-link {{g.id}}" data-group-link="{{g.id}}">{{g.label}}<span>{{g.records|length}}</span></a>
@@ -13,12 +13,12 @@
 <select aria-label="Relationship" name="status"><option value="">All relationships</option>{% for g in project_groups %}<option value="{{g.status}}">{{g.title}}</option>{% endfor %}</select>
 <select aria-label="Domain" name="domain"><option value="">All domains</option>{% for d in extensions|map(attribute='domain')|unique|sort %}<option>{{d}}</option>{% endfor %}</select>
 <button class="reset" type="button" data-reset>Reset</button></div>
-<div class="numline" data-count role="status">{{extensions|length}} projects</div>
-<p hidden data-empty class="callout">No projects match these filters. Reset to see the full directory.</p>
+<div class="numline" data-count role="status">{{extensions|length}} directory entries</div>
+<p hidden data-empty class="callout">No entries match these filters. Reset to see the full directory.</p>
 {% for g in project_groups %}
 <section id="{{g.id}}" class="project-group {{g.id}}" data-project-group aria-labelledby="title-{{g.id}}">
  <div class="group-line"><h2 id="title-{{g.id}}">{{g.title}}</h2><span class="table-count">{{g.records|length}}</span><a class="totop" href="#directory">Back to filters</a></div>
- <p class="group-desc">{{g.description}}{% if g.source %} <a href="{{g.source}}">{{g.sourceLabel}}</a>{% endif %}</p>
+ <p class="group-desc">{{g.description}}{% if g.source %} <a href="{{g.source}}">{{g.sourceLabel}}{% if g.release %} (v{{g.release}}){% endif %}</a>{% endif %}</p>
  <table class="registry" aria-labelledby="title-{{g.id}}">
  <thead><tr><th scope="col">Project</th><th scope="col">Scope</th><th scope="col">Evidence</th></tr></thead>
  <tbody>

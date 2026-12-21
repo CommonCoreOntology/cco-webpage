@@ -23,6 +23,25 @@ document.addEventListener('click',e=>{if(!e.target.closest('.mast')||e.target.cl
 document.addEventListener('focusin',e=>{if(!e.target.closest('.mast') || e.target.closest('.navtools') && e.target!==hamburger)closeMenus()});
 const dlg=one('#site-search'),results=one('#sitehits'),q=one('#sitequery');
 const normal=s=>String(s).toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').trim();
+// Keep the two searches consistent. Exact abbreviations preserve case (m, M).
+window.CCO_searchTerms=function(records,input){
+ const raw=input.trim(),value=normal(raw);
+ if(!value)return records;
+ const tokens=value.split(/\s+/);
+ const codeRank=t=>t.symbols?.includes(raw)?2:t.acronyms?.includes(raw)?1:0;
+ function match(t){
+  if(codeRank(t))return true;
+  t.search??=normal([t.name,t.iri,...t.alt,...(t.preferred||[])].join(' '));
+  return tokens.every(v=>t.search.includes(v))
+ }
+ function rank(t){
+  const code=codeRank(t);
+  if(code)return -code;
+  const name=normal(t.name);
+  return name===value||normal(t.id)===value||normal(t.iri)===value?0:name.startsWith(value)?1:2
+ }
+ return records.filter(match).sort((a,b)=>rank(a)-rank(b))
+};
 let loading;
 function show(){
  const needle=normal(q.value),words=needle.split(/\s+/),matches=v=>words.every(x=>v.includes(x));
@@ -38,8 +57,7 @@ function show(){
   const row=window.CCO_PAGES.find(r=>r[0]===page);if(row)item(...row)
  }return}
  const pages=window.CCO_PAGES.filter(t=>matches(normal(t.slice(1).join(' ')))).sort((a,b)=>Number(normal(b[1]).includes(needle))-Number(normal(a[1]).includes(needle)));
- const terms=(window.CCO_TERMS||[]).filter(t=>matches(normal(t.name+' '+t.iri+' '+[...t.alt,...(t.preferred||[])].join(' ')))).sort((a,b)=>rank(a)-rank(b));
- function rank(t){const n=normal(t.name);return n===needle?0:n.startsWith(needle)?1:2}
+ const terms=window.CCO_searchTerms(window.CCO_TERMS||[],q.value);
  if(terms.length){heading('Terms');for(const t of terms.slice(0,5))item('classes-and-relations/#'+t.id,t.name,t.module+(t.deprecated?' · Deprecated':''));if(terms.length>5)item('classes-and-relations/?module=all&old=yes&q='+encodeURIComponent(q.value),'See all matching terms','Term browser')}
  if(pages.length){heading('Pages and resources');for(let p of pages.slice(0,15))item(...p)}
  if(!results.children.length)heading(window.CCO_TERMS?'No results. Try a shorter search.':loading==='error'?'Term index unavailable. Try the term browser.':'Searching terms…')

@@ -37,13 +37,13 @@
   ],
   "extensions": [
     "Extensions and CCO use",
-    "Compare the CCO 2.2 extension lists with community extensions and projects that use CCO. Each record links to its evidence.",
+    "See which projects extend CCO, which are candidates for review and how others use CCO. Each entry links to its evidence.",
     "Extensions",
     "blocks"
   ],
   "extension-policy": [
     "Review process",
-    "How the Governance Board reviews candidates, recognizes extensions and selects versions for distribution.",
+    "What the CCO candidate instructions require and how to prepare an extension for review.",
     "Extensions",
     "clipboard-check"
   ],
@@ -109,7 +109,7 @@
   ],
   "users": [
     "CCO in use",
-    "Selected applications of CCO, with the evidence and recognition status of each project.",
+    "Selected projects and examples, with sources documenting how each uses CCO.",
     "About",
     "briefcase-business"
   ],
@@ -132,8 +132,8 @@
     "calendar-days"
   ],
   "working-groups": [
-    "Working groups",
-    "Find a discussion relevant to your modeling work and learn how to participate.",
+    "CCO Developer Group",
+    "Under the direction of the CCO Governance Board, the group coordinates technical work, implements changes and responds to user feedback.",
     "Community",
     "users-round"
   ],
