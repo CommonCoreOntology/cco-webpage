@@ -37,13 +37,13 @@
   ],
   "extensions": [
     "Extensions and CCO use",
-    "See which projects extend CCO, which are candidates for review and how others use CCO. Each entry links to its evidence.",
+    "Browse CCO extracts, follow reviews of external ontologies and see how other projects use CCO.",
     "Extensions",
     "blocks"
   ],
   "extension-policy": [
     "Review process",
-    "What the CCO candidate instructions require and how to prepare an extension for review.",
+    "Submit a specific version of an external ontology or mapping and follow its review on GitHub.",
     "Extensions",
     "clipboard-check"
   ],

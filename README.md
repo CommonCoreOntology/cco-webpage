@@ -24,6 +24,7 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s patterns
+python -m unittest discover -s scripts -p 'test_*.py'
 python build.py
 python scripts/check_site.py
 node --check assets/site.js
@@ -57,7 +58,7 @@ Search is built from the same sources as the public pages. Term data loads when 
 
 ### Editorial rules
 
-- Choose exactly one status per record. For repository extensions and candidates, cite the corresponding directory in the tagged source. Keep the legacy fragment #vetted for old links. Only describe Board recognition or review requirements when a published decision or policy supports them. For community extensions, cite a project-specific CCO specialization or an explicit description from the authors. For simple imports, reuse, alignment of other vocabularies, examples and applications, use **Uses CCO**. Omit entries with only a shared BFO foundation or a passing reference.
+- Choose exactly one status per record. Keep historical candidate evidence separate from the current GitHub review queue. Keep the legacy fragment #vetted for old links. Only describe Board recognition or review requirements when a published decision or policy supports them. For community extensions, cite a project-specific CCO specialization or an explicit description from the authors. For simple imports, reuse, alignment of other vocabularies, examples and applications, use **Uses CCO**. Omit entries with only a shared BFO foundation or a passing reference.
 - Each project needs a stable `key` and an evidence link. Every record in `content/users.json` must reference the corresponding directory key through its `project` field. The public status then follows the directory automatically. Keep historical evidence version-specific. Use the optional `historical` flag for a snapshot or archived project, `modules` for a searchable suite inventory, and `alternate` with `alternateLabel` for a second source.
 - Cite a file or publication demonstrating the relationship. Prefer versioned links or specific commits. Keep the permission to bundle an extension separate from listing it.
 - Keep release downloads, browsable vocabulary, draft examples, training material and proposed conformance criteria clearly distinguished.
@@ -85,4 +86,14 @@ Link to the maintained repository sections for governance and release instructio
 
 Dates in project history, publication records and release evidence identify sources. Keep those dates with the records. Describe the ontology version actually indexed here and follow [the vocabulary checks](docs/vocabulary.md#release-checks) to adopt a new release.
 
-Development links for Barcode, Familial Relations and MRO go to the independent repositories. Their historical evidence remains pinned to the release that documents each listing. A change of repository does not by itself change the ontology identifier, establish recognition for a later release or authorize distribution.
+## External ontology reviews
+
+The [directory](https://commoncoreontology.github.io/cco-webpage/extensions/) distinguishes the four proposed CCO extracts, approved external versions, open reviews, community extensions and uses of CCO. ARGO and Military Ranks retain their 2.2 records and existing links. The proposed sources point to the reviewed commits of [#970](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/970) and [#984](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/984). Replace those links and update the proposal wording when a release includes the extracts.
+
+For a current preview, run `python scripts/sync_reviews.py` before `python build.py`. The sync reads the public GitHub API. A local build without a snapshot shows a link to GitHub. The generated `.review-snapshot.json` stays out of Git. The submission link appears when the form exists on the ontology repository’s default branch.
+
+The website workflow refreshes the review data at minute 17 each hour, on pushes to main and on manual runs. Pull requests generate a preview only. A failed sync stops publication so the last successful site stays online. Check the timestamp and the link to GitHub if a scheduled run is delayed. To refresh on demand, run **Check and publish CCO website** on main. If GitHub pauses the schedule after repository inactivity, re-enable the workflow in Actions.
+
+- Each open issue labeled `external-review` in CommonCoreOntologies produces one row. Put the ontology name and both versions in the issue title. Assignees are displayed as reviewers. Issue bodies, comments and ontology files stay upstream.
+- Use one status label from `review:submitted`, `review:in-progress`, `review:changes-requested` and `review:ready-for-decision`. Correct missing or conflicting labels on GitHub. They appear as **Status unconfirmed** until the next successful refresh.
+- Closed issues leave the table. Keep the permanent label for the past decisions link. For an accepted extension, verify the decision, then add a record to `content/extensions.json` in a website PR. Use the usual directory fields, set `status` to `Approved extension`, include `version` and `ccoVersion`, set `url` to the precise external release and use `source` for the CCO issue or decision comment. State the scope in `evidence`. Acceptance of a mapping alone does not imply approval of an entire external ontology.

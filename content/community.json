@@ -275,8 +275,8 @@
     },
     {
       "question": "Does citing a CCO term make an ontology an official extension?",
-      "answer": "No. Reusing a term does not establish endorsement. The linked candidate instructions describe the review branch and the required quality checks. For formal recognition, look for a decision by the CCO Governance Board.",
-      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/candidates/README.md"
+      "answer": "No. Check the extension directory for a decision covering the particular ontology version and CCO release. Maintainers can submit a version for review while keeping the files in their own repository.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/CCO-External-Review.md"
     }
   ],
   "learn": [

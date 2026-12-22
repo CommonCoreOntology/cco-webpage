@@ -3,8 +3,9 @@
 .intake,.jump-groups,.group-line,.group-link,.topic,.proof-links{display:flex;align-items:center;gap:.8rem}
 .intake{padding:1rem 1.3rem;border-left:4px solid #147f75;background:#f0faf8;color:#244453;justify-content:space-between;gap:1rem}
 .intake b{color:var(--ink)}
-.jump-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:1.7rem 0 1rem;gap:1rem}
+.jump-groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:1.7rem 0 1rem;gap:.7rem}
 .vetted{--tone:#05685c;--wash:#def6ef}
+.approved{--tone:#245990;--wash:#e4efff}
 .candidates{--tone:#885312;--wash:#fff2d5}
 .community{--tone:#4c3793;--wash:#f0ecff}
 .uses{--tone:#194f96;--wash:#e6f1ff}
@@ -41,6 +42,7 @@
 .module-list li{margin:.4rem 0;font-size:.95rem}
 @media(max-width:1000px){
  .jump-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+ .jump-groups .group-link:last-child{grid-column:span 2}
  .intake{align-items:flex-start;flex-direction:column;gap:.55rem}
  .registry th,.registry td,.registry thead th{padding-inline:.72rem}
 }
@@ -72,3 +74,28 @@
 .intake .txtlink{white-space:nowrap}
 .project-index .filters select{min-width:0}
 @media(max-width:560px){.project-index .filters select{width:100%}}
+
+.review-links,.review-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1.2rem}
+.review-meta{justify-content:space-between;margin:0 0 1rem;font-size:.94rem;color:var(--muted)}
+.review-links .btn{white-space:nowrap}
+.project-index .review-table thead th:first-child{width:34%}
+.project-index .review-table thead th:last-child{width:17%}
+.review-table thead th:nth-child(2){width:29%}
+.review-status{display:inline-block;border-radius:5px;padding:.17em .55em;font-size:.9rem;font-weight:660;background:#edf1f5;color:#354d64}
+.review-status.submitted{color:#184778;background:#e1efff}
+.review-status.in-progress{color:#57358a;background:#f2ecff}
+.review-status.changes-requested{color:#7b4804;background:#fff2d5}
+.review-status.ready-for-decision{color:#095e52;background:#def6ef}
+.mobile-col{display:none}
+.review-history{margin:1.7rem 0}
+.review-history p{color:var(--muted);margin-top:.35rem;font-size:.96rem}
+.past-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.86rem;margin-top:1rem}
+.past-projects article{border:1px solid var(--line);border-radius:8px;padding:1rem}
+.past-projects article:target{border-color:var(--tone)}
+.past-projects .project-name{font-weight:660}
+@media(max-width:740px){
+ .past-projects{grid-template-columns:1fr}
+ .mobile-col{display:inline;color:var(--ink);font-weight:600}
+ .intake .review-links{gap:.72rem}
+ .registry .directory-note{line-height:1.6}
+}

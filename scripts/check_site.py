@@ -12,6 +12,7 @@ from hashlib import sha256
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from patterns.build import catalog
+from scripts.sync_reviews import load_snapshot
 
 dist = root / "dist"
 base = "https://commoncoreontology.github.io/cco-webpage/"
@@ -112,6 +113,10 @@ for path in dist.rglob("*"):
           f"Unexpected local data download: {path}")
 for slug, page in pages.items():
     text=page.path.read_text()
+    if slug=="extensions/index.html":
+        # A public issue title or username can mention a retired lesson keyword.
+        # Ignore only escaped plain text here. Markup and links still get checked.
+        text=re.sub(r"<span data-(?:review-title|reviewer)>[^<]*</span>", "", text)
     check(not re.search(r"(?i)\b(?:quiz|fictional example|knowledge check)\b|data-include|test-evidence|model-files", text),
           "Retired lesson content in "+slug)
     check(not re.search(r"(?is)\b(?:SELECT|ASK|CONSTRUCT|DESCRIBE)\s+[^<]{0,220}\bWHERE\s*\{|application/sparql-query", text),
@@ -144,24 +149,50 @@ for name in ("users", "extensions"):
             check(record[field].strip(),f"Missing {field} on {key}")
         if name=="extensions":
             check(record["evidence"].strip(), f"Missing source description for {key}")
-            check(record["status"] in {g["status"] for g in content("extension-groups")}, f"Unknown relationship on {key}")
+            if record["status"]=="Approved extension":
+                for field in ("version","ccoVersion","sourceLabel"):
+                    check(record.get(field,"").strip(), f"Missing {field} on approved project {key}")
+                check(record["url"].startswith("https://") and
+                      re.fullmatch(r"https://github\.com/CommonCoreOntology/CommonCoreOntologies/issues/[1-9][0-9]*(#issuecomment-[0-9]+)?", record["source"]),
+                      "Approved entries require an external version and a public review decision")
 groups=content("extension-groups")
 projects = {row["key"]: row for row in content("extensions")}
-check([g["id"] for g in groups] == ["vetted","candidates","community","uses"], "Review relationship categories")
+check([g["id"] for g in groups] == ["vetted","approved","candidates","community","uses"], "Review relationship categories")
 directory = pages["extensions/index.html"]
-check(directory.counts["table"]==4, "Expected four separate project tables")
-check(directory.counts["tr"] == len(projects)+4, "Missing or repeated project rows")
+snapshot = load_snapshot()
+reviews = snapshot["reviews"] if snapshot else []
+check(directory.counts["table"]==5, "Expected five separate project tables")
 search_labels = {row[0]:row[2] for row in search_rows}
+history = [p for p in projects.values() if p["status"]=="Historical candidate"]
+check({"argo","military-ranks"} <= {p["key"] for p in history}, "Keep historical candidate records")
+rows=0
 for group in groups:
-    check(group["id"] in directory.ids and any(e["status"]==group["status"] for e in projects.values()),"Missing project group")
-    if group["id"] in ("vetted", "candidates"):
-        release = group.get("release")
-        check(release and f"/blob/v{release}/" in group["source"], "Classification release must match its evidence")
-        check(group["source"] in directory.refs, "Missing evidence for "+group["id"])
-    for key, project in projects.items():
-        if project["status"] == group["status"]:
-            check(search_labels.get("extensions/#project-"+key) == group["status"],
-                  "Search status differs from directory for "+key)
+    check(group["id"] in directory.ids, "Missing project group")
+    members = [p for p in projects.values() if p["status"]==group["status"]]
+    if group["id"]=="candidates":
+        check(not members, "Only open GitHub submissions belong in the review table")
+        check(f"/blob/v{group['release']}/" in group["source"] and group["source"] in directory.refs,
+              "Historical classification must link to its release")
+        rows+=max(1,len(reviews))
+    else:
+        check(members or group["id"]=="approved","Missing directory entries")
+        rows+=max(1,len(members))
+check(directory.counts["tr"]==rows+5, "Missing or repeated project rows")
+for key,project in projects.items():
+    check(project["status"] in {g["status"] for g in groups} | {"Historical candidate"},
+          "Unknown relationship on "+key)
+    check(search_labels.get("extensions/#project-"+key)==project["status"],
+          "Search status differs from directory for "+key)
+repo="https://github.com/CommonCoreOntology/CommonCoreOntologies"
+form=repo+"/issues/new?template=external-extension-review.yml"
+for path in ("extensions/index.html","extension-policy/index.html"):
+    check((form in pages[path].refs)==bool(snapshot and snapshot["form_available"]), "Incorrect form availability")
+check({key for key in directory.ids if key.startswith("review-")}==
+      {f"review-{r['number']}" for r in reviews}, "Review table differs from snapshot")
+for row in reviews:
+    number=str(row["number"])
+    check(repo+"/issues/"+number in directory.refs and search_labels.get("extensions/#review-"+number)=="Candidate review",
+          "Missing review link or search record for #"+number)
 for row in content("users"):
     check(row["project"] in projects, "Unmatched application "+row["key"])
     check(row["source"] in pages["users/index.html"].refs, "Missing application evidence "+row["key"])
@@ -194,9 +225,15 @@ check("/blob/"+rels["latest"]["url"].split("/")[-1]+"/" in vocab["source"],"Unpi
 check(vocab["index_sha256"]==sha256((root/"content/terms.json").read_bytes()).hexdigest(),"Stale vocabulary index")
 check({r[0] for r in content("modules")}=={t["module"] for t in terms if t["module"]!="BFO" and not t["deprecated"]},"Module list mismatch")
 check(not any("CommonCoreOntology/CommonCoreOntologies/"+part+"/develop/" in href for href in external for part in ("tree","blob")),"Development file link in public content")
-for key in ["barcode","familial-relations","mro"]:
+for key in ["barcode","familial-relations","mro","measurement-unit-catalog"]:
     rec=projects[key]
-    check(rec["url"].startswith("https://github.com/") and not rec["url"].startswith("https://github.com/CommonCoreOntology/CommonCoreOntologies/") and f"/v{groups[0]['release']}/" in rec["source"],"Separate development from the release evidence")
+    pr="984" if key=="measurement-unit-catalog" else "970"
+    folder="modal-relations" if key=="mro" else key
+    check(rec["status"]=="CCO extract" and rec["source"]==repo+"/pull/"+pr and
+          re.fullmatch(repo+r"/blob/[0-9a-f]{40}/src/cco-extracts/"+folder+r"/[A-Za-z]+\.ttl",rec["url"]),
+          "Extracts must link to their pinned source and proposal")
+    if pr=="970":
+        check("/blob/v2.2/src/cco-extensions/" in rec["alternate"], "Keep v2.2 extract evidence")
 p=blocks["P1"]["triples"]
 check(["ex:role","bfo:0000197","ex:operator"] in p and ["ex:execution","bfo:0000057","ex:operator"] in p,
       "Role and participant inconsistent")

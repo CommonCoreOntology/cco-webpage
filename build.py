@@ -6,6 +6,7 @@ from urllib.parse import quote
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 from patterns.build import catalog, render, ROOT
+from scripts.sync_reviews import load_snapshot
 
 HERE = Path(__file__).resolve().parent
 os.chdir(HERE)
@@ -38,9 +39,22 @@ community=read("community",{})
 users=read("users",[])
 extensions=read("extensions",[])
 projects={e["key"]:e for e in extensions}
+snapshot=load_snapshot()
+reviews=snapshot["reviews"] if snapshot else []
+stages={
+    "submitted": ("Submitted", "CCO assigns a reviewer"),
+    "in-progress": ("In progress", "Reviewer checks the submission"),
+    "changes-requested": ("Changes requested", "Submitter responds"),
+    "ready-for-decision": ("Ready for decision", "CCO considers the recommendation"),
+    "unconfirmed": ("Status unconfirmed", "Check the issue for details"),
+}
+history=[e for e in extensions if e["status"]=="Historical candidate"]
+for e in history:
+    e["status_label"]=e["status"]
 project_groups=read("extension-groups")
 for group in project_groups:
     group["records"]=sorted((e for e in extensions if e["status"]==group["status"]), key=lambda e:e["name"].casefold())
+    group["count"]=len(reviews) if group["id"]=="candidates" else len(group["records"])
     for project in group["records"]:
         project["status_label"] = group["status"]
 if any(u["project"] not in projects for u in users):
@@ -103,6 +117,8 @@ searchpages=[[(k+"/" if k else ""),a[0],a[2],a[1]] for k,a in pages.items() if k
 searchpages.extend([["design-patterns/#"+b["id"],b["title"],"Pattern",b["family"]+" "+b["id"]] for b in patterns["blocks"]])
 searchpages.extend([["extensions/#project-"+e["key"],e["name"],e["status_label"]," ".join([e.get("short",""),e["area"],e["domain"],*e.get("modules",[])])] for e in extensions])
 searchpages.extend([["classes-and-relations/?module="+quote(m[0]),m[0]+" Ontology","Module",m[2]] for m in mods])
+searchpages.extend([["extensions/#review-"+str(r["number"]),r["title"],"Candidate review",
+                     " ".join([stages[r["status"]][0], str(r["number"]), *r["reviewers"]])] for r in reviews])
 # Expose alternate names without duplicating project entries in global search.
 for u in users:
     project=projects[u["project"]]
@@ -128,6 +144,11 @@ composer_body=composer_body.replace("Choose a pattern type","Design patterns")
 composer_body=composer_body.replace("<main>","<div class=\"appMain\">").replace("</main>","</div>",1)
 composer_css=composer_css.replace(",main",",.appMain")
 (out/"assets/composer.css").write_text(".composer{"+composer_css+"}\n")
+env.globals.update(snapshot=snapshot,reviews=reviews,stages=stages,history=history,
+                   queue=repo+"/issues?q=is%3Aissue%20is%3Aopen%20label%3Aexternal-review",
+                   decisions=repo+"/issues?q=is%3Aissue%20is%3Aclosed%20label%3Aexternal-review",
+                   form=repo+"/issues/new?template=external-extension-review.yml" if snapshot and snapshot["form_available"] else None,
+                   guide=repo+"/blob/HEAD/documentation/contributing/CCO-External-Review.md")
 env.globals.update(cases=cases,stories=stories,featured_extensions=featured_extensions,featured=cases[:3],term_map=index,case_keys=[c["key"] for c in cases],ic=icon, pages=pages, mods=mods, counts=counts, total=f"{sum(counts.values()):,}",nav=navigation, menu_labels=menu_labels,
                    foot=foot, com=community, rel=rel, current=rel["releases"][0], docs=rel["documents"], references=refs, repo=repo,
                    users=users, projects=projects, project_groups=project_groups, extensions=extensions, date=date, urlquote=quote, composer=Markup(composer_body))

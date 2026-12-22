@@ -1,41 +1,81 @@
 <div class="wrap band project-index" id="directory">
 <div class="intake">
- <span><b>Reading the directory.</b> Each entry describes a documented relationship to CCO. Inclusion alone does not establish Board approval.</span>
+ <span><b>Submit an ontology or mapping.</b> Keep the files in your repository and link the exact version for review.</span>
+ <div class="review-links">
  {{local('extension-policy','Review process','clipboard-check','txtlink')}}
+ {% if form %}<a class="btn mainbtn" href="{{form}}">Submit a version {{ic('external-link',16)}}</a>{% endif %}
+ </div>
 </div>
 <div data-filterlist="directory entries">
 <nav class="jump-groups" aria-label="Jump to a project table">
 {% for g in project_groups %}
-<a href="#{{g.id}}" class="group-link {{g.id}}" data-group-link="{{g.id}}">{{g.label}}<span>{{g.records|length}}</span></a>
+<a href="#{{g.id}}" class="group-link {{g.id}}" data-group-link="{{g.id}}">{{g.label}}<span>{{'—' if g.id=='candidates' and not snapshot else g.count}}</span></a>
 {% endfor %}
 </nav>
-<div class="filters"><label class="field-search">{{ic('search')}}<input type="search" placeholder="Find a project, acronym or topic" aria-label="Search projects"></label>
-<select aria-label="Relationship" name="status"><option value="">All relationships</option>{% for g in project_groups %}<option value="{{g.status}}">{{g.title}}</option>{% endfor %}</select>
+<div class="filters"><label class="field-search">{{ic('search')}}<input type="search" placeholder="Find a project, issue or reviewer" aria-label="Search projects and reviews"></label>
+<select aria-label="Relationship" name="status"><option value="">All relationships</option>{% for g in project_groups %}<option value="{{g.status}}">{{g.title}}</option>{% endfor %}<option value="Historical candidate">Past candidates</option></select>
 <select aria-label="Domain" name="domain"><option value="">All domains</option>{% for d in extensions|map(attribute='domain')|unique|sort %}<option>{{d}}</option>{% endfor %}</select>
 <button class="reset" type="button" data-reset>Reset</button></div>
-<div class="numline" data-count role="status">{{extensions|length}} directory entries</div>
+<div class="numline" data-count role="status">{{extensions|length+reviews|length-history|length}} directory entries + {{history|length}} past candidates</div>
 <p hidden data-empty class="callout">No entries match these filters. Reset to see the full directory.</p>
 {% for g in project_groups %}
-<section id="{{g.id}}" class="project-group {{g.id}}" data-project-group aria-labelledby="title-{{g.id}}">
- <div class="group-line"><h2 id="title-{{g.id}}">{{g.title}}</h2><span class="table-count">{{g.records|length}}</span><a class="totop" href="#directory">Back to filters</a></div>
- <p class="group-desc">{{g.description}}{% if g.source %} <a href="{{g.source}}">{{g.sourceLabel}}{% if g.release %} (v{{g.release}}){% endif %}</a>{% endif %}</p>
+<section id="{{g.id}}" class="project-group {{g.id}}" data-project-group="{{g.status}}" aria-labelledby="title-{{g.id}}">
+ <div class="group-line"><h2 id="title-{{g.id}}">{{g.title}}</h2><span class="table-count">{{'—' if g.id=='candidates' and not snapshot else g.count}}</span><a class="totop" href="#directory">Back to filters</a></div>
+ <p class="group-desc">{{g.description}}{% if g.id=='vetted' %} <a href="{{g.source}}">{{g.sourceLabel}}</a> · <a href="{{g.catalog}}">Unit catalog proposal</a>{% endif %}</p>
+ {% if g.id=='candidates' %}
+ <div class="review-meta">
+  {% if snapshot %}<span>Checked <time data-checked datetime="{{snapshot.checked_at}}">{{date(snapshot.checked_at[:10])}} at {{snapshot.checked_at[11:16]}} UTC</time></span>{% endif %}
+  <div class="review-links"><a href="{{queue}}">Open reviews on GitHub</a><a href="{{decisions}}">Past decisions</a></div>
+ </div>
+ <table class="registry review-table" aria-labelledby="title-candidates">
+ <thead><tr><th scope="col">Submission</th><th scope="col">Status and next step</th><th scope="col">Reviewer</th><th scope="col">Updated</th></tr></thead>
+ <tbody>
+ {% for r in reviews %}
+ {% set status, action = stages[r.status] %}
+ <tr id="review-{{r.number}}" data-entry="review:{{r.status}} external-review" data-status="{{g.status}}">
+  <th scope="row"><a class="project-name" href="{{repo}}/issues/{{r.number}}"><span data-review-title>{{r.title}}</span> {{ic('external-link',15)}}<span class="topic">Issue #{{r.number}}</span></a></th>
+  <td><span class="review-status {{r.status}}">{{status}}</span><div class="topic">{{action}}</div></td>
+  <td><span class="mobile-col">Reviewer </span>{% for user in r.reviewers %}<span data-reviewer>@{{user}}</span>{% if not loop.last %}, {% endif %}{% else %}Unassigned{% endfor %}</td>
+  <td><span class="mobile-col">Updated </span><time datetime="{{r.updated}}">{{date(r.updated)}}</time></td>
+ </tr>
+ {% else %}
+ <tr><td colspan="4" class="directory-note">{% if snapshot %}No open submissions at the last check.{% else %}Review data is unavailable in this copy. <a href="{{queue}}">Check GitHub for current submissions</a>.{% endif %}</td></tr>
+ {% endfor %}
+ </tbody></table>
+ <div data-history class="review-history">
+ <h3>Past candidates · CCO {{g.release}}</h3>
+ <p>These <a href="{{g.source}}">historical listings</a> are separate from the open review count.</p>
+ <div class="past-projects">
+ {% for e in history %}
+ <article id="project-{{e.key}}" data-entry="{{e.short}} {{e.area}} {{e.domain}}" data-domain="{{e.domain}}" data-status="{{e.status}}">
+  <a class="project-name" href="{{e.url}}">{{e.name}}{% if e.key=='argo' %} (ARGO){% endif %} {{ic('external-link',15)}}</a>
+  <p>{{e.description}}</p>
+  <div class="proof-links"><a href="{{e.source}}">{{e.sourceLabel}}</a><a href="#project-{{e.key}}">Permalink</a></div>
+ </article>
+ {% endfor %}
+ </div>
+ </div>
+ {% else %}
  <table class="registry" aria-labelledby="title-{{g.id}}">
- <thead><tr><th scope="col">Project</th><th scope="col">Scope</th><th scope="col">Evidence</th></tr></thead>
+ <thead><tr><th scope="col">Project</th><th scope="col">{{'Approved versions' if g.id=='approved' else 'Scope'}}</th><th scope="col">{{'Decision' if g.id=='approved' else 'Evidence'}}</th></tr></thead>
  <tbody>
  {% for e in g.records %}
  <tr id="project-{{e.key}}" data-entry="{{e.short}} {{e.area}} {{e.domain}} {{e.status}}" data-domain="{{e.domain}}" data-status="{{e.status}}">
  <th scope="row">{% if e.key=='champ' %}<span id="project-product-life-cycle"></span>{% endif %}
  <a class="project-name" href="{{e.url}}">{{e.name}}{% if e.short and (e.short|lower) not in (e.name|lower) and e.short|length<=12 %} ({{e.short}}){% endif %} {{ic('external-link',15)}}</a>
  <div class="topic">{{e.area}}{% if e.historical %}<span>Historical</span>{% endif %}</div></th>
- <td>{{e.description}}</td>
- <td><details class="proof"><summary>View evidence {{ic('chevron-down',16)}}</summary>
+ <td>{% if g.id=='approved' %}<strong>{{e.version}} · CCO {{e.ccoVersion}}</strong><br>{% endif %}{{e.description}}</td>
+ <td><details class="proof"><summary>{{'View decision' if g.id=='approved' else 'View evidence'}} {{ic('chevron-down',16)}}</summary>
  <p>{{e.evidence}}</p>
  {% if e.history %}<p>{{e.history}}</p>{% endif %}
  {% if e.modules %}<ul class="module-list">{% for m in e.modules %}<li>{{m}}</li>{% endfor %}</ul>{% endif %}
  <div class="proof-links"><a href="{{e.source}}">{{e.sourceLabel}}</a>{% if e.alternate %}<a href="{{e.alternate}}">{{e.alternateLabel}}</a>{% endif %}<a href="#project-{{e.key}}">Permalink</a></div></details></td>
  </tr>
+ {% else %}
+ <tr><td colspan="3" class="directory-note">No approved external versions are listed yet. <a href="{{decisions}}">See past decisions</a>.</td></tr>
  {% endfor %}
  </tbody></table>
+ {% endif %}
 </section>
 {% endfor %}
 </div>
