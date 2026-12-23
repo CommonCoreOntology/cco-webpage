@@ -1,6 +1,8 @@
 # Contributing a CCO design pattern
 
-Each pattern is a small YAML file. GitHub assembles the catalog, checks the input and builds the composer. Its public location is `design-patterns/` relative to the CCO homepage. The site displays each pattern as a diagram and a table of labeled relationships. Save a diagram as an SVG or use Share to save a working HTML copy. The build checks each pattern’s source data before rendering it.
+Each pattern is a small YAML file. GitHub assembles the catalog, checks the input and builds the composer. Its public location is `design-patterns/` relative to the CCO homepage. The site displays each pattern as a diagram and a table of labeled relationships. **Save SVG** downloads the visible diagram. **Save TTL** downloads the complete composition as RDF Turtle, including required patterns and types hidden in the diagram. **Share** can save a working HTML copy. The build checks each pattern’s source data before rendering it.
+
+From the website root, run `python3 -B patterns/export_turtle.py CCO-Patterns.zip` with Node.js and the website dependencies installed. This uses the same serializer as the browser and parses every file with RDFLib. The archive includes a CSV index and a separate complete salt walkthrough.
 
 ## Add or edit a pattern from GitHub
 

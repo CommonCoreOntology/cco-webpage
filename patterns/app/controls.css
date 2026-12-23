@@ -143,27 +143,38 @@ body.full .composer #viewport{height:calc(100dvh - 235px)}
 .composer [data-tone=bfo]:is(span,b,div,option,label,td){color:#bc1726}
 .composer .pick [data-tone=bfo],.composer #modal label[data-tone=bfo]{color:#bc1726}
 
-.composer #roleGuide,.composer #familyExtras{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
-.composer #roleGuide{padding:9px 14px;border-bottom:1px solid #d9d7cf;background:#fafaf8}
-.composer #roleGuide button,.composer #familyExtras button,.composer #roleExplanation button{font-size:13px;padding:6px 10px;border-radius:3px}
-.composer #roleGuide button.current{background:#171916;color:#fff;border-color:#171916;box-shadow:inset 0 -3px #ffbf1c}
-.composer #roleGuide button:last-child{margin-left:auto}
-.composer #roleExplanation{padding:13px 18px;background:#fffaf0;border-top:1px solid #ddd9cc}
-.composer #roleExplanation p,.composer #modal .routeRow p{margin:5px 0 9px;line-height:1.5}
-.composer #roleExplanation .row,.composer #modal .routeRow .row{gap:8px;flex-wrap:wrap}
-.composer #roleExplanation h3,.composer #modal .routeRow h3{font-size:17px;letter-spacing:0;text-transform:none;color:#121310;margin:2px 0 9px}
-.composer #modal .routeRow{border-top:1px solid #d9d7cf;margin-top:14px;padding-top:12px}
-.composer #modal .routeRow h3 span{display:inline-block;text-align:center;background:#ffbf1c;padding:4px;min-width:34px;margin-right:6px}
-.composer .argPair{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:14px;margin:6px 0 13px}
-.composer .argPair>div{border-left:3px solid #daa00c;padding-left:12px}
-.composer .argPair strong{color:var(--ex)}
+.composer #familyExtras{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.composer #familyExtras button{font-size:13px;padding:6px 10px;border-radius:3px}
+.composer .exports .small{flex:1 1 220px;max-width:26rem}
+.composer .exports>.row{margin-left:auto;justify-content:flex-end}
+.composer .exports .file-actions{display:inline-flex;gap:6px;align-items:center}
+.composer .file-actions button{white-space:nowrap;min-height:36px}
+@media(max-width:480px){
+ .composer .exports>.row{width:100%}
+ .composer .file-actions button{padding:7px 9px}
+ .composer .exports .small{max-width:none}
+}
 .composer .conditions{padding-left:20px;margin:6px 0}
 .composer #familyExtras{padding:3px 0 6px}
 .composer #familyExtras button{border-color:#ddd7c7;text-align:left}
 .composer #familyExtras button:first-child{background:#fff5d7;color:#612e05}
-@media(max-width:760px){.composer .argPair{grid-template-columns:1fr}.composer #roleGuide{padding:6px}.composer #roleGuide button{font-size:12px;padding:5px 6px}.composer #roleGuide button:last-child{margin-left:0}}
 /* Offline exports have no masthead, webfonts or global site stylesheet. */
 body.fieldwork:not([data-root]) {
   margin:0; --base:Arial,sans-serif; --head:Impact,Arial,sans-serif; --mono:monospace;
   --ice:#f4f5f1; --mint:#ffbd21; --tint:#ffecbd;
+}
+
+/* Keep zoom actions together and give the library filter its own row. */
+@media(max-width:374px){
+ .composer #board .toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .composer #board .toolbar label{grid-column:span 2}
+ .composer #board .toolbar #flow{grid-column:span 2;justify-self:stretch;width:100%}
+ .composer #board .toolbar button{min-height:36px;min-width:40px}
+ .composer #modal.library .libnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ .composer #modal.library .libnav button{flex-direction:column;align-items:center;padding:6px 0}
+}
+@media(max-width:550px){
+ .composer #modal.library .search{display:grid;grid-template-columns:auto minmax(0,1fr);padding:0}
+ .composer #modal.library .search .icon{margin-left:9px}
+ .composer #modal.library .search select{grid-column:1/-1;max-width:100%;width:100%;border-left:0;border-top:1px solid var(--line)}
 }

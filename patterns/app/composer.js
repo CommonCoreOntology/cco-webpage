@@ -173,7 +173,7 @@ function createComposer(data) {
         '[ a owl:Restriction ; owl:onProperty '+project(p)+' ; owl:'+(q==='value'?'hasValue':'someValuesFrom')+' '+operand(to)+' ]');
       if(terms.length<2)return terms[0]||'owl:Thing';
       written.add(id);
-      lines.push(id+' a owl:Class ; owl:intersectionOf ( '+terms.join(' ')+' ) .');
+      lines.push(id+' a owl:Class ; owl:intersectionOf (\n    '+terms.join('\n    ')+'\n) .');
       return id
     }
     for(const key of keys){
@@ -182,7 +182,40 @@ function createComposer(data) {
         for(const [v,t] of s.types)lines.push(operand(v)+' a '+operand(t)+' .')
       }else lines.push(...emit(s,operand))
     }
+    // A guided build can contain a condition before the description
+    // using it is added. Preserve this unfinished expression as a blank
+    // class without asserting that any individual instantiates it.
+    const referenced=new Set(keys.flatMap(k=>steps[k].values.slice(1).map(resolve)));
+    for(const id of sets.keys())if(!referenced.has(id)){
+      const condition=operand(id);
+      if(condition!==id)lines.push(id+' a owl:Class ; rdfs:subClassOf '+condition+' .')
+    }
     return uniq(lines).sort()
+  }
+  // Use the recipe assertions, never the display arrows. This also preserves
+  // asserted types, hidden prerequisites and conjuncts behind an overview.
+  function turtle(state){
+    const g=graph({...state,types:true});
+    const triples=new Set(statements(state.items,g.project));
+    if(state.home==='salt'){
+      const [crystal,material]=salt.seed.map(g.project);
+      triples.add(crystal+' a '+material+' .')
+    }
+    // Labels are annotations on local example identifiers. A supplied name
+    // is always quoted as a literal and can never become a Turtle identifier.
+    const labels=new Set();
+    for(const n of g.nodes){
+      const key=g.project(n.id);
+      if(n.kind==='literal'||n.anonymous||!iri(key).startsWith('https://example.org/'))continue;
+      labels.add(key+' rdfs:label '+JSON.stringify(n.label)+' .')
+    }
+    for(const e of g.edges)if(e.annotation){
+      labels.add(g.project(e.from)+' rdfs:label '+e.to+' .')
+    }
+    const body=[...triples].sort().join('\n')+(labels.size?'\n\n'+[...labels].sort().join('\n'):'');
+    const prefixes=Object.entries(prefix).filter(([name])=>body.includes(name+':'))
+      .map(([name,base])=>'@prefix '+name+': <'+base+'> .').join('\n');
+    return '# CCO design pattern · 3.0 draft\n'+prefixes+'\n\n'+body+'\n'
   }
   function create(home='salt',walk=false,previous={}) {
     return {home,items:home==='salt'?walk?[]:['K1','K2','K3','K4']:home==='blank'||walk?[]:closure(home),
@@ -451,6 +484,6 @@ function createComposer(data) {
     }
     return s
   }
-  return {authored,custom,candidates,bind,examples,steps,actions,templates,salt,terms,x,c,profiles,labels,kinds,vocab,iri,kind,own,uniq,source,units,closure,plan,vocabulary,emit,flat,statements,archiveStatements,expressions,sourceTerm,classCaption,create,graph,present,available,add,remove,next,read,save,anchors}
+  return {authored,custom,candidates,bind,examples,steps,actions,templates,salt,terms,x,c,profiles,labels,kinds,vocab,iri,kind,own,uniq,source,units,closure,plan,vocabulary,emit,flat,turtle,statements,archiveStatements,expressions,sourceTerm,classCaption,create,graph,present,available,add,remove,next,read,save,anchors}
 }
 if(typeof module!=='undefined')module.exports=createComposer;

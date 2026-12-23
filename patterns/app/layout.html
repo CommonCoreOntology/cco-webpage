@@ -3,7 +3,7 @@
 <p class="small" id="linkWarning" role="alert" hidden style="margin-bottom:18px">This link includes an unknown pattern. Choose a pattern below or check the ID.</p><div class="eyebrow">Pattern library</div>
 <h1>Design patterns</h1>
 <p class="intro">Start with one pattern, then add others. If two patterns refer to the same crystal by the same identifier, it appears once.</p>
-<label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="homeSearch" placeholder="Find a pattern, term or identifier" aria-label="Search all patterns"></label>
+<label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="homeSearch" placeholder="Pattern, term or identifier" aria-label="Search all patterns"></label>
 <div class="row homeTools"><button data-act="return">Return to graph</button><button class="quiet" data-act="library">Pattern library</button></div>
 <div id="familyGrid"></div>
 <div id="results" hidden class="card"><div class="padded row spread"><h2>Matching patterns</h2><small id="matchCount" role="status"></small></div><div id="hits"></div><div id="homePage" class="padded"></div></div>
@@ -18,7 +18,7 @@
 <button data-act="help" title="How to compose patterns" aria-label="Help"><i data-icon="help"></i></button>
 </div></div>
 <div class="columns"><aside class="card" id="panel">
-<div class="spread row"><h2>Patterns</h2><button class="quiet phoneOnly" data-act="showBoard">Diagram ↓</button><button class="quiet" id="clear" data-act="clear">Clear selection</button></div>
+<div class="spread row"><h2>Patterns</h2><button class="quiet phoneOnly" data-act="showBoard">↑ Diagram</button><button class="quiet" id="clear" data-act="clear">Clear selection</button></div>
 <label class="field">Browse by type<select id="family"></select></label>
 <label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Filter patterns" placeholder="Search all patterns"></label>
 <div id="familyExtras" hidden></div>
@@ -27,11 +27,10 @@
 <div id="selected"><h3>In this graph</h3><div id="chosen"></div><p id="dependencies" class="small"></p></div>
 <div id="suggestions"></div><div class="row spread panelActions"><button class="quiet" data-act="library">Pattern library</button><button class="quiet" data-act="blocks">Subpatterns</button></div>
 </aside>
-<div style="min-width:0">
+<div class="diagram-column" style="min-width:0">
 <section id="board" class="card">
-<div id="roleGuide" hidden></div>
 <div class="row spread padded">
-<div><button class="quiet phoneOnly" data-act="showPanel">↑ Patterns</button><h2 id="graphname"></h2><p id="stat" role="status"></p></div>
+<div><button class="quiet phoneOnly" data-act="showPanel">Patterns ↓</button><h2 id="graphname"></h2><p id="stat" role="status"></p></div>
 <div class="toolbar"><label><input id="types" data-act="types" type="checkbox" checked>Show types</label>
 <select id="flow" aria-label="Graph direction"><option value="auto">Auto</option><option value="LR">Across</option><option value="TB">Down</option></select>
 <button id="less" data-act="minus" aria-label="Zoom out">−</button><button id="fit" data-act="fit" aria-label="Fit graph to window">Fit</button><button id="more" data-act="plus" aria-label="Zoom in">+</button><button id="expand" data-act="full" aria-label="Full screen" title="Full screen"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.8" style="vertical-align:middle"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button></div></div>
@@ -43,10 +42,11 @@
 <div class="key"><span style="color:#bc1726"><i></i>BFO</span><span style="color:var(--cco)"><i></i>CCO</span><span style="color:var(--ex)"><i></i>Example</span><span style="color:var(--grey)"><i></i>RDF / external</span></div>
 <div class="key shape"><span><i class="round"></i>Class</span><span><i class="diamond"></i>Instance</span><span><i></i>Literal</span></div></div>
 <div id="viewport" tabindex="0" aria-label="Graph. Drag to pan or use the zoom controls."><div id="plane"></div></div>
-<div id="roleExplanation" hidden></div>
 <p id="ruleNote" class="small" hidden></p>
 <div id="reader" aria-live="polite"><span id="hint">Select a node or relation to see which patterns use it.</span><div id="inspector" hidden></div></div>
-<div class="exports row spread"><p class="small">The image uses the current layout and visible connections.</p><div class="row"><button class="quiet" data-act="find" aria-label="Find an entity" title="Find an entity"><i data-icon="search"></i></button><button id="reflow" class="quiet" data-act="reflow">Reset layout</button><button data-act="share">Share</button><button class="primary" id="svg" data-act="export">Save diagram (SVG)</button></div></div>
+<div class="exports row spread"><p class="small">SVG saves this view. TTL includes every selected step and its types.</p><div class="row"><button class="quiet" data-act="find" aria-label="Find an entity" title="Find an entity"><i data-icon="search"></i></button><button id="reflow" class="quiet" data-act="reflow">Reset layout</button><button data-act="share">Share</button><span class="file-actions">
+<button class="primary" id="svg" data-act="export" title="Save the visible diagram as SVG">Save SVG</button>
+<button class="primary" id="ttl" data-act="turtle" title="Download the full composition as RDF Turtle, including types and prerequisites">Save TTL</button></span></div></div>
 </section>
 <details class="card" id="data"><summary>Relationships and their sources</summary>
 <div id="dataContents"><div id="readable"></div></div></details></div></div>

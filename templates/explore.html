@@ -1,2 +1,9 @@
-<div class="wrap band"><div class="split"><h2>All eleven modules</h2>{{local('classes-and-relations','Browse '+total+' active terms','search')}}</div>{{modules(mods,true)}}
-<div class="callout"><h3>How modules fit together</h3><p>The modules share Basic Formal Ontology as a foundation. You can load them together in a single file or manage their imports individually. Counts here cover active CCO identifiers and exclude BFO terms.</p>{{links(['downloads','standards','get-started'])}}</div></div>
+<section class="wrap band" id="modules" aria-labelledby="modules-title">
+<div class="split"><h2 id="modules-title">All eleven CCO modules</h2>{{local('classes-and-relations','Browse '+total+' active terms','search')}}</div>
+<p class="modules-intro">Choose a module to browse its classes and relations. The counts include active CCO terms and exclude BFO terms.</p>
+{{modules(mods,true)}}
+<div class="jump">
+<a class="subnavlink" href="{{url('ontology-map')}}#imports">Module imports</a>
+<a class="subnavlink" href="{{url('downloads')}}#bundles">CCO bundles</a>
+{{local('standards','','','subnavlink')}}{{local('get-started','','','subnavlink')}}
+</div></section>

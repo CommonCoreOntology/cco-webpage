@@ -34,7 +34,7 @@ const starters={
  space:['S1','Connect places, spatial regions, coordinates and reference systems.'],
  time:['S5','Place events in time and show how they relate to one another.'],
  grounding:['salt','Start with a salt crystal. Connect solubility to lattice structure and dissolving in water.'],
- gdc:['G1','Compare three ways of relating a role to content. Follow a conclusion into a second argument.'],
+ gdc:['G1','Relate roles to information content and follow a conclusion into a second argument.'],
  information:['P2','Distinguish information from the different carriers that bear it.'],
  roles:['P7','Show who participates in a process and which roles they realize.'],
  design:['P11','Connect a plan or a specification to what it prescribes.'],
@@ -42,8 +42,13 @@ const starters={
  operations:['A102','Combine processes, participants and records in worked examples.']
 };
 const families=Object.keys(starters);
-const browseIds=families.flatMap(key=>ids.filter(id=>examples[id].family===key)
-  .sort((a,b)=>Number(a.startsWith('A'))-Number(b.startsWith('A'))));
+// The first GDC page holds four ordinary catalog entries. All four use
+// the same controls and dependency checks as the rest of the library.
+const gdcFirst=['G1','P1','G2','G20'];
+const browseIds=families.flatMap(key=>{
+  const rank=id=>key==='gdc'&&gdcFirst.includes(id)?gdcFirst.indexOf(id)-gdcFirst.length:Number(id.startsWith('A'));
+  return ids.filter(id=>examples[id].family===key).sort((a,b)=>rank(a)-rank(b))
+});
 const explicit=s=>s.items.filter(id=>!s.auto.includes(id));
 // An overview is a projection of one complete selection. Guided or combined
 // compositions always expose every selected step, including custom bindings.
@@ -264,7 +269,6 @@ function drawMatches(){
   const results=searchIds(needle,walking?'salt':family),n=results.length;
   const extra=$('familyExtras');
   extra.innerHTML=family==='grounding'?walking?button('open','Browse grounding patterns','quiet','R1'):button('open','Salt crystal · walkthrough','quiet','salt'):
-    family==='gdc'?button('roleCompare','Compare three approaches','quiet')+button('open','Argument','quiet','G20'):
     /^salt( crystal)?$/i.test(needle)?button('open','Salt crystal · Realizables and their grounds','quiet','salt'):'';
   extra.hidden=!extra.innerHTML;
   const completed=new Set(flat(state.items));

@@ -32,7 +32,9 @@ class PatternTests(unittest.TestCase):
         html = render(ROOT / "app", catalog(self.root))
         self.assertIn('id="svg"', html)
         self.assertIn('id="dataContents"', html)
-        for token in ('id="ttl"', 'data-tab="turtle"', 'text/turtle', '@prefix ', '.ttl', '.rq', 'sparql-query'):
+        for token in ('id="ttl"', 'data-act="turtle"', 'text/turtle', '@prefix ', '.ttl'):
+            self.assertIn(token, html)
+        for token in ('id="roleGuide"', 'roleCompare', 'joinArguments', 'data-tab="turtle"', '.rq', 'sparql-query'):
             self.assertNotIn(token, html)
 
     def test_dangling_reference(self):

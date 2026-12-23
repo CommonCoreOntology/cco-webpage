@@ -83,7 +83,7 @@ def dataset(name,obj):
 from field_cases import cases, build_cases
 index=build_cases(terms)
 stories=read("module-stories")
-if set(stories) != {c["key"] for c in cases[:3]}:
+if set(stories) != {c["key"] for c in cases}:
     raise ValueError("Each featured example needs its own module story.")
 for key,story in stories.items():
     story["rows"]=read(story["steps"])
@@ -107,17 +107,21 @@ patterns=catalog()
 dataset("terms",terms)
 dataset("history",dict(aliases=read("legacy"),archive=read("historical")))
 navigation=[
-    ("Explore",["explore","ontology-map","classes-and-relations","design-patterns","extensions","standards","conformance"]),
-    ("Examples",[c["key"] for c in cases]),
+    ("Explore",["ontology-map","downloads","classes-and-relations","design-patterns","extensions","standards","conformance"]),
     ("Learn",["get-started","learn","faq","useful-links","publications"]),
     ("Community",["community","about","board","users","office-hours","working-groups","news"])]
 nav_group={route:heading for heading,routes in navigation for route in routes}
 nav_group["extension-policy"]="Explore"
-menu_labels={"explore":"Ontology modules"}
-foot=[("Explore",["explore","ontology-map","design-patterns","extensions"]),
+menu_labels={"downloads":"CCO bundles"}
+menu_anchors={"ontology-map":"#imports","downloads":"#bundles"}
+foot=[("Explore",["ontology-map","downloads","design-patterns","extensions"]),
       ("Learn",["get-started","learn","useful-links"]),
       ("Community",["board","office-hours","news"])]
-searchpages=[[(k+"/" if k else ""),a[0],a[2],a[1]] for k,a in pages.items() if k!="404"]
+searchpages=[[(k+"/" if k else ""),a[0],a[2],a[1]] for k,a in pages.items() if k not in ("404","explore")]
+searchpages.extend([
+    ["ontology-map/#modules","CCO modules","Explore","Browse all eleven ontology modules and their active terms"],
+    ["downloads/#bundles","CCO bundles","Explore","Search bundles, CCO extracts and external mappings"],
+])
 # Index the bundle names in site search while keeping the draft term index on Downloads.
 bundle_data=bundles["bundle_data"]
 env.globals.update(bundles)
@@ -151,12 +155,19 @@ dataset("pages",searchpages)
 # Keep the site navigation and term search independent of the editor.
 composer_body=render(ROOT/"app",patterns)
 (out/"assets/composer.css").write_text(stylesheet(ROOT/"app"),encoding="utf-8")
+# A returning visitor may have the previous editor stylesheet or search
+# index cached. Version each URL from the actual files in this build.
+asset_urls = {
+    f.name: f"assets/{f.name}?v={hashlib.sha256(f.read_bytes()).hexdigest()[:16]}"
+    for f in (out/"assets").iterdir() if f.suffix in {".css", ".js"}
+}
+env.globals.update(asset=asset_urls.__getitem__)
 env.globals.update(snapshot=snapshot,reviews=reviews,stages=stages,history=history,
                    queue=repo+"/issues?q=is%3Aissue%20is%3Aopen%20label%3Aexternal-review",
                    decisions=repo+"/issues?q=is%3Aissue%20is%3Aclosed%20label%3Aexternal-review",
                    form=repo+"/issues/new?template=external-extension-review.yml" if snapshot and snapshot["form_available"] else None,
                    guide=repo+"/blob/HEAD/documentation/contributing/CCO-External-Review.md")
-env.globals.update(cases=cases,stories=stories,featured_extensions=featured_extensions,featured=cases[:3],term_map=index,case_keys=[c["key"] for c in cases],ic=icon, pages=pages, mods=mods, counts=counts, total=f"{sum(counts.values()):,}",nav=navigation, menu_labels=menu_labels,
+env.globals.update(cases=cases,stories=stories,featured_extensions=featured_extensions,term_map=index,case_keys=[c["key"] for c in cases],ic=icon, pages=pages, mods=mods, counts=counts, total=f"{sum(counts.values()):,}",nav=navigation, menu_labels=menu_labels, menu_anchors=menu_anchors,
                    foot=foot, com=community, rel=rel, current=rel["releases"][0], docs=rel["documents"], references=refs, repo=repo,
                    users=users, projects=projects, project_groups=project_groups, extensions=extensions, date=date, urlquote=quote, composer=Markup(composer_body))
 names={"":"home","design-patterns":"composer","classes-and-relations":"explorer","explore":"explore",
@@ -168,12 +179,12 @@ for slug, (title,desc,group,ico) in pages.items():
     dest=out/"404.html" if slug=="404" else out/slug/"index.html"
     dest.parent.mkdir(parents=True,exist_ok=True)
     key="case" if group=="Examples" else names.get(slug,"learning" if slug in learn else "policies" if slug in standard else "people")
-    canonical_path=canonical+(slug+"/" if slug else "")
+    canonical_path=canonical+("ontology-map/" if slug=="explore" else slug+"/" if slug else "")
     html=env.get_template("base.html").render(slug=slug,title=title,desc=desc,group=nav_group.get(slug,group),ico=ico,root=prefix,
                                                canonical=canonical_path,template=key+".html")
     dest.write_text(html,encoding="utf-8")
 (out/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-    "".join(f'<url><loc>{canonical}{s}</loc></url>\n' for s in [k+"/" if k else "" for k in pages if k!="404"])+"</urlset>\n")
+    "".join(f'<url><loc>{canonical}{s}</loc></url>\n' for s in [k+"/" if k else "" for k in pages if k not in ("404","explore")])+"</urlset>\n")
 (out/"robots.txt").write_text("User-agent: *\nDisallow: /docs/assets/photos/\nDisallow: /archive/\nSitemap: "+canonical+"sitemap.xml\n")
 (out/".nojekyll").write_text("")
 print(f"Generated {len(pages)} HTML routes, {sum(counts.values())} active CCO terms, {len(extensions)} project records and {len(patterns['blocks'])} patterns.")

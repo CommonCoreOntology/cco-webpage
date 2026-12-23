@@ -56,6 +56,9 @@ class Page(HTMLParser):
             self.nodes.add(attrs["data-node"])
         if tag=="option" and "value" in attrs:
             self.options.add(attrs["value"])
+        if tag=="body":
+            check("data-terms-url" in attrs, f"Missing search index URL in {self.path}")
+            self.refs.append(attrs["data-terms-url"])
         for key in ("href", "src"):
             if key in attrs:
                 self.refs.append(attrs[key])
@@ -97,6 +100,9 @@ def validate(href,path):
     if not loc or loc.endswith("/"):
         loc+="index.html"
     check((dist/loc).is_file(), f"Missing URL in {path}: {href}")
+    if loc.startswith("assets/") and loc.endswith((".css", ".js")):
+        expected=sha256((dist/loc).read_bytes()).hexdigest()[:16]
+        check(ref.query=="v="+expected,f"Unversioned or stale asset in {path}: {href}")
     h=unquote(ref.fragment)
     if h and loc in pages:
         ok=h in pages[loc].ids
@@ -131,7 +137,7 @@ for key in ("working-groups", "community", "about", "board"):
 check("CCO Developer Group" in pages["working-groups/index.html"].path.read_text(), "Missing Developer Group")
 for route in ("releases","discussions","issues","pulls"):
     check("https://github.com/CommonCoreOntology/CommonCoreOntologies/"+route in pages["news/index.html"].refs, "Missing project source "+route)
-# The site publishes illustrated lessons. Keep data and query files out of Pages.
+# The site publishes illustrated lessons. Keep static lesson data and query files out of Pages.
 for path in dist.rglob("*"):
     check(path.suffix.lower() not in (".ttl", ".rq", ".sparql", ".trig", ".nt", ".rdf", ".owl")
           and not (path.suffix.lower()==".zip" and re.search("example|cases|inspection",path.name,re.I)),
@@ -149,7 +155,26 @@ for slug, page in pages.items():
 check(not (dist/"quiz").exists() and not any(row[0]=="quiz/" for row in search_rows), "Retired quiz in build")
 sitemap=ET.parse(dist/"sitemap.xml")
 published={e.text for e in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
-check(published=={base+(slug+"/" if slug else "") for slug in content("pages") if slug!="404"}, "Sitemap and published routes differ")
+check(published=={base+(slug+"/" if slug else "") for slug in content("pages") if slug not in ("404","explore")}, "Sitemap and canonical routes differ")
+check(base+"ontology-map/" in pages["explore/index.html"].refs,"Missing canonical destination for old module links")
+for route, page in pages.items():
+    nav=page.path.read_text().split('id="site-menu">',1)[1].split('</nav>',1)[0]
+    items=re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>',nav)
+    check(not re.search(r'>(?:Examples|Ontology modules|Extensions and CCO use)<',nav),"Obsolete menu in "+route)
+    check([label for href,label in items[:2]]==["How CCO fits together","CCO bundles"]
+          and items[0][0].endswith("ontology-map/#imports") and items[1][0].endswith("downloads/#bundles"),
+          "Expected module imports and bundle finder in "+route)
+    check(any(label=="CCO extensions" and href.endswith("extensions/") for href,label in items),
+          "Missing CCO extensions menu item in "+route)
+module_page=pages["ontology-map/index.html"]
+check({"modules","imports","mp-pick"}<=module_page.ids and len(module_page.nodes)==13,
+      "Module guide and imports diagram must share a page")
+check({module[0] for module in content("modules")}==
+      {unquote(ref.split("?module=")[1]) for ref in module_page.refs if ref.startswith("../classes-and-relations/?module=")},
+      "Missing module guide links")
+check("mp-tree" not in module_page.path.read_text() and "cco-finder" not in module_page.ids,
+      "Keep the bundle chooser on Downloads")
+check({"bundles","cco-finder"}<=pages["downloads/index.html"].ids,"Missing CCO bundles section")
 rels=content("releases")
 check(all(doc["key"] != "roadmap" for doc in rels["documents"]), "Keep release plans in the repository")
 check(not any("active project authorization request" in doc["description"].lower() for doc in rels["documents"]),
@@ -229,6 +254,11 @@ for key,item in projects.items():
     check(len(item.get("modules",[]))==len(set(item.get("modules",[]))), "Repeated module in "+key)
 check(not (dist/"affiliates").exists(), "Retired page in build")
 # Validate the source of the illustrated patterns without shipping test files.
+composer_html=(dist/"design-patterns/index.html").read_text(encoding="utf-8")
+check(re.search(r'id="svg"[^>]*>Save SVG</button>\s*<button[^>]+id="ttl"[^>]*>Save TTL</button>',composer_html),
+      "Expected neighboring SVG and Turtle export controls")
+check(not any(old in composer_html for old in ('id="roleGuide"', 'id="roleExplanation"', 'Compare three approaches', 'Worked examples')),
+      "Retired Composer banners or comparison links")
 cat=catalog()
 blocks={b["id"]: b for b in cat["blocks"]}
 check(set(blocks)==patterns, "Catalog and pattern files differ")
@@ -274,7 +304,8 @@ check({key for key,r in projects.items() if r["status"]=="CCO extract"}==set(ext
       "Check the six proposed extracts separately from external projects")
 bundles=bundle_context(rels)
 active=bundles['bundle_ids']
-check("../ontology-map/#extensions" in directory.refs, "Missing map link")
+check("../downloads/#bundles" in directory.refs and "../ontology-map/#extensions" not in directory.refs,
+      "CCO extensions should link to the bundle finder")
 check(("../downloads/#cco-3.0/Standard" in directory.refs)==("Standard" in active),
       "Incorrect legacy units and places link")
 downloads=pages["downloads/index.html"]
@@ -358,7 +389,15 @@ for slug in ("airlift", "maritime", "manufacturing", "clinical", "orbital"):
 home=pages["index.html"]
 markup=home.path.read_text()
 stories=content("module-stories")
-check(set(stories)==set(re.findall(r'data-choice="([^"]+)"',markup))=={"maritime","manufacturing","clinical"}, "Missing story choice")
+case_order=["maritime","manufacturing","clinical","airlift","orbital"]
+check(set(stories)==set(case_order), "Missing homepage module story")
+for attr in ("choice","photo","story"):
+    check(re.findall(fr'data-{attr}="([^"]+)"', markup)==case_order, "Missing or reordered case "+attr)
+check("orbit-feature" not in markup and "orbit-title" not in home.ids, "Unexpected separate satellite feature")
+for case in case_order:
+    summary=re.findall(fr'<div class="wrap overview" data-case="{case}"[^>]*>(.*?)</div>',markup,flags=re.S)
+    check(len(summary)==1 and re.search(r"<p>[^<]+</p>",summary[0]) and f'href="./{case}/"' in summary[0],
+          "Missing case summary or example link "+case)
 by_id={t["id"]:t for t in terms}
 for key,story in stories.items():
     steps=content(story["steps"])
@@ -375,8 +414,8 @@ for key,story in stories.items():
         check(f'href="./classes-and-relations/?module={module}"' in unquote(row), "Missing module in "+key+" "+module)
 featured_projects=[projects[ref.split("#project-")[-1]] for ref in home.refs if ref.startswith("./extensions/#project-")]
 check(len({item["key"] for item in featured_projects})==6 and all(item["status"]=="Community extension" for item in featured_projects), "Unexpected community extension links")
-print("Verified all three eleven-module stories and six community extension links.")
-print("Verified all five guides, their term links and the absence of downloadable examples.")
+print("Verified all five eleven-module stories and six community extension links.")
+print("Verified all five guides, their term links and the exclusion of static lesson data.")
 print("Verified release binding, module inventory, extension provenance, role bearer and pattern identifiers.")
 print(f"Passed. {len(pages)} pages. {n} internal references. {len(external)} external targets (syntax only). "
       f"{len(legacy)} legacy ID and alias pairs. {len(patterns)} examples.")

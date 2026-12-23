@@ -1,0 +1,13 @@
+[
+  ["Agent","ont00001262","An ","analyst"," reviews an overhead image."],
+  ["Facility","ont00001078","The image shows the apron at an ","airport","."],
+  ["Artifact","ont00001043","A truck is parked beside an ","aircraft","."],
+  ["Geospatial","ont00000487","The analyst matches the aircraft’s ","location"," to a parking stand on the airport plan."],
+  ["Time","ont00000921","She checks the parking log for that ","calendar day","."],
+  ["Quality","ont00000738","The log lists two aircraft of different ","lengths","."],
+  ["Units of Measure","ont00001683","The aircraft in the image measures about 53 ","meters"," from nose to tail."],
+  ["Extended Relation","ont00001857","Comparing this estimate with the log ","is part of"," the analyst’s review."],
+  ["Information Entity","ont00002043","The ","report"," for that stand identifies the aircraft as AC-17."],
+  ["Event","ont00000151","The analyst ","reports"," the position of the truck and aircraft. A cargo transfer remains unconfirmed."],
+  ["Currency Unit","ont00001618","The imagery provider invoices the analyst’s employer in ","U.S. dollars","."]
+]

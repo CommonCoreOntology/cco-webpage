@@ -18,7 +18,7 @@
     "book-open"
   ],
   "explore": [
-    "Explore CCO",
+    "CCO modules",
     "Browse the eleven modules that make up the Common Core Ontologies.",
     "Explore",
     "boxes"
@@ -31,12 +31,12 @@
   ],
   "design-patterns": [
     "Design patterns",
-    "Combine compatible patterns in the Design Pattern Composer. Reuse shared entities, share a link or save the diagram as an SVG.",
+    "Combine compatible patterns in the Design Pattern Composer. Reuse shared entities, share a link, save the diagram as SVG or download the composition as RDF Turtle.",
     "Design patterns",
     "workflow"
   ],
   "extensions": [
-    "Extensions and CCO use",
+    "CCO extensions",
     "Browse CCO extracts, follow reviews of external ontologies and see how other projects use CCO.",
     "Extensions",
     "blocks"
@@ -145,7 +145,7 @@
   ],
   "ontology-map": [
     "How CCO fits together",
-    "Explore the eleven modules, their imports and the bundles that use them.",
+    "Trace imports between CCO files and browse the terms in each of the eleven modules.",
     "Explore",
     "network"
   ],

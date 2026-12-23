@@ -8,7 +8,7 @@
   <div class="cover-actions"><a class="field-button" href="{{url('classes-and-relations')}}">Browse terms</a><a href="{{url('get-started')}}">Get started</a></div>
  </div>
  <div class="photo-strip" role="group" aria-label="Illustrated examples">
- {% for c in featured %}
+ {% for c in cases %}
   <div class="scene-container" data-photo="{{c.key}}" {% if not loop.first %}inert{% endif %}>{{picture(c)}}</div>
  {% endfor %}
  </div>
@@ -16,9 +16,9 @@
 <section aria-labelledby="cases-title">
  <div class="field-slate"><div class="wrap choice-bar">
   <h2 id="cases-title">CCO in practice</h2>
-  <nav aria-label="Choose an example">{% for c in featured %}<a href="{{url(c.key)}}" data-choice="{{c.key}}" {% if loop.first %}aria-current="true"{% endif %}>{{c.title}}</a>{% endfor %}</nav>
+  <nav aria-label="Choose an example">{% for c in cases %}<a href="{{url(c.key)}}" data-choice="{{c.key}}" {% if loop.first %}aria-current="true"{% endif %}>{{c.title}}</a>{% endfor %}</nav>
  </div></div>
- <div class="case-abstract" aria-live="polite">{% for c in featured %}
+ <div class="case-abstract" aria-live="polite">{% for c in cases %}
   <div class="wrap overview" data-case="{{c.key}}" {% if not loop.first %}hidden{% endif %}>
    <h3>{{c.question}}</h3>
    <p>{{c.teaser}}</p>
@@ -31,10 +31,10 @@
   <div class="port-view">
    <label class="story-picker" hidden>
     <select aria-label="Choose a module story" data-story-choice>
-     {% for c in featured %}<option value="{{c.key}}">{{c.title}}</option>{% endfor %}
+     {% for c in cases %}<option value="{{c.key}}">{{c.title}}</option>{% endfor %}
     </select>
    </label>
-   {% for c in featured %}
+   {% for c in cases %}
    {% set story=stories[c.key] %}
    <div data-case="{{c.key}}" data-story="{{c.key}}" {% if not loop.first %}hidden{% endif %}>
     <h2 id="story-{{c.key}}">{{story.title}},<br>eleven modules</h2>
@@ -42,9 +42,9 @@
     {% include story.illustration %}
    </div>
    {% endfor %}
-   <a class="case-open" href="{{url('explore')}}">Explore all modules</a>
+   <a class="case-open" href="{{url('ontology-map')}}#modules">Explore all modules</a>
   </div>
-  {% for c in featured %}
+  {% for c in cases %}
   <ol class="voyage-rows" data-case="{{c.key}}" aria-labelledby="story-{{c.key}}" {% if not loop.first %}hidden{% endif %}>
    {% for module,term_id,before,phrase,after in stories[c.key].rows %}
    <li>
@@ -54,16 +54,6 @@
    {% endfor %}
   </ol>
   {% endfor %}
- </div>
-</section>
-<section class="orbit-feature" aria-labelledby="orbit-title">
- {% set satellite=cases|selectattr('key','equalto','orbital')|first %}
- <img src="{{root}}assets/art/space.webp" width="1983" height="793" alt="{{satellite.alt}}">
- <div class="wrap">
-  <div class="imprint"><i></i>Satellite sensing</div>
-  <h2 id="orbit-title">Which instrument<br>collected the data?</h2>
-  <p>The equipment list tells us which instruments were on board. The camera’s records show which one captured the image.</p>
-  <a class="case-open" href="{{url('orbital')}}">View satellite example</a>
  </div>
 </section>
 <section class="wrap project-chapter" aria-labelledby="extensions-title">

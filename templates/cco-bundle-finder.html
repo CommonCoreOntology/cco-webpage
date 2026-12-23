@@ -24,8 +24,8 @@
 #cco-finder .bf-pane{--c:#00614f;--bg:#e9f9f2;--edge:#86cbba;padding:0;margin:0;min-width:0}
 #cco-finder .bf-right{--c:#643d94;--bg:#f5f0ff;--edge:#c2aae2}
 #cco-finder .bf-release{--c:#174e94;--bg:#eef6ff;--edge:#9abfe3}
-#cco-finder .bf-pane h2{display:flex;gap:10px;align-items:center;color:var(--c);font:740 clamp(21px,2.1vw,25px)/1.24 var(--head,Manrope,system-ui,sans-serif);letter-spacing:-.025em}
-#cco-finder .bf-pane h2:before{content:"";display:block;width:5px;height:24px;border-radius:4px;background:var(--c)}
+#cco-finder .bf-pane h3{display:flex;gap:10px;align-items:center;color:var(--c);font:740 clamp(21px,2.1vw,25px)/1.24 var(--head,Manrope,system-ui,sans-serif);letter-spacing:-.025em}
+#cco-finder .bf-pane h3:before{content:"";display:block;width:5px;height:24px;border-radius:4px;background:var(--c)}
 #cco-finder p.bf-description{font-size:15px;color:var(--sub);line-height:1.52;margin:9px 0 17px;max-width:none}
 #cco-finder .bf-list{display:flex;flex-direction:column;gap:11px}
 #cco-finder .bf-card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
@@ -67,7 +67,7 @@
 #cco-finder .bf-archive-entry{padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:790px){
  #cco-finder .bf-panes{grid-template-columns:minmax(0,1fr);gap:30px}
- #cco-finder .bf-pane h2{font-size:22px}
+ #cco-finder .bf-pane h3{font-size:22px}
  #cco-finder .bf-description{margin-bottom:12px}
  #cco-finder .bf-tools{padding:0 9px}
  #cco-finder .bf-search{gap:6px}
@@ -107,6 +107,10 @@
 {{release_links(bundle_old)}}
 {% else %}
 <p>{{p.note}}</p>
+{% if p.id=='Barcode' %}<p>Barcode imports the Artifact Ontology.</p>
+{% elif p.id=='FamilialRelations' %}<p>Familial Relations is a standalone ontology.</p>
+{% elif p.id=='ModalRelations' %}<p>The complete file provides modal counterparts of CCO, BFO and family relations. Each counterpart has its own identifier.</p>
+{% endif %}
 {% if external %}
 <a href="{{p.pin.url}}">{{p.pin.publisher}} · {{'gistCore' if p.id=='GistMeasurements' else bundle_data.sources[p.parts[2]]}} {{p.pin.version}} ↗</a>
 {% if p.id=='RCC8' %}<a href="{{p.pin.standard}}">RCC8 relations in the OGC standard ↗</a>{% endif %}
@@ -133,19 +137,19 @@
 <div class="bf-status" aria-live="polite"></div>
 <div class="bf-panes{% if not bundle_maps %} bf-one{% endif %}">
 <section class="bf-pane bf-left" aria-labelledby="bf-left-title">
- <h2 id="bf-left-title">CCO{% if bundle_extracts %} and extracts{% endif %}</h2>
+ <h3 id="bf-left-title">CCO{% if bundle_extracts %} and extracts{% endif %}</h3>
  {% if bundle_extracts %}
- <p class="bf-description">Extracts extend the eleven core modules.{% if bundle_preview %} Spatial Relations is listed separately for review.{% else %} Each extract bundle includes CCO 3.0 and the terms you choose.{% endif %}</p>{% endif %}
+ <p class="bf-description"><a href="../extensions/#vetted">CCO extracts</a> extend the eleven core modules.{% if bundle_preview %} The four geography choices draw from the Geospatial Extension. Spatial Relations is a separate proposal.{% else %} Each extract bundle includes CCO 3.0 and the terms you choose.{% endif %}</p>{% endif %}
  <div class="bf-list">{% for p in bundle_rows if p.kind!='external' %}{{card(p)}}{% endfor %}</div>
 </section>
 <section class="bf-pane bf-right" {% if not bundle_maps %}hidden{% endif %} aria-labelledby="bf-right-title">
- <h2 id="bf-right-title">External mappings</h2>
+ <h3 id="bf-right-title">External mappings</h3>
  <p class="bf-description">Other teams maintain these ontologies. Each mapping pairs CCO with a specific release because terms can change between versions.</p>
  <div class="bf-list">{% for p in bundle_rows if p.kind=='external' %}{{card(p)}}{% endfor %}</div>
 </section>
 </div>
 <div class="bf-footer">
-<a class="bf-to-map" href="../ontology-map/">Explore the modules and extensions →</a>
+<div><a href="../ontology-map/#imports">Module imports</a> <a href="../ontology-map/#modules">All eleven modules</a> <a href="../extensions/">CCO extensions</a></div>
 {% if older_releases %}
 <details class="bf-archives"><summary>Earlier CCO releases</summary>
 {% for r in older_releases %}<div class="bf-archive-entry" id="bf-old-{{r.version}}"><h3>CCO {{r.version}}</h3><p>{{r.description}}</p><p>{{release_links(r)}}</p></div>{% endfor %}
@@ -258,7 +262,10 @@ function writeHits(card,item){
 }
 function remember(key){
  let hash=key==='Archive22'?'#cco-2.2':'#cco-'+cat.version+(key==='Core'?'':'/'+key);
- try{window.history.replaceState(null,'',hash)}catch(_){}
+ try{
+  if(window.localRoute)window.setRoute(null,'',hash);
+  else history.replaceState(null,'',hash);
+ }catch(_){}
 }
 function show(value){
  const q=value.trim(),matches=search(q), active=new Map(matches.map((x,i)=>[x.p.id,{item:x,order:i}]));
@@ -276,24 +283,21 @@ function show(value){
  root.querySelector('.bf-status').textContent=!q?'':!matches.length?'No matches. Check the spelling or use a shorter name.':matches.length+(matches.length===1?' matching option':' matching options');
 }
 function sync(){
- const requested=root.dataset?.entry||location.hash;
+ const requested=(window.localRoute||location).hash;
+ if(requested==='#bundles'){input.value='';show('');return}
  const [v,id]=requested.replace(/^#cco-/,'').split('/');
  if(v!==cat.version&&v!=='2.2'){
   if(v==='2.0'||v==='2.1'){const older=root.querySelector('.bf-archives');if(older)older.open=true}
   return;
  }
  const card=cards.get(v==='2.2'?'Archive22':id||'Core');
- if(card){input.value='';show('');card.open=true;if(!root.dataset?.entry)card.scrollIntoView({block:'start'})}
+ if(card){input.value='';show('');card.open=true;card.scrollIntoView({block:'start'})}
 }
 for(const [id,card] of cards)card.querySelector('summary').addEventListener('click',()=>{if(!card.open)remember(id)});
 input.addEventListener('input',()=>show(input.value));
 clear.addEventListener('click',()=>{input.value='';show('');remember('Core');input.focus()});
 root.querySelector('.bf-tools').hidden=false;
 window.addEventListener('hashchange',sync);show('');sync();
-if(root.dataset?.entry){
- const id=root.dataset.entry==='#cco-2.2'?'Archive22':root.dataset.entry.split('/')[1]||'Core';
- if(cards.has(id))cards.get(id).scrollIntoView({block:'center'});
-}
 })();
 
 </script>

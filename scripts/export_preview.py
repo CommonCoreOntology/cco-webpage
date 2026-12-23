@@ -27,7 +27,8 @@ for style,folder in [('fieldwork','')]:
   slug='' if p.parent==root else p.parent.name+'/'
   r['names'][slug]=html.unescape(re.search(r'<title>(.*?)</title>',raw)[1].split(' · ')[0])
   raw=re.sub(r'<link rel="(?:icon|preload)"[^>]*>|<link [^>]*rel="canonical"[^>]*>|<script defer src="[^"]+"></script>','',raw)
-  raw=re.sub(r'<link rel="stylesheet" href="[^"]*/([\w.-]+)">',lambda m:'@@STYLE:'+m[1]+'@@',raw)
+  raw=re.sub(r'<link rel="stylesheet" href="[^"]*/([\w.-]+)(?:\?v=[0-9a-f]+)?">',lambda m:'@@STYLE:'+m[1]+'@@',raw)
+  assert '<link rel="stylesheet"' not in raw, "Unresolved styles in "+str(p)
   raw=re.sub(r'<img ([^>]*)src="([^"]+)"',lambda m:'<img '+m[1]+'src="'+data(p.parent/m[2])+'"',raw)
   raw=re.sub(r'(<a [^>]*?)href="(?:\.\.?/)+assets/([^"]+)"',lambda m:m[1].replace('download ','')+'download="'+Path(m[2]).name+'" href="'+data(base/m[2])+'"',raw)
   raw=raw.replace('<header class="mast">','@@START@@<header class="mast">').replace('</body>',"@@END@@</body>")

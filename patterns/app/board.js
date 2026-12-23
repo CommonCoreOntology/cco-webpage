@@ -1,6 +1,6 @@
 function paint(){
   const complete=E.graph(state),view=overviewFor(state);
-  g=diagramView(complete,state);drawPanel();drawRoleGuide();
+  g=diagramView(complete,state);drawPanel();
   $('exampleChoice').hidden=!view;
   if(view){
     $('exampleText').textContent=state.fullExample?'The full example includes all supporting steps.':view.text;
@@ -10,7 +10,7 @@ function paint(){
   byAct('undo').disabled=!undo.length;byAct('redo').disabled=!redo.length;
   $('types').checked=state.types;$('flow').value=state.flow;
   const empty=!g.nodes.length;
-  for(const act of ['export','find','fit','plus','minus'])byAct(act).disabled=empty;
+  for(const act of ['export','turtle','find','fit','plus','minus'])byAct(act).disabled=empty;
   const total=state.types?complete.edges.length:E.graph({...state,types:true}).edges.length;
   $('stat').textContent=(g===complete?'':'Overview · ')+`${g.nodes.length} ${g.nodes.length===1?'node':'nodes'} · ${g.edges.length} of ${total} connections shown`;
   $('data').querySelector('summary').textContent=(g===complete?'':'Overview · ')+'Relationships and their sources';

@@ -6,6 +6,11 @@ function offline(href){
  return href.replace(/\/(?=$|[?#])/,'/index.html')
 }
 function localize(container=document){if(local)container.querySelectorAll('a[href]').forEach(a=>a.setAttribute('href',offline(a.getAttribute('href'))))}
+// Preserve bookmarks to the previous standalone module list.
+if(document.body.dataset.page==='explore'&&!window.localRoute){
+ location.replace(offline(root+'ontology-map/#modules'));
+ return;
+}
 localize();
 one('.skip').addEventListener('click',e=>{
  e.preventDefault(); const main=one('#main');main.tabIndex=-1;main.focus({preventScroll:true});main.scrollIntoView();
@@ -66,7 +71,7 @@ function openSearch(){
  closeMenus();if(!dlg.open)dlg.showModal();q.value='';q.focus();show();
  if(!window.CCO_TERMS&&!loading){
   const script=document.createElement('script');loading='busy';
-  script.src=root+'assets/terms.js';script.onload=show;script.onerror=()=>{loading='error';show()};document.head.append(script)
+  script.src=document.body.dataset.termsUrl;script.onload=show;script.onerror=()=>{loading='error';show()};document.head.append(script)
  }
 }
 all('[data-find]').forEach(b=>b.onclick=openSearch);

@@ -1,4 +1,4 @@
-title: A label role depends on a particular mark
+title: Specific dependence on a mark
 version: 3.0.0-draft
 requires: []
 note: The label bears the role. Assume the role cannot exist without the shape of this particular ink

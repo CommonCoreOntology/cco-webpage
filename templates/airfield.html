@@ -1,0 +1,63 @@
+{# The scan line crosses a single still image. The vehicles remain parked. #}
+<svg class="port-drawing" viewBox="0 0 640 282" fill="none" aria-hidden="true" focusable="false">
+ <defs>
+  <pattern id="airfield-slabs" width="74" height="74" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+   <path fill="#dcdfd6" d="M0 0h74v74H0z"/>
+   <path stroke="#bfc3ba" d="M0 0h74v74"/>
+  </pattern>
+  <g id="airfield-half" stroke="#242721" stroke-width="2" stroke-linejoin="round">
+   <path d="M84 0l-16-60h14l53 59Z" fill="#fafbf6"/>
+   <path d="M91-4 78-53M81-44l9-2" stroke="#93988f"/>
+   <path d="M204 0 169-110h15L307-22 335 0Z" fill="#fafbf6"/>
+   <path d="m178-91 27 80 57 2-76-69Z" fill="#d7dad2" stroke="none"/>
+   <path d="m201-15-23-83m-3 4 19-5m-6 24 34 2m-20 42 63 1m-72-18 50 1" stroke="#81877c" stroke-width="1.4"/>
+   <path d="M171-110h13l8 6-18 2Z" fill="#ffbd21"/>
+   {% for x,y in [(231,-82),(275,-46)] %}
+   <g transform="translate({{x}} {{y}})">
+    <path d="M-40 3 3-6 4 6h-44Z" fill="#777e73"/>
+    <path d="M-17-5h26V5h-26Z" fill="#252922"/>
+    <rect x="-8" y="-9" width="32" height="18" rx="5" fill="#f6f8f3"/>
+    <path d="M-6 4h28M14-8V8" stroke="#969d92"/>
+    <path d="M19-7V7" stroke-width="4"/>
+   </g>
+   {% endfor %}
+  </g>
+  <g id="airfield-plane">
+   <use href="#airfield-half"/>
+   <use href="#airfield-half" transform="scale(1 -1)"/>
+   <path d="M62-3Q62-6 101-9L173-21H354Q398-20 425-7Q439 0 425 7Q398 20 354 21H173L101 9Q62 6 62-3Z" fill="#fafbf6" stroke="#171a17" stroke-width="2.6"/>
+   <path d="M76 3 182 9 355 10Q404 10 424 4Q405 17 354 19H175L94 7Z" fill="#b4bab0"/>
+   <path d="M401-14 410-6V6L401 14 394 11 400 5V-5L394-11Z" fill="#222620"/>
+   <path d="M67-2 128-4 160 0 130 4 67 2Z" fill="#555c52" stroke="#252922" stroke-width="2"/>
+   <path d="M83 0H137" stroke="#ffbd21" stroke-width="3"/>
+   <path d="M168-17V17M181-18V18M342-19V19M350-19V19M378-16V16" stroke="#a1a79e" stroke-width="1.5"/>
+   <path d="M188-12H320" stroke="#e4e6df" stroke-width="3"/>
+  </g>
+ </defs>
+ <path fill="url(#airfield-slabs)" d="M0 4H640V278H0Z"/>
+ <path fill="#a4aba1" d="M0 4H105L138 278H0Z"/>
+ <path d="M25 4 59 278M90 4 124 278" stroke="#f9fbf5" stroke-width="4"/>
+ <path d="M48 4 61 109Q64 132 90 132H640" stroke="#454a42" stroke-width="8"/>
+ <path d="M48 4 61 109Q64 132 90 132H640" stroke="#ffbd21" stroke-width="4"/>
+ <path d="M557 4v100m0 58v116M510 4v72h46M110 244h182" stroke="#f9fbf5" stroke-width="4"/>
+ <path d="M521 111v42m-10-42h20m-20 42h20" stroke="#232722" stroke-width="3"/>
+ <use href="#airfield-plane" x="88" y="147" style="filter:brightness(.16);opacity:.24"/>
+ <use href="#airfield-plane" x="77" y="133"/>
+ <g transform="translate(412 211) rotate(-7)" stroke="#222620" stroke-width="2">
+  <path d="M6 5h92v37H6Z" stroke="none" fill="#212720" opacity=".26"/>
+  <path d="M2-2h17v39H2zm46 0h14v39H48zm25 0h13v39H73Z" fill="#222620"/>
+  <path d="M-2 0h66v35H-2z" fill="#858c81"/>
+  <path d="M4 4h54v27H4z" fill="#c1c7bd"/>
+  <path d="M70-1h20l4 7v23l-4 7H70Z" fill="#fafbf6"/>
+  <path d="M85 4h6v27h-6zM64 11h6v13h-6z" fill="#252922"/>
+  <path d="M11 3v29M29 3v29M47 3v29" stroke="#3f463d" stroke-width="3"/>
+ </g>
+ <g stroke="#222620" stroke-width="3">
+  <path d="M14 38V18h21m572 0h19v20M35 264H14v-20m612 0v20h-19"/>
+  <path d="M402 207v-13h13m82 0h13v13m0 36v13h-13m-82 0h-13v-13" stroke="#ffbd21" stroke-width="4"/>
+ </g>
+ <g style="transform:translateX(calc(var(--progress,.5) * 584px))" stroke="#ffbd21">
+  <path d="M28 4V278" stroke-width="2"/>
+  <path d="M28 4v12m0 250v12" stroke-width="7"/>
+ </g>
+</svg>
