@@ -60,3 +60,35 @@ const retained = E.graph(E.remove(salt, 'K9'));
 assert.ok(retained.byId.has('2.80') && retained.byId.has('cco:ont00001478'));
 assert.equal(retained.byId.has('ex:saltRepeat'), false);
 assert.throws(() => E.read('#unknown'));
+
+// Altitude depends on the site and Earth. The vertical reference belongs to
+// the measurement. The material planet is distinct from the U1 story setting.
+const altitude = {...E.read('#A306'), types:true};
+const survey = E.graph(altitude);
+const targets = (source, predicate) => survey.edges
+  .filter(e => e.from === source && e.property === predicate).map(e => e.to).sort();
+assert.equal(survey.byId.get('ex:opEarth').label, 'Earth');
+assert.deepEqual(targets('ex:opEarth', 'a'), ['bfo:0000040']);
+assert.deepEqual(targets('ex:opSeaLevel', 'a'), ['cco:ont00000722']);
+assert.ok(!survey.byId.has('ur:earth') && !survey.byId.has('cco:ont00000787'));
+assert.ok(targets('ex:opLowGround', 'owl:differentFrom').includes('ex:opHighGround'));
+for (const side of ['Low', 'High']) {
+  const id = 'ex:op' + side;
+  assert.deepEqual(targets(id+'Altitude', 'a'), ['cco:ont00002101']);
+  assert.deepEqual(targets(id+'Altitude', 'bfo:0000195'), ['ex:opEarth', id+'Ground']);
+  assert.deepEqual(targets(id+'Reading', 'cco:ont00001966'), [id+'Altitude']);
+  assert.deepEqual(targets(id+'Reading', 'cco:ont00001808'), [id+'Point','ex:opSeaLevel']);
+  assert.deepEqual(targets(id+'Point', 'a'), ['bfo:0000147']);
+  assert.deepEqual(targets(id+'Ground', 'cco:ont00001855'), [id+'Point']);
+  assert.ok(!survey.byId.has(id+'Gap'));
+}
+const oldLayout = {'ex:opLowGap':{x:20,y:30}, 'cco:ont00000787':{x:-100,y:5},
+                   'ex:opLowGround':{x:200,y:160}};
+assert.deepEqual(E.read(E.save({...altitude,positions:oldLayout})).positions,
+                 {'ex:opLowGround':oldLayout['ex:opLowGround']});
+// A partial graph using a retired gap assertion cannot be silently reinterpreted.
+const partial = {...altitude,walk:true,items:['A303','A304','A306.1','A306.5']};
+restore(partial);
+for (const n of [2,3,4,9,10,11]) {
+  assert.throws(() => E.read(E.save({...partial,items:[...partial.items,'A306.'+n]})));
+}

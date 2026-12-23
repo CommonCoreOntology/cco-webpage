@@ -3,6 +3,10 @@ version: 3.0.0-draft
 requires: []
 note: The reference sites touch opposite ends of the intervening site without overlapping it. Assume
   its longest dimension runs between them. The result measures that length.
+notes:
+- label: Spatial Relations
+  note: The proposed Spatial Relations extract supplies externally connects with. CCO 2.2 includes
+    this relation in the Geospatial Ontology.
 steps:
   - use: SP05
     form: "cco:ont00001931"

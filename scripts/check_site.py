@@ -266,11 +266,12 @@ extracts={
     "familial-relations":("970",{"FamilialRelations":None}),
     "mro":("970",{"ModalRelations":None}),
     "measurement-unit-catalog":("984",{"UnitsOfMeasure":None}),
+    "spatial-relations":("997",{"SpatialRelations":8}),
     "geospatial":("993",{"AdministrativeRegions":11,"LandUseAndSettlement":5,
                          "SpatialReferenceCatalog":7,"SpecializedGeometryAndFrames":4}),
 }
 check({key for key,r in projects.items() if r["status"]=="CCO extract"}==set(extracts),
-      "Check the five proposed extracts separately from external projects")
+      "Check the six proposed extracts separately from external projects")
 bundles=bundle_context(rels)
 active=bundles['bundle_ids']
 check("../ontology-map/#extensions" in directory.refs, "Missing map link")
@@ -306,6 +307,9 @@ for key,(pr,choices) in extracts.items():
     elif pr=="993":
         check(rec["url"].endswith("/GeospatialExtensionOntology.ttl") and
               rec["alternate"]==rec["url"].rsplit("/",1)[0]+"/terms.csv","Pin the matching geographic inventory")
+    elif pr=="997":
+        check(rec["url"].endswith("/SpatialRelationsOntology.ttl") and
+              rec["alternate"]==rec["url"].rsplit("/",1)[0]+"/terms.csv","Pin the eight spatial relations")
     elif pr=="984":
         check(rec["alternate"]==repo+"/pull/994", "Keep catalog corrections distinct from the extraction")
 p=blocks["P1"]["triples"]
@@ -313,15 +317,32 @@ check(["ex:role","bfo:0000197","ex:operator"] in p and ["ex:execution","bfo:0000
       "Role and participant inconsistent")
 check(["ex:role","bfo:0000197","ex:algorithm"] not in p, "Algorithm wrongly asserted as bearer")
 terms_by_iri={row["iri"]:row for row in terms}
-# These two proposed relations are displayed in the draft patterns only.
-draft_grounding={"cco:ont00002085":"has qualitative ground","cco:ont00002086":"is qualitative ground of"}
+# The term browser tracks the current release. Validate the Composer against
+# the proposed vocabulary as well, including term moves and label projections.
+draft_only={"cco:ont00002085","cco:ont00002086","cco:ont00002101"}
+if bundles["bundle_preview"]:
+    preview_terms={}
+    for part,records in bundles["bundle_data"]["index"].items():
+        if part=="Archive22":continue
+        for term,name,category,_,retired in records:
+            if not term.startswith(("cco:","bfo:")) or retired:continue
+            check(term not in preview_terms,"Repeated preview term "+term)
+            preview_terms[term]=(name,category)
+    profiles=cat["composer"]["profiles"]
+    projected={k:v for profile in profiles.values() for k,v in profile["terms"].items()}
+    for key,kind in cat["kinds"].items():
+        if key not in projected and cat["vocabulary"][key] not in ("BFO","CCO"):continue
+        target,name=projected.get(key,(key,cat["labels"][key]))
+        display,category=preview_terms.get(target,(None,None))
+        check(name==display and category in {"class":{"Class"},"instance":{"Individual"},
+              "relation":{"Relation","Data property"}}[kind],"Composer and 3.0 preview disagree on "+target)
 for key,label in cat["labels"].items():
     if key=="a":continue
     origin,kind=cat["vocabulary"][key],cat["kinds"][key]
     if origin not in ("BFO","CCO"):continue
     iri=key.replace("cco:","https://www.commoncoreontologies.org/").replace("bfo:","http://purl.obolibrary.org/obo/BFO_")
-    if iri not in terms_by_iri and rels["latest"]["version"]=="2.2" and key in draft_grounding:
-        check(label==draft_grounding[key] and kind=="relation" and origin=="CCO","Incorrect draft relation "+key)
+    if iri not in terms_by_iri and bundles["bundle_preview"] and key in draft_only:
+        check(origin=="CCO" and key in preview_terms, "Unknown proposed term "+key)
         continue
     row=terms_by_iri[iri]
     check(row["name"]==label and not row["deprecated"],"Pattern label or status mismatch "+key)

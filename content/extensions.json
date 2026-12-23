@@ -125,6 +125,28 @@
     "coreLabel": "Geospatial core #989"
   },
   {
+    "name": "Spatial Relations Ontology",
+    "key": "spatial-relations",
+    "short": "Spatial Relations",
+    "description": "Eight relations describe how regions meet, overlap or fit inside one another.",
+    "area": "Geography",
+    "domain": "Environment and energy",
+    "status": "CCO extract",
+    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/e0d69076011a4f44eefc48f30e138c15a98cea85/src/cco-extracts/spatial-relations/SpatialRelationsOntology.ttl",
+    "evidence": "The proposal moves eight object properties out of Geospatial Ontology. Their identifiers stay the same. General connection and spatial parthood stay in Core. This extract is independent of the 27 terms in the Geospatial Extension.",
+    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/997",
+    "sourceLabel": "Proposal #997",
+    "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/e0d69076011a4f44eefc48f30e138c15a98cea85/src/cco-extracts/spatial-relations/terms.csv",
+    "alternateLabel": "Eight relations",
+    "bundles": [
+      {
+        "id": "SpatialRelations",
+        "label": "Preview the eight relations",
+        "terms": 8
+      }
+    ]
+  },
+  {
     "name": "Arguments Ontology",
     "short": "ARGO",
     "description": "Describes arguments, premises, conclusions, subconclusions and suppositions.",

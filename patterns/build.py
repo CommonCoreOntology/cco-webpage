@@ -111,7 +111,7 @@ def legacy_steps(body, terms, header, templates):
 
 
 def compile_step(key, entry, terms, templates):
-    check(isinstance(entry, dict) and set(entry) <= {"use", "form", "values", "types"},
+    check(isinstance(entry, dict) and set(entry) <= {"use", "form", "values", "types", "number"},
           f"{key}: unknown step fields")
     code, form = entry.get("use"), entry.get("form")
     check(code in templates and form in templates[code]["forms"], f"{key}: unknown subpattern or form")
@@ -216,7 +216,12 @@ def catalog(root=ROOT):
         check(isinstance(entries, list) and entries, f"{key}: expected at least one step")
         local, triples = [], []
         for i, entry in enumerate(entries, 1):
-            name = f"{key}.{i}"
+            # Saved partial graphs encode the step number. When retiring a step,
+            # never reuse its number for a different assertion.
+            number = entry.get("number", i) if isinstance(entry, dict) else i
+            check(type(number) is int and number > 0, f"{key}: invalid step number")
+            name = f"{key}.{number}"
+            check(name not in steps, f"{key}: duplicate step number {number}")
             steps[name], direct = compile_step(key, entry, terms, templates)
             local.append(name)
             triples.extend(direct)

@@ -6,13 +6,15 @@ GROUPS = [
         ('Measurement', ['UnitsOfMeasure']),
         ('Geography', ['LandUseAndSettlement','AdministrativeRegions','SpatialReferenceCatalog',
                        'SpecializedGeometryAndFrames']),
+        ('Separate proposal', ['SpatialRelations']),
         ('Other domains', ['Barcode','FamilialRelations','ModalRelations']),
         ('Combined bundle', ['Standard'])]),
     ('maps', 'External mappings', 'Each mapping pairs CCO with a specific outside release.', [
         ('Measurement', ['QUDT','GistMeasurements']), ('Geography', ['GeoSPARQL','RCC8'])])
 ]
 LABEL = {'Standard':'Legacy units and places','GistMeasurements':'gistCore','RCC8':'RCC8 in GeoSPARQL'}
-NOTES = {'UnitsOfMeasure':'Named units and classes for the Units of Measure module',
+NOTES = {'SpatialRelations':'Eight relations · Preview only',
+         'UnitsOfMeasure':'Named units and classes for the Units of Measure module',
          'Standard':'Unit catalog, four geographic groups and the earlier map declaration',
          'QUDT':'Quantities, units and conversions', 'GistMeasurements':'Measurements as magnitudes',
          'GeoSPARQL':'Places and map geometry', 'RCC8':'Eight ways two areas can relate'}
@@ -32,6 +34,17 @@ def context(releases):
     rows.insert(1,dict(id='Archive22',kind='archive',name='CCO 2.2',icon='core',
                        task=('Current release. ' if preview else '')+'Includes City, Park and named units in its modules.',
                        keywords='2.2 older archive previous',parts=['Archive22']))
+    # The supplement is searchable only in the review preview. Keep it outside
+    # the release profiles and publisher allowlist until a package is registered.
+    if preview:
+        supplement = parse((CONTENT/'spatial-relations-preview.json').read_bytes())
+        key = supplement['id']
+        require(key == 'SpatialRelations' and supplement['kind'] == 'supplement'
+                and supplement['parts'] == [key] and key not in data['index']
+                and all(p['id'] != key for p in rows), 'Invalid spatial preview')
+        data['index'][key] = supplement.pop('terms')
+        data['sources'][key] = supplement['name']
+        rows.insert(next(i for i, p in enumerate(rows) if p['id'] == 'Barcode'), supplement)
     lookup = {p['id']:p for p in rows}
     for p in rows:
         pin = data['pins'][p['parts'][2]] if p['kind']=='external' else None

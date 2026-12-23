@@ -125,6 +125,7 @@ for row in bundle_data["profiles"]:
     key=row["id"]
     tag={"Core":"3.0","Archive22":"2.2"}.get(key,"3.0/"+key)
     label="Release" if key=="Archive22" else ("Bundle preview" if rel["latest"]["version"]=="2.2" else "Bundle")
+    if row["kind"]=="supplement":label="Proposed extract"
     searchpages.append(["downloads/#cco-"+tag,row["name"],label,row["keywords"]])
 searchpages.extend([["design-patterns/#"+b["id"],b["title"],"Pattern"," ".join([b["family"],b["id"],*b["tags"]])] for b in patterns["blocks"]])
 searchpages.append(["design-patterns/#salt","Salt crystal","Pattern","solubility lattice structure measurement grounding dissolution"])

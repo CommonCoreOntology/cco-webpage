@@ -26,7 +26,7 @@ Each pattern is a small YAML file. GitHub assembles the catalog, checks the inpu
 
 ## Sequential composition
 
-- A pattern contains local `steps` and optional `requires`. The compiler derives the expanded sequence, reverse links and reuse counts. Keep the ID and the order of existing steps stable. The saved address of a partial composition can contain `M1.2`.
+- A pattern contains local `steps` and optional `requires`. The compiler derives the expanded sequence, reverse links and reuse counts. Keep the ID and step numbers stable. An explicit positive integer in the optional `number` field overrides the position in the list. Use fresh numbers for replacement assertions, as in [A306](catalog/operations/A306.yml). The saved address of a partial composition can contain `M1.2`.
 - For an ordinary property with a single matching form, the one-file `triples` format above is sufficient. Otherwise follow [M1](catalog/measurement/M1.yml) and supply `steps`. Each step selects a `use` code and an exact `form` from [subpatterns.json](subpatterns.json), lists ordered `values` and optionally pairs each individual with its class in `types`. Pick one format per file.
 - [U1](catalog/modal/U1.yml) shows how a description constrains an anonymous class. Its join keys group conjuncts. They do not identify a person or any other individual. [G20](catalog/gdc/G20.yml) shares one sentence with the two inferences in G19.
 - [salt.json](salt.json) holds the guided salt exercise. Its steps reuse the same forms. [profiles.json](profiles.json) independently projects measurement and geospatial terminology. Set the local terms in `settings.yml` first. Preserve old identifiers so saved compositions continue to load.

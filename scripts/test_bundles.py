@@ -6,6 +6,8 @@ from unittest.mock import patch
 from jinja2 import Environment, FileSystemLoader
 import json
 import re
+import shutil
+import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +51,7 @@ class BundleTest(unittest.TestCase):
         cls.bundles = context(RELEASES)
         picker = ENV.get_template('cco-bundle-finder.html').render(**cls.bundles)
         cls.chooser = Links(picker)
+        cls.search_js = re.search(r"<script>(.*?)</script>", picker, re.S)[1]
         cls.map = Links(ENV.get_template('ontology-map.html').render(**cls.bundles))
         cls.data = json.loads(re.search(r'id="cco-finder-data">([^<]+)</script>', picker)[1])
         cls.index = cls.data['index']
@@ -67,7 +70,7 @@ class BundleTest(unittest.TestCase):
 
     def test_exact_choices(self):
         if self.bundles['bundle_preview']:
-            self.assertEqual(set(self.rows), SINGLE | set(MAPPINGS) | {'Standard','Core','Archive22'})
+            self.assertEqual(set(self.rows), SINGLE | set(MAPPINGS) | {'Standard','Core','Archive22','SpatialRelations'})
         else:
             assets = self.bundles['bundle_links']
             self.assertEqual(set(self.rows), set(assets) | {'Archive22'})
@@ -79,6 +82,77 @@ class BundleTest(unittest.TestCase):
         for parts in self.rows.values():
             for k in parts:
                 self.assertTrue(self.index[k])
+
+    def test_preview_identifiers(self):
+        if not self.bundles['bundle_preview']:
+            self.skipTest('These expectations belong to the 3.0 review period')
+        core, archive = ({r[0]: r[1:] for r in self.index[part]} for part in ('Core', 'Archive22'))
+        for old, new, label in [
+            ('00787', '02101', 'Altitude'), ('00161', '02102', 'Coordinate System Axis'),
+            ('00365', '02103', 'x-Axis'), ('00801', '02104', 'y-Axis'), ('00163', '02105', 'z-Axis')
+        ]:
+            former, replacement = 'cco:ont000'+old, 'cco:ont000'+new
+            self.assertEqual(archive[former], [label, 'Class', [], 0])
+            self.assertEqual(core[replacement], [label, 'Class', [], 0])
+            self.assertNotIn(replacement, archive)
+            self.assertNotIn(former, core)
+        self.assertNotIn('cco:ont00002096', core)
+        for key, label in [('cco:ont00002085', 'has qualitative ground'),
+                           ('cco:ont00002086', 'is qualitative ground of')]:
+            self.assertEqual(core[key][:2], [label, 'Relation'])
+            self.assertFalse(core[key][-1])
+            self.assertNotIn(key, archive)
+
+    def test_separate_spatial_proposal(self):
+        if not self.bundles['bundle_preview']:
+            self.skipTest('These expectations belong to the 3.0 review period')
+        registered = json.loads((ROOT/'content/bundle-preview.json').read_text())['profiles']
+        self.assertEqual(len(registered), 14)
+        self.assertNotIn('SpatialRelations', {r['id'] for r in registered})
+        self.assertEqual(self.rows['SpatialRelations'], ['SpatialRelations'])
+        self.assertIn('../extensions/#project-spatial-relations', self.chooser.urls)
+        moved = {f'cco:ont{i:08}' for i in (1791,1796,1797,1827,1838,1909,1931,1989)}
+        retained = {f'cco:ont{i:08}' for i in (1810,1855,1944)}
+        records = self.index['SpatialRelations']
+        self.assertEqual(len(records), 8)
+        self.assertEqual({r[0] for r in records}, moved)
+        self.assertTrue(all(r[2]=='Relation' and not r[4] for r in records))
+        core = {r[0] for r in self.index['Core']}
+        self.assertFalse(core & moved)
+        self.assertTrue(retained <= core)
+        archive = {r[0]: r for r in self.index['Archive22']}
+        for r in records:
+            self.assertEqual(archive[r[0]], r)
+        # MRO has its own namespace. The eight source properties have distinct counterparts.
+        self.assertTrue({k.replace('cco:', 'mro:') for k in moved} <=
+                        {r[0] for r in self.index['ModalRelations']})
+
+    @unittest.skipUnless(shutil.which("node"), "Node is required to run the search interface")
+    def test_preview_search_results(self):
+        if not self.bundles['bundle_preview']:
+            self.skipTest('These expectations belong to the 3.0 review period')
+        # Run the rendered picker so membership tests also exercise ranking and filtering.
+        test = r"""
+const assert = require('node:assert/strict');
+const data = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+const search = module.exports.setup(data);
+// The picker opens the top result in each of its two panes independently.
+const firstCCO = q => search(q).find(r => r.p.kind !== 'external');
+const owners = id => search(id).filter(r => r.hits.some(t => t.id === id)).map(r => r.p.id);
+for (const [id] of data.index.SpatialRelations)
+  assert.deepEqual(owners(id), ['SpatialRelations', 'Archive22'], id);
+for (const n of [2085, 2086, 2101, 2102, 2103, 2104, 2105])
+  assert.deepEqual(owners('cco:ont0000' + n), ['Core'], String(n));
+assert.deepEqual(owners('cco:ont00002096'), []);
+for (const label of ['has qualitative ground', 'is qualitative ground of', 'Altitude', 'x-Axis']) {
+  const first = firstCCO(label);
+  assert.equal(first.p.id, 'Core', label);
+  assert.equal(first.hits[0].name, label);
+}
+assert.equal(firstCCO('externally connects with').p.id, 'SpatialRelations');
+"""
+        subprocess.run(['node', '-e', self.search_js + '\n' + test],
+                       input=json.dumps(self.data), check=True, text=True)
 
     def test_terms_stay_in_their_own_groups(self):
         ids = {k:{r[0] for r in rows} for k,rows in self.index.items()}
@@ -163,6 +237,8 @@ class PublishedCatalog(unittest.TestCase):
             ctx = context(self.release)
         picker = Links(ENV.get_template('cco-bundle-finder.html').render(**ctx))
         tree = Links(ENV.get_template('ontology-map.html').render(**ctx))
+        self.assertNotIn('SpatialRelations', picker.rows)
+        self.assertNotIn('SpatialRelations', ctx['bundle_data']['index'])
         self.assertEqual(picker.opened,['Core'])
         self.assertEqual(picker.rows[:2],['Core','Archive22'])
         self.assertEqual(set(k for k,url in tree.choices), set(ctx['bundle_links'])|{'Old'})

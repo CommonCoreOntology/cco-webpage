@@ -62,7 +62,7 @@ function createComposer(data) {
     'grAlex','grSam','grKim','grPat','grLee','rxBill','rxSmith','addrAlice','taskTom',
     'brett','adam','brownName','jumpPerson','presHolder','execPerson','dbaPerson',
     'doctor','birthPerson','lifePerson',
-    'grNorth','grSouth','opHMM','opSquadron','opEvacUnit','sortieFleet','alliedUK',
+    'grNorth','grSouth','opEarth','opHMM','opSquadron','opEvacUnit','sortieFleet','alliedUK',
     'alliedUS','execCompany','dbaCompany','practice','studyUniversity',
     'addrCity','addrState','wien','airLandmark1','airLandmark2','airLandmark3',
     'roadFeature2','roadFeature3','esb','nyc','nys','portland','jfk','lax','buffalo',
@@ -73,7 +73,7 @@ function createComposer(data) {
     'gdcArticleV','gdcConstitution','gdcPayClause','gdcProposal','gdcRatification',
     'gdcEditionField91','gdcInventory91','gdcVersion91','gdcEditionField93',
     'gdcInventory93','gdcVersion93','gdcEurope','gdcMadrid','gdcSpain',
-    'gdcMadridRule','gdcSpainRule'
+    'gdcMadridRule','gdcSpainRule','opSeaLevel'
   ].map(s=>'ex:'+s).concat(['ur:earth','ur:factory','ur:army','ur:blueprint']));
   const contextNames={
     'ex:brownName':'personal name','ex:doctor':'doctor','ex:birthPerson':'birth record','ex:lifePerson':'life history'
@@ -437,9 +437,14 @@ function createComposer(data) {
     const s={home,items,profile,types:!!t,walk:!!w,positions:{}};
     const {byId}=graph(s);
     const legacy=Array.isArray(pos)&&items.some(k=>/^U[1-8]$/.test(source(k)))&&pos.some(v=>Array.isArray(v)&&/^_:r[0-9a-z_]+$/.test(v[0]));
-    assert(Array.isArray(pos)&&pos.length<=byId.size+(legacy?50:0),'Invalid positions');
+    // Full A306 bookmarks can retain other coordinates after the change
+    // from intervening sites to relational altitude. Never infer a new class
+    // assignment or substitute a new point from an obsolete layout key.
+    const retired=items.includes('A306')?new Set(['ex:opHighGap','ex:opLowGap','bfo:0000029','cco:ont00000787']):new Set();
+    assert(Array.isArray(pos)&&pos.length<=byId.size+retired.size+(legacy?50:0),'Invalid positions');
     for(const [k,x,y] of pos){
       if(legacy&&/^_:r[0-9a-z_]+$/.test(k))continue;
+      if(retired.has(k)&&!byId.has(k))continue;
       const nodeKey=own(heads,k)&&byId.has(blank(k))?blank(k):k;
       assert(typeof k==='string'&&byId.has(nodeKey)&&[x,y].every(n=>Number.isFinite(n)&&Math.abs(n)<=1e6),'Invalid node position');
       s.positions[nodeKey]={x,y}

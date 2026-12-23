@@ -98,6 +98,10 @@
 {% if p.id=='Core' %}
 <p class="bf-file"><code>AllCoreOntology.ttl</code>Brings the eleven modules together through imports.</p>
 <p class="bf-file"><code>CommonCoreOntologiesMerged.ttl</code>Contains the same eleven modules and BFO in a single file.</p>
+{% elif p.kind=='supplement' %}
+<p>{{p.note}}</p>
+<ul>{% for term in bundle_data.index[p.id] %}<li>{{term[1]}} · <code>{{term[0]}}</code></li>{% endfor %}</ul>
+<a href="../extensions/#project-spatial-relations">Review the Spatial Relations proposal</a>
 {% elif p.id=='Archive22' %}
 <p>The merged file includes BFO. For the 2.2 module ZIP, resolve BFO separately. <a href="../ontology-map/#imports">See the import diagram and BFO file</a>.</p>
 {{release_links(bundle_old)}}
@@ -131,7 +135,7 @@
 <section class="bf-pane bf-left" aria-labelledby="bf-left-title">
  <h2 id="bf-left-title">CCO{% if bundle_extracts %} and extracts{% endif %}</h2>
  {% if bundle_extracts %}
- <p class="bf-description">Extracts are CCO terms maintained outside the eleven core modules. Each extract bundle includes CCO 3.0 and the terms you choose.</p>{% endif %}
+ <p class="bf-description">Extracts extend the eleven core modules.{% if bundle_preview %} Spatial Relations is listed separately for review.{% else %} Each extract bundle includes CCO 3.0 and the terms you choose.{% endif %}</p>{% endif %}
  <div class="bf-list">{% for p in bundle_rows if p.kind!='external' %}{{card(p)}}{% endfor %}</div>
 </section>
 <section class="bf-pane bf-right" {% if not bundle_maps %}hidden{% endif %} aria-labelledby="bf-right-title">
@@ -196,7 +200,7 @@ function setup(d){
    for(const {p,fields} of byProfile){
 
      // The core is shared. Show it once, rather than repeating its matches in every bundle.
-     const owned=(p.kind==='core'||p.kind==='archive')?p.parts:p.parts.slice(2);
+     const owned=(p.kind==='external'||p.kind==='extract')?p.parts.slice(2):p.parts;
      let hits=owned.flatMap(key=>bySource[key]||[]);if(p.id==='RCC8'&&d.profiles.some(x=>x.id==='GeoSPARQL'))hits=hits.filter(t=>t.id.startsWith('geo:rcc8'));
      hits.sort((a,b)=>a.rank-b.rank||a.deprecated-b.deprecated||a.name.length-b.name.length);
      let score=hits.length?hits[0].rank:100;
