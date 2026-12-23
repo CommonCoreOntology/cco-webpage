@@ -3,7 +3,7 @@ version: 0.1.0
 requires: [M1]
 tags: [comparison, repeat]
 terms:
-  ex:secondResult: [Second result, Example, instance]
+  ex:secondResult: [second result, Example, instance]
 triples: |
   ex:secondResult a cco:ont00001163 .
   ex:secondResult cco:ont00001983 ex:structure .

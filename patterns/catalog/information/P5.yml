@@ -1,0 +1,16 @@
+title: A description in print
+version: 3.0.0-draft
+requires: []
+note: The description is about an actual weather event. The text is transcribed verbatim.
+steps:
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:weatherDescription", "ex:weather"]
+    types: [["ex:weatherDescription", "cco:ont00000853"], ["ex:weather", "bfo:0000015"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:weatherDescription", "ex:paper"]
+    types: [["ex:paper", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:paper", "\"64F mostly cloudy\""]

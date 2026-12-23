@@ -1,0 +1,37 @@
+title: A blueprint for the 2035 Honda Civic
+version: 3.0.0-draft
+requires: []
+note: Any vehicle the blueprint prescribes would have an engine, a seat, a metal chassis and a transportation
+  capability. The example assumes a factory in Tokyo. It leaves production of a car open.
+proposal:
+- ICE revision
+question: Does an engine requirement imply that a car was built?
+guide: Each car meeting the specification must have an engine. The blueprint alone leaves production
+  open. U5 adds evidence of a particular car.
+steps:
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Civic", "cco:ont00000618"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Travel", "bfo:0000016"]
+  - use: LG03
+    form: "individual-only / cco:ont00001942"
+    values: ["ur:blueprint", "ur:Civic"]
+    types: [["ur:blueprint", "cco:ont00000319"]]
+  - use: LG04
+    form: "some / bfo:0000178"
+    values: ["ur:Civic", "cco:ont00000210"]
+  - use: LG04
+    form: "some / bfo:0000178"
+    values: ["ur:Civic", "ur:Seat"]
+  - use: LG04
+    form: "some / bfo:0000178"
+    values: ["ur:Civic", "ur:Chassis"]
+  - use: LG04
+    form: "some / bfo:0000196"
+    values: ["ur:Civic", "ur:Travel"]
+  - use: LG06
+    form: "value individual / ur:origin"
+    values: ["ur:Civic", "ur:factory"]
+    types: [["ur:factory", "cco:ont00000423"]]

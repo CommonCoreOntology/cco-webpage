@@ -1,0 +1,23 @@
+title: How long did the dissolving take?
+version: 3.0.0-draft
+requires:
+- R3
+note: The synthetic reading of 30.0 s gives the duration of the dissolving process. The interval identifies
+  the observation window. This example applies the proposed reading of ratio measurement to a process.
+proposal:
+- Measurement proposal
+steps:
+  - use: ME01
+    form: "cco:ont00001983"
+    values: ["ex:saltDurationResult", "ex:dissolving"]
+    types: [["ex:saltDurationResult", "cco:ont00001163"]]
+  - use: ME08
+    form: "ex:referenceTime"
+    values: ["ex:saltDurationResult", "ex:interval"]
+  - use: ME04
+    form: "m:reportsValueOf"
+    values: ["ex:saltDurationReport", "ex:saltDurationResult"]
+    types: [["ex:saltDurationReport", "m:MeasurementValueReport"], ["ex:saltDurationReport", "m:DecimalValueReport"]]
+  - use: ME05
+    form: "m:reportedDecimal + m:reportedIn"
+    values: ["ex:saltDurationReport", "30.0", "cco:ont00001536"]

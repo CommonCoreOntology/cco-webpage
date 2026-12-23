@@ -1,0 +1,45 @@
+title: Replacing an aircraft part
+version: 3.0.0-draft
+requires:
+- A301
+note: The unit removes one barrel and then installs a different barrel. Both acts are parts of the repair.
+  The participation links avoid implying that the removed barrel remains part of the aircraft.
+overview:
+  text: The unit removes one barrel and installs a different one.
+  steps:
+  - A302.3
+  - A302.4
+  - A302.5
+  - A302.6
+  - A302.7
+  - A302.8
+steps:
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:opService", "ex:opRemove"]
+    types: [["ex:opRemove", "cco:ont00000005"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:opService", "ex:opReplace"]
+    types: [["ex:opReplace", "cco:ont00000005"]]
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:opUnit", "ex:opRemove"]
+    types: [["ex:opUnit", "cco:ont00001180"]]
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:opUnit", "ex:opReplace"]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:opBarrel1", "ex:opRemove"]
+    types: [["ex:opBarrel1", "cco:ont00000995"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:opBarrel2", "ex:opReplace"]
+    types: [["ex:opBarrel2", "cco:ont00000995"]]
+  - use: TM03
+    form: "bfo:0000063"
+    values: ["ex:opRemove", "ex:opReplace"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:opBarrel1", "ex:opBarrel2"]

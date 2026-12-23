@@ -1,0 +1,79 @@
+title: Altitude above sea level
+version: 3.0.0-draft
+requires:
+- A304
+note: Two distinct sites in the evacuation area have elevations of 6,000 and 10,000 feet. Each altitude
+  inheres in the intervening site between the ground and mean sea level. The two records use the same
+  unit.
+overview:
+  text: A record gives the altitude of the lower site in feet.
+  steps:
+  - A306.2
+  - A306.3
+  - A306.4
+  - A306.5
+  - A306.6
+  - A306.7
+steps:
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:opArea", "ex:opLowGround"]
+    types: [["ex:opLowGround", "cco:ont00000472"]]
+  - use: SP05
+    form: "cco:ont00001931"
+    values: ["ex:opLowGap", "ex:opLowGround"]
+    types: [["ex:opLowGap", "bfo:0000029"]]
+  - use: SP05
+    form: "cco:ont00001931"
+    values: ["ex:opLowGap", "ex:opSeaLevel"]
+    types: [["ex:opSeaLevel", "cco:ont00000722"]]
+  - use: BE01
+    form: "bfo:0000196"
+    values: ["ex:opLowGap", "ex:opLowAltitude"]
+    types: [["ex:opLowAltitude", "cco:ont00000787"]]
+  - use: ME01
+    form: "cco:ont00001966"
+    values: ["ex:opLowReading", "ex:opLowAltitude"]
+    types: [["ex:opLowReading", "cco:ont00001163"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:opLowReading", "ex:opLowCard"]
+    types: [["ex:opLowCard", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:opLowCard", "cco:ont00001714", "6000.0"]
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:opArea", "ex:opHighGround"]
+    types: [["ex:opHighGround", "cco:ont00000472"]]
+  - use: SP05
+    form: "cco:ont00001931"
+    values: ["ex:opHighGap", "ex:opHighGround"]
+    types: [["ex:opHighGap", "bfo:0000029"]]
+  - use: SP05
+    form: "cco:ont00001931"
+    values: ["ex:opHighGap", "ex:opSeaLevel"]
+  - use: BE01
+    form: "bfo:0000196"
+    values: ["ex:opHighGap", "ex:opHighAltitude"]
+    types: [["ex:opHighAltitude", "cco:ont00000787"]]
+  - use: ME01
+    form: "cco:ont00001966"
+    values: ["ex:opHighReading", "ex:opHighAltitude"]
+    types: [["ex:opHighReading", "cco:ont00001163"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:opHighReading", "ex:opHighCard"]
+    types: [["ex:opHighCard", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:opHighCard", "cco:ont00001714", "10000.0"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:opLowGround", "ex:opHighGround"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:opArea", "ex:opLowGround"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:opArea", "ex:opHighGround"]

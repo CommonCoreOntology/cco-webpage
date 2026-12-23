@@ -1,0 +1,19 @@
+title: One result in two units
+version: 3.0.0-draft
+requires:
+- M3
+note: The same result is reported as 2.80 Å and 0.280 nm. The two reports are explicitly different.
+  The conversion is supplied as data.
+proposal:
+- Measurement proposal
+steps:
+  - use: ME04
+    form: "m:reportsValueOf"
+    values: ["ex:converted", "ex:result"]
+    types: [["ex:converted", "m:MeasurementValueReport"], ["ex:converted", "m:DecimalValueReport"]]
+  - use: ME05
+    form: "m:reportedDecimal + m:reportedIn"
+    values: ["ex:converted", "0.280", "cco:ont00001637"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:converted", "ex:report"]

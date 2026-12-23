@@ -1,0 +1,29 @@
+title: Becoming a database administrator
+version: 3.0.0-draft
+requires: []
+note: Jane and her role participate in this change. Use the same role identifier for subsequent work
+  only if the role persists.
+steps:
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:dbaPerson", "ex:dbaRole"]
+    types: [["ex:dbaPerson", "cco:ont00001262"], ["ex:dbaRole", "cco:ont00000984"]]
+  - use: BE03
+    form: "cco:ont00001992"
+    values: ["ex:dbaRole", "ex:dbaCompany"]
+    types: [["ex:dbaCompany", "cco:ont00000010"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:dbaPerson", "ex:dbaGain"]
+    types: [["ex:dbaGain", "cco:ont00001194"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:dbaRole", "ex:dbaGain"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:dbaGain", "ex:dbaGainSpan"]
+    types: [["ex:dbaGainSpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:dbaGainSpan", "ex:dbaDay"]
+    types: [["ex:dbaDay", "cco:ont00000921"]]

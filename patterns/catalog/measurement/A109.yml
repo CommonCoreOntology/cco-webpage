@@ -1,0 +1,29 @@
+title: Body mass and the color of a person’s eyes
+version: 3.0.0-draft
+requires: []
+note: This example reads “168 lbs” as body mass in pounds. Use a force unit for gravitational weight,
+  and identify an iris before asserting the specialized Eye Color class.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:blueSubject", "ex:blueEyes"]
+    types: [["ex:blueSubject", "cco:ont00001262"], ["ex:blueEyes", "cco:ont00001125"]]
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:blueEyes", "ex:blueHue"]
+    types: [["ex:blueHue", "cco:ont00001189"]]
+  - use: BE01
+    form: "bfo:0000196"
+    values: ["ex:blueSubject", "ex:blueMass"]
+    types: [["ex:blueMass", "cco:ont00000614"]]
+  - use: ME01
+    form: "cco:ont00001966"
+    values: ["ex:blueReading", "ex:blueMass"]
+    types: [["ex:blueReading", "cco:ont00001163"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:blueReading", "ex:blueField"]
+    types: [["ex:blueField", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:blueField", "cco:ont00001728", "168.0"]

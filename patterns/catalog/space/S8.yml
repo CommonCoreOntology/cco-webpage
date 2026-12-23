@@ -1,0 +1,22 @@
+title: Truck movement at a site
+version: 3.0.0-draft
+requires: []
+note: One part of the truck’s use is a change of location at a site in Buffalo. The graph locates that
+  change only. It leaves the rest of the route open.
+steps:
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:roadTruck", "ex:truckUse"]
+    types: [["ex:roadTruck", "cco:ont00000606"], ["ex:truckUse", "cco:ont00000515"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:truckUse", "ex:stopOne"]
+    types: [["ex:stopOne", "cco:ont00000855"]]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:stopOne", "ex:stopSite"]
+    types: [["ex:stopSite", "cco:ont00000472"]]
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:stopSite", "ex:buffalo"]
+    types: [["ex:buffalo", "cco:ont00000887"]]

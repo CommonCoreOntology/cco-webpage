@@ -1,0 +1,14 @@
+title: Facility, city and state
+version: 3.0.0-draft
+requires: []
+note: The city and state are geographic sites. Each location is asserted separately. These two links
+  alone do not entail a direct location link from the building to the state.
+steps:
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:esb", "ex:nyc"]
+    types: [["ex:esb", "cco:ont00000192"], ["ex:nyc", "cco:ont00000887"]]
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:nyc", "ex:nys"]
+    types: [["ex:nys", "cco:ont00000934"]]

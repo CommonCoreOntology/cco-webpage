@@ -1,0 +1,26 @@
+title: Tenure as chief executive officer
+version: 3.0.0-draft
+requires: []
+note: Sylvia’s company assigns her the CEO role. Assume the same role persists unchanged throughout
+  the tenure. The interval label supplies the duration of 8.5 years. The graph contains no numeric measurement
+  of it.
+steps:
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:execPerson", "ex:execRole"]
+    types: [["ex:execPerson", "cco:ont00001262"], ["ex:execRole", "cco:ont00000984"]]
+  - use: BE03
+    form: "cco:ont00001992"
+    values: ["ex:execRole", "ex:execCompany"]
+    types: [["ex:execCompany", "cco:ont00000010"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:execPerson", "ex:execTenure"]
+    types: [["ex:execTenure", "cco:ont00000824"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:execRole", "ex:execTenure"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:execTenure", "ex:execSpan"]
+    types: [["ex:execSpan", "cco:ont00001206"]]

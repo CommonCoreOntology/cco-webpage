@@ -1,0 +1,26 @@
+title: Commitment and an ally role
+version: 3.0.0-draft
+requires: []
+note: The person has committed to act in support of North’s objectives in the conflict. Treat that commitment
+  as a relational quality involving both parties. The graph assigns the ally role only to the person.
+proposal:
+- Grounding proposal
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grAlly", "ex:grA"]
+    types: [["ex:grA", "cco:ont00001262"], ["ex:grA", "cco:ont00001017"], ["ex:grAlly", "cco:ont00000587"]]
+  - use: BE05
+    form: "cco:ont00002085"
+    values: ["ex:grAlly", "ex:grCommitment"]
+    types: [["ex:grCommitment", "bfo:0000145"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grCommitment", "ex:grA"]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grCommitment", "ex:grNorth"]
+    types: [["ex:grNorth", "cco:ont00001180"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grA", "ex:grNorth"]

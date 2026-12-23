@@ -1,0 +1,45 @@
+title: A saturated solution as evidence
+version: 3.0.0-draft
+requires:
+- R2
+note: After partial dissolution, assume residual salt and solution are in equilibrium at 20 °C and 101325
+  Pa. The measured composition belongs to the solution. Interpreting it under these conditions yields
+  a claim about the crystal’s disposition.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+steps:
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:composition", "ex:solution"]
+    types: [["ex:solution", "bfo:0000040"], ["ex:composition", "bfo:0000019"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:equilibriumConditions", "ex:solution"]
+    types: [["ex:equilibriumConditions", "cco:ont00000853"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:equilibriumConditions", "ex:crystal"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:equilibriumConditions", "ex:water"]
+  - use: ME01
+    form: "cco:ont00001983"
+    values: ["ex:compositionResult", "ex:composition"]
+    types: [["ex:compositionResult", "cco:ont00001163"]]
+  - use: PR04
+    form: "cco:ont00001921"
+    values: ["ex:saltInterpretation", "ex:compositionResult"]
+    types: [["ex:saltInterpretation", "cco:ont00000366"]]
+  - use: PR04
+    form: "cco:ont00001921"
+    values: ["ex:saltInterpretation", "ex:equilibriumConditions"]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:saltInterpretation", "ex:saltClaim"]
+    types: [["ex:saltClaim", "cco:ont00000853"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:saltClaim", "ex:disposition"]

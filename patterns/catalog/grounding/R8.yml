@@ -1,0 +1,29 @@
+title: A membership obligation
+version: 3.0.0-draft
+requires: []
+note: Assume Lee and North have a reciprocal obligation during Lee’s term and that it helps ground Lee’s
+  membership role. A written requirement could record that obligation.
+proposal:
+- Grounding proposal
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grRoleN", "ex:grLee"]
+    types: [["ex:grLee", "cco:ont00001262"], ["ex:grLee", "cco:ont00001017"], ["ex:grRoleN", "cco:ont00000175"]]
+  - use: BE03
+    form: "cco:ont00001992"
+    values: ["ex:grRoleN", "ex:grNorth"]
+    types: [["ex:grNorth", "cco:ont00001180"]]
+  - use: BE05
+    form: "cco:ont00002085"
+    values: ["ex:grRoleN", "ex:grObligationN"]
+    types: [["ex:grObligationN", "bfo:0000145"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grObligationN", "ex:grLee"]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grObligationN", "ex:grNorth"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grLee", "ex:grNorth"]

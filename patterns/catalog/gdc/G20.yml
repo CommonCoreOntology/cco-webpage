@@ -1,0 +1,59 @@
+title: A conclusion used as a premise in a second argument
+version: 3.0.0-draft
+requires: []
+note: Two arguments are proper parts of one complex argument. They share the sentence content “Andrew
+  is in Spain.” The first concludes it from Madrid. The second uses it to conclude that Andrew is in
+  Europe.
+tags:
+- complex argument
+- subconclusion
+- premise
+- Andrew
+question: How can one sentence be a conclusion in one argument and a premise in another?
+guide: The shared content is the subconclusion of the complex argument. The part links show its place
+  in both arguments. G19 records how it was actually used in the two inferences. A statement can occur
+  in an argument without being affirmed.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcComplexArgument", "ex:gdcArgument1"]
+    types: [["ex:gdcComplexArgument", "ex:Argument"], ["ex:gdcArgument1", "ex:Argument"]]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ex:Argument", "cco:ont00000958"]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcArgument1", "ex:gdcMadrid"]
+    types: [["ex:gdcMadrid", "cco:ont00000853"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcArgument1", "ex:gdcMadridRule"]
+    types: [["ex:gdcMadridRule", "cco:ont00000853"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcArgument1", "ex:gdcSpain"]
+    types: [["ex:gdcSpain", "cco:ont00000853"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcComplexArgument", "ex:gdcArgument2"]
+    types: [["ex:gdcArgument2", "ex:Argument"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcArgument2", "ex:gdcSpain"]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcArgument2", "ex:gdcSpainRule"]
+    types: [["ex:gdcSpainRule", "cco:ont00000853"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcArgument2", "ex:gdcEurope"]
+    types: [["ex:gdcEurope", "cco:ont00000853"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcArgument1", "ex:gdcArgument2"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcComplexArgument", "ex:gdcArgument1"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcComplexArgument", "ex:gdcArgument2"]

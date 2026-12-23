@@ -1,0 +1,15 @@
+title: A rate profile and its interval
+version: 3.0.0-draft
+requires:
+- R2
+note: The profile is an occurrent part of this dissolving process. The crystal bears the disposition.
+  The process occupies the interval over which the transfer is observed.
+steps:
+  - use: WH03
+    form: "bfo:0000132"
+    values: ["ex:profile", "ex:dissolving"]
+    types: [["ex:profile", "bfo:0000144"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:dissolving", "ex:interval"]
+    types: [["ex:interval", "bfo:0000202"]]

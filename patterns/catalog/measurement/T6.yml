@@ -1,0 +1,29 @@
+title: A repeat reading with the same number
+version: 3.0.0-draft
+requires:
+- M3
+note: Two distinct results for the same interplanar distance are each reported as 2.80 Å. The reports
+  are also explicitly distinct. This example leaves the observation acts unspecified.
+proposal:
+- Measurement proposal
+steps:
+  - use: ME01
+    form: "cco:ont00001983"
+    values: ["ex:saltRepeat", "ex:structure"]
+    types: [["ex:saltRepeat", "cco:ont00001163"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:saltRepeat", "ex:result"]
+  - use: ME04
+    form: "m:reportsValueOf"
+    values: ["ex:repeatReport", "ex:saltRepeat"]
+    types: [["ex:repeatReport", "m:MeasurementValueReport"], ["ex:repeatReport", "m:DecimalValueReport"]]
+  - use: ME06
+    form: "m:reportsParameter"
+    values: ["ex:repeatReport", "\"Interplanar distance (200)\""]
+  - use: ME05
+    form: "m:reportedDecimal + m:reportedIn"
+    values: ["ex:repeatReport", "2.80", "cco:ont00001478"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:repeatReport", "ex:report"]

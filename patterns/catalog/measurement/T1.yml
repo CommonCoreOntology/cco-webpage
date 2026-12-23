@@ -1,0 +1,20 @@
+title: Grading solubility
+version: 3.0.0-draft
+requires:
+- R2
+note: A stipulated ordinal protocol assigns grade II to the disposition. No decimal value, unit or dissolution
+  rate follows from this grade.
+proposal:
+- Measurement proposal
+steps:
+  - use: ME01
+    form: "cco:ont00001811"
+    values: ["ex:saltGrade", "ex:disposition"]
+    types: [["ex:saltGrade", "cco:ont00001163"]]
+  - use: ME04
+    form: "m:reportsValueOf"
+    values: ["ex:saltGradeReport", "ex:saltGrade"]
+    types: [["ex:saltGradeReport", "m:MeasurementValueReport"]]
+  - use: ME07
+    form: "ex:gradeCode"
+    values: ["ex:saltGradeReport", "\"II\""]

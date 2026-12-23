@@ -1,0 +1,18 @@
+title: Computer susceptibility to failure under load
+version: 3.0.0-draft
+requires:
+- G15
+note: Here independent evidence establishes that the computer’s physical configuration explains this
+  failure under the observed conditions. The computer bears the disposition. The release remains information
+  content.
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:gdcFault", "ex:gdcComputer"]
+    types: [["ex:gdcFault", "bfo:0000016"]]
+  - use: PR03
+    form: "bfo:0000055"
+    values: ["ex:gdcFailure", "ex:gdcFault"]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:gdcFailure", "ex:gdcComputer"]

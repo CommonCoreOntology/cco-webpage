@@ -1,0 +1,44 @@
+title: Automobile model with mass and driving range requirements
+version: 3.0.0-draft
+requires: []
+note: This example specifies 1,250 kg and a driving range of 500 km under unspecified test conditions.
+  The model designation and figures illustrate design requirements. No measurements of a particular
+  car are given.
+steps:
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:rangeCarName", "ex:rangeCarModel"]
+    types: [["ex:rangeCarModel", "cco:ont00001045"], ["ex:rangeCarName", "cco:ont00001103"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:rangeCarName", "ex:rangeCarNameField"]
+    types: [["ex:rangeCarNameField", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:rangeCarNameField", "\"2018 Tesla Model 3-EU var2\""]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:rangeCarModel", "ex:rangeCarMassSpec"]
+    types: [["ex:rangeCarMassSpec", "cco:ont00000575"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:rangeCarModel", "ex:rangeCarFunctionSpec"]
+    types: [["ex:rangeCarFunctionSpec", "cco:ont00000118"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:rangeCarModel", "ex:rangeCarRangeSpec"]
+    types: [["ex:rangeCarRangeSpec", "cco:ont00000127"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:rangeCarMassSpec", "ex:rangeCarMassField"]
+    types: [["ex:rangeCarMassField", "cco:ont00000253"]]
+  - use: ME03
+    form: "bfo:0000101 + ex:writtenDecimal"
+    values: ["ex:rangeCarMassField", "cco:ont00001477", "1250.0"]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:rangeCarRangeSpec", "ex:rangeCarRangeField"]
+    types: [["ex:rangeCarRangeField", "cco:ont00000253"]]
+  - use: ME03
+    form: "bfo:0000101 + ex:writtenDecimal"
+    values: ["ex:rangeCarRangeField", "cco:ont00001598", "500.0"]

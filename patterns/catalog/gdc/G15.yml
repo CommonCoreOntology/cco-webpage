@@ -1,0 +1,18 @@
+title: A software run that fails
+version: 3.0.0-draft
+requires: []
+note: The computer participates in a run that concretizes a particular software release. The observed
+  failure alone does not establish which physical bearer, if any, has a corresponding disposition.
+steps:
+  - use: BE08
+    form: "bfo:0000059"
+    values: ["ex:gdcRun", "ex:gdcRelease"]
+    types: [["ex:gdcRelease", "cco:ont00000965"], ["ex:gdcRelease", "bfo:0000031"], ["ex:gdcRun", "bfo:0000015"]]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:gdcRun", "ex:gdcComputer"]
+    types: [["ex:gdcComputer", "cco:ont00000420"]]
+  - use: WH03
+    form: "bfo:0000117"
+    values: ["ex:gdcRun", "ex:gdcFailure"]
+    types: [["ex:gdcFailure", "bfo:0000015"]]

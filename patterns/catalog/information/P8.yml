@@ -1,0 +1,22 @@
+title: An academic degree and its recipient
+version: 3.0.0-draft
+requires: []
+note: The graduate participates in the conferral. The academic degree issued is a certificate about
+  the graduate. A paper diploma would be a carrier of that information.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+steps:
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:conferral", "ex:grad"]
+    types: [["ex:grad", "cco:ont00001262"], ["ex:conferral", "cco:ont00000005"]]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:conferral", "ex:degree"]
+    types: [["ex:degree", "cco:ont00002003"]]
+  - use: IN01
+    form: "cco:ont00001808"
+    values: ["ex:degree", "ex:grad"]

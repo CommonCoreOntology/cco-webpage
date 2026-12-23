@@ -1,0 +1,21 @@
+title: A role concretizes a directive
+version: 3.0.0-draft
+requires: []
+note: The reviewer bears a role that embodies the instructions in this directive. Asserting that the
+  role concretizes the directive requires evidence of that connection. Observing the review itself is
+  a separate matter.
+tags:
+- role concretization
+- directive
+question: Can the assignment exist before the review begins?
+guide: The assigned role itself concretizes the directive. The reviewer can bear that role before any
+  review occurs. G3 adds a review.
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:gdcAssignedRole", "ex:gdcReviewer"]
+    types: [["ex:gdcReviewer", "cco:ont00001262"], ["ex:gdcAssignedRole", "bfo:0000023"]]
+  - use: BE08
+    form: "bfo:0000059"
+    values: ["ex:gdcAssignedRole", "ex:gdcDirective"]
+    types: [["ex:gdcDirective", "bfo:0000031"], ["ex:gdcDirective", "cco:ont00000965"]]

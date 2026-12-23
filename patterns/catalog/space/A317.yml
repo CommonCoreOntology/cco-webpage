@@ -1,0 +1,96 @@
+title: Recording a truck’s position
+version: 3.0.0-draft
+requires:
+- S9
+note: Each position record describes a change and a track point. The second site contains the toll plaza,
+  and the third lies in Rome. Treat these location claims as assumptions. Numbering the records leaves
+  the order of travel open.
+overview:
+  text: One record describes both a change in position and a point on the track.
+  steps:
+  - A317.6
+  - A317.11
+  - A317.12
+  - A317.13
+steps:
+  - use: SP07
+    form: "ex:movementTrack"
+    values: ["ex:truckUse", "ex:roadTrack"]
+  - use: SP07
+    form: "ex:trackSample"
+    values: ["ex:stopOne", "ex:roadPoint"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:roadSample1", "ex:stopOne"]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:truckUse", "ex:roadChange2"]
+    types: [["ex:roadChange2", "cco:ont00000855"]]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:roadChange2", "ex:roadSite2"]
+    types: [["ex:roadSite2", "cco:ont00000472"]]
+  - use: SP07
+    form: "ex:trackSample"
+    values: ["ex:roadChange2", "ex:roadPoint2"]
+    types: [["ex:roadPoint2", "cco:ont00000122"]]
+  - use: SP03
+    form: "bfo:0000210"
+    values: ["ex:roadSite2", "ex:roadExtent2"]
+    types: [["ex:roadExtent2", "bfo:0000028"]]
+  - use: SP01
+    form: "bfo:0000124"
+    values: ["ex:roadSite2", "ex:roadFeature2"]
+    types: [["ex:roadFeature2", "cco:ont00000192"]]
+  - use: SP04
+    form: "cco:ont00001944"
+    values: ["ex:roadPoint2", "ex:roadExtent2"]
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:roadTrack", "ex:roadPoint2"]
+  - use: SP06
+    form: "cco:ont00001766 + cco:ont00001764"
+    values: ["ex:roadSample2", "43.120611", "-75.586361"]
+    types: [["ex:roadSample2", "cco:ont00000853"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:roadSample2", "ex:roadChange2"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:roadSample2", "ex:roadPoint2"]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:truckUse", "ex:roadChange3"]
+    types: [["ex:roadChange3", "cco:ont00000855"]]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:roadChange3", "ex:roadSite3"]
+    types: [["ex:roadSite3", "cco:ont00000472"]]
+  - use: SP07
+    form: "ex:trackSample"
+    values: ["ex:roadChange3", "ex:roadPoint3"]
+    types: [["ex:roadPoint3", "cco:ont00000122"]]
+  - use: SP03
+    form: "bfo:0000210"
+    values: ["ex:roadSite3", "ex:roadExtent3"]
+    types: [["ex:roadExtent3", "bfo:0000028"]]
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:roadSite3", "ex:roadFeature3"]
+    types: [["ex:roadFeature3", "cco:ont00000887"]]
+  - use: SP04
+    form: "cco:ont00001944"
+    values: ["ex:roadPoint3", "ex:roadExtent3"]
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:roadTrack", "ex:roadPoint3"]
+  - use: SP06
+    form: "cco:ont00001766 + cco:ont00001764"
+    values: ["ex:roadSample3", "43.203250", "-75.454972"]
+    types: [["ex:roadSample3", "cco:ont00000853"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:roadSample3", "ex:roadChange3"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:roadSample3", "ex:roadPoint3"]

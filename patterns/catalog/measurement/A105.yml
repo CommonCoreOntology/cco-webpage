@@ -1,0 +1,10 @@
+title: Reading the width relation in reverse
+version: 3.0.0-draft
+requires:
+- M5
+note: Follow M5 from the width back to its existing result using the inverse of “is a ratio measurement
+  of”. Both directions identify one measurement and one record of 12.75 feet.
+steps:
+  - use: ME01
+    form: "cco:ont00001965"
+    values: ["ex:sampleWidth", "ex:widthResult"]

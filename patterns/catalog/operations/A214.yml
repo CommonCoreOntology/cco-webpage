@@ -1,0 +1,69 @@
+title: A skydive and its landing site
+version: 3.0.0-draft
+requires: []
+note: Jane acts in the jump and deployment and participates in the descent and landing. The drop zone
+  is the site of landing.
+overview:
+  text: Jane makes a jump. The landing takes place at the drop zone.
+  steps:
+  - A214.1
+  - A214.6
+  - A214.14
+steps:
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:jumpPerson", "ex:jumpDive"]
+    types: [["ex:jumpPerson", "cco:ont00001262"], ["ex:jumpDive", "cco:ont00000005"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:jumpDive", "ex:jumpExit"]
+    types: [["ex:jumpExit", "cco:ont00000005"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:jumpDive", "ex:jumpFall"]
+    types: [["ex:jumpFall", "cco:ont00001133"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:jumpDive", "ex:jumpDeploy"]
+    types: [["ex:jumpDeploy", "cco:ont00000005"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:jumpDive", "ex:jumpDescent"]
+    types: [["ex:jumpDescent", "cco:ont00001133"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:jumpDive", "ex:jumpLanding"]
+    types: [["ex:jumpLanding", "bfo:0000015"]]
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:jumpPerson", "ex:jumpExit"]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:jumpExit", "ex:jumpPlane"]
+    types: [["ex:jumpPlane", "cco:ont00001043"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:jumpPerson", "ex:jumpFall"]
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:jumpPerson", "ex:jumpDeploy"]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:jumpDeploy", "ex:jumpChute"]
+    types: [["ex:jumpChute", "cco:ont00000995"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:jumpPerson", "ex:jumpDescent"]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:jumpPerson", "ex:jumpLanding"]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:jumpLanding", "ex:jumpZone"]
+    types: [["ex:jumpZone", "cco:ont00000472"]]
+  - use: TM03
+    form: "bfo:0000063"
+    values: ["ex:jumpFall", "ex:jumpDeploy"]
+  - use: TM03
+    form: "bfo:0000063"
+    values: ["ex:jumpDeploy", "ex:jumpDescent"]

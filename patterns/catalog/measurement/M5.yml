@@ -1,0 +1,21 @@
+title: A width of 12.75 feet
+version: 3.0.0-draft
+requires: []
+note: The width inheres in the object. The physical record carries the result and uses the foot as its
+  unit. A local property records the decimal 12.75.
+steps:
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:sampleWidth", "ex:widthObject"]
+    types: [["ex:widthObject", "bfo:0000030"], ["ex:sampleWidth", "cco:ont00000324"]]
+  - use: ME01
+    form: "cco:ont00001983"
+    values: ["ex:widthResult", "ex:sampleWidth"]
+    types: [["ex:widthResult", "cco:ont00001022"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:widthResult", "ex:widthRecord"]
+    types: [["ex:widthRecord", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:widthRecord", "cco:ont00001714", "12.75"]

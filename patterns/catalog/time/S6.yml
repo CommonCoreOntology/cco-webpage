@@ -1,0 +1,41 @@
+title: Takeoff, flight and landing
+version: 3.0.0-draft
+requires: []
+note: The flight interval begins with takeoff and ends with landing. Both endpoint labels use Eastern
+  Daylight Time. Their difference is 5 hours 23 minutes, shown in the label. No duration measurement
+  is asserted.
+steps:
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:flight", "ex:takeoff"]
+    types: [["ex:flight", "bfo:0000015"], ["ex:takeoff", "bfo:0000015"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:flight", "ex:landing"]
+    types: [["ex:landing", "bfo:0000015"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:flight", "ex:wholeSpan"]
+    types: [["ex:wholeSpan", "bfo:0000202"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:takeoff", "ex:takeoffSpan"]
+    types: [["ex:takeoffSpan", "bfo:0000202"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:landing", "ex:landingSpan"]
+    types: [["ex:landingSpan", "bfo:0000202"]]
+  - use: TM04
+    form: "cco:ont00001875"
+    values: ["ex:wholeSpan", "ex:takeoffSpan"]
+  - use: TM04
+    form: "cco:ont00001821"
+    values: ["ex:wholeSpan", "ex:landingSpan"]
+  - use: TM05
+    form: "bfo:0000222"
+    values: ["ex:takeoffSpan", "ex:depart"]
+    types: [["ex:depart", "bfo:0000203"]]
+  - use: TM05
+    form: "bfo:0000224"
+    values: ["ex:landingSpan", "ex:arrive"]
+    types: [["ex:arrive", "bfo:0000203"]]

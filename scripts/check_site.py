@@ -110,7 +110,7 @@ def validate(href,path):
         if loc=="ontology-map/index.html" and h.startswith("mod-"):
             ok |= h[4:] in pages[loc].nodes & pages[loc].options
         if loc=="classes-and-relations/index.html":ok |= h in aliases
-        if loc=="design-patterns/index.html":ok |= set(h.split("+"))<=patterns
+        if loc=="design-patterns/index.html":ok |= h=="salt" or set(h.split("+"))<=patterns
         check(ok,f"Missing fragment from {path}: {href}")
     n+=1
 for path,p in pages.items():
@@ -313,11 +313,16 @@ check(["ex:role","bfo:0000197","ex:operator"] in p and ["ex:execution","bfo:0000
       "Role and participant inconsistent")
 check(["ex:role","bfo:0000197","ex:algorithm"] not in p, "Algorithm wrongly asserted as bearer")
 terms_by_iri={row["iri"]:row for row in terms}
+# These two proposed relations are displayed in the draft patterns only.
+draft_grounding={"cco:ont00002085":"has qualitative ground","cco:ont00002086":"is qualitative ground of"}
 for key,label in cat["labels"].items():
     if key=="a":continue
     origin,kind=cat["vocabulary"][key],cat["kinds"][key]
     if origin not in ("BFO","CCO"):continue
     iri=key.replace("cco:","https://www.commoncoreontologies.org/").replace("bfo:","http://purl.obolibrary.org/obo/BFO_")
+    if iri not in terms_by_iri and rels["latest"]["version"]=="2.2" and key in draft_grounding:
+        check(label==draft_grounding[key] and kind=="relation" and origin=="CCO","Incorrect draft relation "+key)
+        continue
     row=terms_by_iri[iri]
     check(row["name"]==label and not row["deprecated"],"Pattern label or status mismatch "+key)
     check(kind=={"Object property":"relation","Data property":"relation","Class":"class","Named individual":"instance"}[row["kind"]],"Pattern type mismatch "+key)

@@ -1,0 +1,25 @@
+title: Taking presidential office
+version: 3.0.0-draft
+requires: []
+note: The person and role participate in the process of taking office on the indicated day. Its interval
+  describes the transition. The precise instant at which the term begins requires separate evidence.
+steps:
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:presHolder", "ex:presRole"]
+    types: [["ex:presHolder", "cco:ont00001262"], ["ex:presRole", "bfo:0000023"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:presHolder", "ex:presGain"]
+    types: [["ex:presGain", "cco:ont00001194"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:presRole", "ex:presGain"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:presGain", "ex:presGainSpan"]
+    types: [["ex:presGainSpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:presGainSpan", "ex:presDay"]
+    types: [["ex:presDay", "cco:ont00000921"]]

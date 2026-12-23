@@ -1,0 +1,29 @@
+title: Ownership and a vehicle valuation in dollars
+version: 3.0.0-draft
+requires: []
+note: The owner’s vehicle bears the financial value being measured. The physical record gives a valuation
+  of 19,995 US dollars. No sale or valuation date follows from the entry.
+steps:
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:valuationOwner", "ex:valuationAct"]
+    types: [["ex:valuationOwner", "cco:ont00001017"], ["ex:valuationAct", "cco:ont00001336"]]
+  - use: PR06
+    form: "cco:ont00001778"
+    values: ["ex:valuationAct", "ex:valuedVehicle"]
+    types: [["ex:valuedVehicle", "cco:ont00000713"]]
+  - use: BE01
+    form: "bfo:0000196"
+    values: ["ex:valuedVehicle", "ex:propertyValue"]
+    types: [["ex:propertyValue", "cco:ont00001073"]]
+  - use: ME01
+    form: "cco:ont00001966"
+    values: ["ex:valuationResult", "ex:propertyValue"]
+    types: [["ex:valuationResult", "cco:ont00001163"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:valuationResult", "ex:valuationField"]
+    types: [["ex:valuationField", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:valuationField", "cco:ont00001618", "19995.0"]

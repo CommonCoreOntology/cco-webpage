@@ -1,0 +1,27 @@
+title: Two governments as allies
+version: 3.0.0-draft
+requires: []
+note: Assume each government commits to supporting the other and each ascribes an ally role to the other.
+  The ascriptions justify the organizational contexts. Each commitment requires its own evidence.
+steps:
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:alliedUK", "ex:alliedUKRole"]
+    types: [["ex:alliedUK", "cco:ont00000532"], ["ex:alliedUKRole", "cco:ont00000587"]]
+  - use: BE03
+    form: "cco:ont00001992"
+    values: ["ex:alliedUKRole", "ex:alliedUS"]
+    types: [["ex:alliedUS", "cco:ont00000532"]]
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:alliedUS", "ex:alliedUSRole"]
+    types: [["ex:alliedUSRole", "cco:ont00000587"]]
+  - use: BE03
+    form: "cco:ont00001992"
+    values: ["ex:alliedUSRole", "ex:alliedUK"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:alliedUS", "ex:alliedUK"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:alliedUSRole", "ex:alliedUKRole"]

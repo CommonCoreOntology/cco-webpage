@@ -1,0 +1,35 @@
+title: Affirming a conclusion and reusing it as a premise
+version: 3.0.0-draft
+requires:
+- G5
+note: The first inference concludes that Andrew is in Spain. The second uses that same content as an
+  affirmed premise. Each affirmation belongs to its own inference.
+question: How can one statement be both a conclusion and a premise?
+guide: Each use belongs to a particular act of inferring. The two acts of affirmation share one sentence
+  content. The content bears no BFO role in this example.
+steps:
+  - use: PR04
+    form: "cco:ont00001921"
+    values: ["ex:gdcFirstInference", "ex:gdcMadridRule"]
+    types: [["ex:gdcFirstInference", "ex:ActOfInferring"], ["ex:gdcMadridRule", "cco:ont00000853"]]
+  - use: PR04
+    form: "cco:ont00001921"
+    values: ["ex:gdcSecondInference", "ex:gdcSpainRule"]
+    types: [["ex:gdcSecondInference", "ex:ActOfInferring"], ["ex:gdcSpainRule", "cco:ont00000853"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:gdcFirstInference", "ex:gdcConcludeSpain"]
+    types: [["ex:gdcConcludeSpain", "ex:ConclusionAffirmation"], ["ex:gdcConcludeSpain", "cco:ont00000005"]]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:gdcConcludeSpain", "ex:gdcSpain"]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:gdcSecondInference", "ex:gdcAffirmSpain"]
+    types: [["ex:gdcAffirmSpain", "ex:PremiseAffirmation"], ["ex:gdcAffirmSpain", "cco:ont00000005"]]
+  - use: PR04
+    form: "cco:ont00001921"
+    values: ["ex:gdcAffirmSpain", "ex:gdcSpain"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcConcludeSpain", "ex:gdcAffirmSpain"]

@@ -1,10 +1,18 @@
 title: Measurement result
-version: 0.2.0
+version: 3.0.0-draft
 requires: []
-tags: [crystal, lattice structure, unit-cell length]
-triples: |
-  ex:crystal a bfo:0000040 .
-  ex:structure a bfo:0000019 .
-  ex:structure bfo:0000197 ex:crystal .
-  ex:result a cco:ont00001163 .
-  ex:result cco:ont00001983 ex:structure .
+note: Assume the crystal was examined before immersion. The result concerns an interplanar distance
+  in its lattice structure. M3 supplies the plane indices, numerical value and unit.
+tags:
+- salt crystal
+- lattice structure
+- measurement
+steps:
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:structure", "ex:crystal"]
+    types: [["ex:crystal", "bfo:0000040"], ["ex:structure", "bfo:0000019"]]
+  - use: ME01
+    form: "cco:ont00001983"
+    values: ["ex:result", "ex:structure"]
+    types: [["ex:result", "cco:ont00001163"]]

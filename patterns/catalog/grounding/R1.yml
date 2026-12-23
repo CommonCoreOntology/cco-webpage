@@ -1,10 +1,19 @@
 title: Qualitative ground
-version: 0.2.0
+version: 3.0.0-draft
 requires: []
-triples: |
-  ex:crystal a bfo:0000040 .
-  ex:structure a bfo:0000019 .
-  ex:disposition a bfo:0000016 .
-  ex:structure bfo:0000197 ex:crystal .
-  ex:disposition bfo:0000197 ex:crystal .
-  ex:disposition gr:hasQualitativeGround ex:structure .
+note: The crystal bears both the lattice structure and solubility. Its structure contributes to that
+  disposition under appropriate conditions. Add R2 to show a particular dissolving process.
+proposal:
+- Grounding proposal
+steps:
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:structure", "ex:crystal"]
+    types: [["ex:crystal", "bfo:0000040"], ["ex:structure", "bfo:0000019"]]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:disposition", "ex:crystal"]
+    types: [["ex:disposition", "bfo:0000016"]]
+  - use: BE05
+    form: "cco:ont00002085"
+    values: ["ex:disposition", "ex:structure"]

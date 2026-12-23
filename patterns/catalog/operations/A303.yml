@@ -1,0 +1,38 @@
+title: Scheduling a humanitarian operation
+version: 3.0.0-draft
+requires: []
+note: Scheduling produces a set of directives prescribing refueling. The graph also asserts that refueling
+  occurred as part of the operation. The directives by themselves would not establish that it took place.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+steps:
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:opAssist", "ex:opSched"]
+    types: [["ex:opAssist", "bfo:0000015"], ["ex:opSched", "bfo:0000015"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:opAssist", "ex:opSupport"]
+    types: [["ex:opSupport", "bfo:0000015"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:opAssist", "ex:opFuel"]
+    types: [["ex:opFuel", "bfo:0000015"]]
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:opSquadron", "ex:opSched"]
+    types: [["ex:opSquadron", "cco:ont00001180"]]
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:opHMM", "ex:opSupport"]
+    types: [["ex:opHMM", "cco:ont00001180"]]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:opSched", "ex:opDirective"]
+    types: [["ex:opDirective", "cco:ont00000965"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:opDirective", "ex:opFuel"]

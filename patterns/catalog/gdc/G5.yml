@@ -1,0 +1,33 @@
+title: An inference output used in another inference
+version: 3.0.0-draft
+requires: []
+note: The first inference produces the statement about Spain. The second requires it as input. Treating
+  that input as an affirmed premise requires further evidence, including how it was used in the inference.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+question: Which statement passes from one inference to the next?
+guide: Follow “Andrew is in Spain” from output to input. Add G19 to see evidence that the statement
+  was affirmed in both inferences.
+steps:
+  - use: TM03
+    form: "bfo:0000063"
+    values: ["ex:gdcFirstInference", "ex:gdcSecondInference"]
+    types: [["ex:gdcFirstInference", "cco:ont00000005"], ["ex:gdcSecondInference", "cco:ont00000005"]]
+  - use: PR04
+    form: "cco:ont00001921"
+    values: ["ex:gdcFirstInference", "ex:gdcMadrid"]
+    types: [["ex:gdcMadrid", "cco:ont00000853"]]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:gdcFirstInference", "ex:gdcSpain"]
+    types: [["ex:gdcSpain", "cco:ont00000853"]]
+  - use: PR04
+    form: "cco:ont00001921"
+    values: ["ex:gdcSecondInference", "ex:gdcSpain"]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:gdcSecondInference", "ex:gdcEurope"]
+    types: [["ex:gdcEurope", "cco:ont00000853"]]

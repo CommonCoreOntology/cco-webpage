@@ -1,0 +1,29 @@
+title: Acquiring an occupation role
+version: 3.0.0-draft
+requires: []
+note: The engineer gains an occupation role at the employer. The acquisition interval is a temporal
+  part of the stated day. Acquiring the role alone leaves its realization open.
+steps:
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:engineer", "ex:engineerRole"]
+    types: [["ex:engineer", "cco:ont00001262"], ["ex:engineerRole", "cco:ont00000984"]]
+  - use: BE03
+    form: "cco:ont00001992"
+    values: ["ex:engineerRole", "ex:employer"]
+    types: [["ex:employer", "cco:ont00001180"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:engineer", "ex:roleGain"]
+    types: [["ex:roleGain", "cco:ont00001194"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:engineerRole", "ex:roleGain"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:roleGain", "ex:gainSpan"]
+    types: [["ex:gainSpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:gainSpan", "ex:gainDay"]
+    types: [["ex:gainDay", "cco:ont00000921"]]

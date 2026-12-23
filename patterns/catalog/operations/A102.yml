@@ -1,0 +1,30 @@
+title: One officer participates in measuring and reporting
+version: 3.0.0-draft
+requires:
+- A101
+- M10
+note: The officer participates in both acts. Measuring produces the 7.0-inch result used in reporting.
+  The name on the card designates the officer. The participation links leave open who performed the
+  acts.
+steps:
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:gapOfficer", "ex:gapRole"]
+    types: [["ex:gapOfficer", "cco:ont00001262"], ["ex:gapOfficer", "cco:ont00001017"], ["ex:gapRole", "cco:ont00000984"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:gapOfficer", "ex:measuringAct"]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:gapOfficer", "ex:reportingAct"]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gapOfficerName", "ex:gapOfficer"]
+    types: [["ex:gapOfficerName", "cco:ont00000003"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:gapOfficerName", "ex:gapNameField"]
+    types: [["ex:gapNameField", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:gapNameField", "\"McKenna\""]

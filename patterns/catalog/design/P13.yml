@@ -1,0 +1,28 @@
+title: Installed motors
+version: 3.0.0-draft
+requires:
+- P12
+note: Assume the installed aggregate bears the prescribed amount. Motors A and B are distinct members.
+  The graph establishes at least two motors and leaves open whether the aggregate contains others.
+steps:
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:motorAmount", "ex:motors"]
+    types: [["ex:motors", "bfo:0000027"]]
+  - use: WH02
+    form: "bfo:0000115"
+    values: ["ex:motors", "ex:motorOne"]
+    types: [["ex:motorOne", "cco:ont00000952"]]
+  - use: WH02
+    form: "bfo:0000115"
+    values: ["ex:motors", "ex:motorTwo"]
+    types: [["ex:motorTwo", "cco:ont00000952"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:motorModel", "ex:motorOne"]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:motorModel", "ex:motorTwo"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:motorOne", "ex:motorTwo"]

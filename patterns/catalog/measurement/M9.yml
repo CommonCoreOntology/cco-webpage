@@ -1,0 +1,25 @@
+title: Distance between two sites
+version: 3.0.0-draft
+requires: []
+note: The reference sites touch opposite ends of the intervening site without overlapping it. Assume
+  its longest dimension runs between them. The result measures that length.
+steps:
+  - use: SP05
+    form: "cco:ont00001931"
+    values: ["ex:gap", "ex:endA"]
+    types: [["ex:gap", "bfo:0000029"], ["ex:endA", "bfo:0000029"]]
+  - use: SP05
+    form: "cco:ont00001931"
+    values: ["ex:gap", "ex:endB"]
+    types: [["ex:endB", "bfo:0000029"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:gapLength", "ex:gap"]
+    types: [["ex:gapLength", "cco:ont00000738"]]
+  - use: ME01
+    form: "cco:ont00001983"
+    values: ["ex:distanceReading", "ex:gapLength"]
+    types: [["ex:distanceReading", "cco:ont00000669"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:endA", "ex:endB"]

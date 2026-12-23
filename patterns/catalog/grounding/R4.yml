@@ -1,0 +1,19 @@
+title: Pump geometry and transfer function
+version: 3.0.0-draft
+requires: []
+note: The pump’s external shape at the outlet helps direct the fluid. Assume this feature of the pump
+  contributes to its transfer function while both inhere in the pump.
+proposal:
+- Grounding proposal
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grTransfer", "ex:grPump"]
+    types: [["ex:grPump", "cco:ont00000116"], ["ex:grTransfer", "cco:ont00000323"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grShape", "ex:grPump"]
+    types: [["ex:grShape", "cco:ont00001059"]]
+  - use: BE05
+    form: "cco:ont00002085"
+    values: ["ex:grTransfer", "ex:grShape"]

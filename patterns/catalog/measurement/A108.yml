@@ -1,0 +1,30 @@
+title: Throughput observed during a phone transfer
+version: 3.0.0-draft
+requires:
+- A107
+note: The observed transfer rate is 36.6 Mbit/s. A107 supplies the specified 42.2 Mbit/s. A compliance
+  judgment would also require the operating conditions and the meaning of the specification.
+steps:
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:ratePhoneModel", "ex:ratePhone"]
+    types: [["ex:ratePhone", "cco:ont00000057"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:ratePhone", "ex:rateTransfer"]
+    types: [["ex:rateTransfer", "bfo:0000015"]]
+  - use: WH03
+    form: "bfo:0000117"
+    values: ["ex:rateTransfer", "ex:observedThroughput"]
+    types: [["ex:observedThroughput", "bfo:0000144"]]
+  - use: ME01
+    form: "cco:ont00001966"
+    values: ["ex:rateResult", "ex:observedThroughput"]
+    types: [["ex:rateResult", "cco:ont00001163"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:rateResult", "ex:rateResultField"]
+    types: [["ex:rateResultField", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:rateResultField", "ex:rateUnit", "36.6"]

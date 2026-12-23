@@ -1,0 +1,47 @@
+title: Patrol ship speed and elapsed time
+version: 3.0.0-draft
+requires: []
+note: The planned act causes the ship’s motion. The recorded speed is 12.0 knots and the interval lasts
+  1.5 hours. The speed reading alone leaves open whether it is a mean over that interval.
+steps:
+  - use: PR08
+    form: "cco:ont00001803"
+    values: ["ex:patrolAct", "ex:patrolMotion"]
+    types: [["ex:patrolAct", "cco:ont00000357"], ["ex:patrolMotion", "cco:ont00001133"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:patrolCraft", "ex:patrolMotion"]
+    types: [["ex:patrolCraft", "cco:ont00000440"]]
+  - use: WH03
+    form: "bfo:0000117"
+    values: ["ex:patrolMotion", "ex:patrolSpeed"]
+    types: [["ex:patrolSpeed", "cco:ont00000830"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:patrolMotion", "ex:patrolSpan"]
+    types: [["ex:patrolSpan", "bfo:0000202"]]
+  - use: ME01
+    form: "cco:ont00001966"
+    values: ["ex:patrolSpeedResult", "ex:patrolSpeed"]
+    types: [["ex:patrolSpeedResult", "cco:ont00001163"]]
+  - use: ME01
+    form: "cco:ont00001966"
+    values: ["ex:patrolTimeResult", "ex:patrolSpan"]
+    types: [["ex:patrolTimeResult", "cco:ont00001163"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:patrolSpeedResult", "ex:patrolSpeedField"]
+    types: [["ex:patrolSpeedField", "cco:ont00000253"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:patrolTimeResult", "ex:patrolTimeField"]
+    types: [["ex:patrolTimeField", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:patrolSpeedField", "cco:ont00001646", "12.0"]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:patrolTimeField", "cco:ont00001533", "1.5"]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:patrolCraft", "ex:patrolAct"]

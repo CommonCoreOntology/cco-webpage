@@ -1,0 +1,43 @@
+title: Scanning a prescription
+version: 3.0.0-draft
+requires:
+- A308
+note: The nurse scans the paper prescription at the second visit. A different physical carrier within
+  the database copy stores the same prescription.
+overview:
+  text: The paper copy and the scan carry the same prescription.
+  steps:
+  - A307.10
+  - A309.4
+  - A309.5
+  - A309.6
+  - A309.8
+steps:
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:rxEncounter2", "ex:rxScan"]
+    types: [["ex:rxScan", "cco:ont00000005"]]
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:rxNurse", "ex:rxNurseRole"]
+    types: [["ex:rxNurse", "cco:ont00001262"], ["ex:rxNurseRole", "bfo:0000023"]]
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:rxNurse", "ex:rxScan"]
+  - use: PR04
+    form: "cco:ont00001921"
+    values: ["ex:rxScan", "ex:rxFirst"]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:rxScan", "ex:rxSecond"]
+    types: [["ex:rxSecond", "cco:ont00000253"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ex:rxSecond", "ex:rxOrder"]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:rxDatabase", "ex:rxSecond"]
+    types: [["ex:rxDatabase", "cco:ont00000756"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:rxFirst", "ex:rxSecond"]

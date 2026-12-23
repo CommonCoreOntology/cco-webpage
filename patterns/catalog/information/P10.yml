@@ -1,0 +1,25 @@
+title: A mailbox and its address
+version: 3.0.0-draft
+requires:
+- P9
+note: The address identifies the mailbox Brett uses. The card carries the address. The example makes
+  no claim that Brett owns the mailbox.
+steps:
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:emailing", "ex:mailbox"]
+    types: [["ex:mailbox", "cco:ont00000906"]]
+  - use: PR05
+    form: "cco:ont00001813"
+    values: ["ex:brett", "ex:mailbox"]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:mailAddress", "ex:mailbox"]
+    types: [["ex:mailAddress", "cco:ont00002070"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:mailAddress", "ex:addressCard"]
+    types: [["ex:addressCard", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:addressCard", "\"brett@example.org\""]

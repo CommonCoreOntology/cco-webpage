@@ -1,10 +1,16 @@
 title: Number and unit
-version: 0.2.0
-requires: [M2]
-terms:
-  m:reportsParameter: ["reports parameter", "Example", "relation"]
-triples: |
-  ex:report m:reportsParameter "unit-cell length a" .
-  ex:report a m:DecimalValueReport .
-  ex:report m:reportedDecimal 2.80 .
-  ex:report m:reportedIn cco:ont00001478 .
+version: 3.0.0-draft
+requires:
+- M2
+note: The report gives a synthetic value of 2.80 Å for the distance between (200) lattice planes. The
+  unit comes from CCO. The parameter, number and unit links are local examples.
+proposal:
+- Measurement proposal
+steps:
+  - use: ME06
+    form: "m:reportsParameter"
+    values: ["ex:report", "\"Interplanar distance (200)\""]
+    types: [["ex:report", "m:DecimalValueReport"]]
+  - use: ME05
+    form: "m:reportedDecimal + m:reportedIn"
+    values: ["ex:report", "2.80", "cco:ont00001478"]

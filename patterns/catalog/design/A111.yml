@@ -1,0 +1,29 @@
+title: Submerged range and economical speed requirements
+version: 3.0.0-draft
+requires: []
+note: The range clause specifies 120 miles during submerged operation. This example assumes statute
+  miles. The separate figure of 34 knots is not identified as the economical speed.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:subPerformance", "ex:subRangeClause"]
+    types: [["ex:subPerformance", "cco:ont00000127"], ["ex:subRangeClause", "cco:ont00000127"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:subPerformance", "ex:subSpeedClause"]
+    types: [["ex:subSpeedClause", "cco:ont00000127"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:subPerformance", "ex:subPostureClause"]
+    types: [["ex:subPostureClause", "cco:ont00000965"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:subRangeClause", "ex:subConditionText"]
+    types: [["ex:subConditionText", "cco:ont00000853"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:subRangeClause", "ex:subRangeField"]
+    types: [["ex:subRangeField", "cco:ont00000253"]]
+  - use: ME03
+    form: "bfo:0000101 + ex:writtenDecimal"
+    values: ["ex:subRangeField", "cco:ont00001433", "120.0"]

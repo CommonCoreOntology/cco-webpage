@@ -4,7 +4,7 @@ Source for [the CCO website](https://commoncoreontology.github.io/cco-webpage/).
 
 ## Fieldwork
 
-The homepage features shipping, manufacturing and medical imaging. Visitors can swipe or scroll sideways through the photographs or select their titles by mouse or keyboard. Each label links to its term. A separate satellite example follows the module list. Explore contains the module list, patterns and project directory. The Examples menu also includes airfield imagery and satellite sensing. Featured examples are the first three in the case list. The pattern composer identifies draft examples and provisional terms separately.
+The homepage features shipping, manufacturing and medical imaging. Visitors can swipe or scroll sideways through the photographs or select their titles by mouse or keyboard. Each label links to its term. A separate satellite example follows the module list. Explore contains the module list, patterns and project directory. The Examples menu also includes airfield imagery and satellite sensing. Featured examples are the first three in the case list.
 
 The three homepage stories are listed in [module-stories.json](content/module-stories.json). Selecting a photograph or using the story menu updates the photograph, case summary, illustration and eleven links together. Direct links use `?case=maritime#modules`, `?case=manufacturing#modules` or `?case=clinical#modules`. The illustrations respond to normal scrolling and respect reduced-motion settings.
 
@@ -14,6 +14,14 @@ The [voyage](content/voyage.json), [inspection](content/inspection.json) and [sc
 Edit the cases in [field_cases.py](field_cases.py), the corresponding search descriptions in [pages.json](content/pages.json) and the image annotation layout in [scene.html](templates/scene.html). The pin coordinates use percentages of each full image. Keep the labels legible on both phone and desktop. The homepage, case pages and term browser share case identifiers.
 
 The build checks the terms used in the five guides against the local release index. Each guide separates the observations from the conclusions they support. Keep the walkthroughs readable without a code editor. Check the diagrams against the catalog in the repository. Only official releases belong in Downloads.
+
+## Design Pattern Composer
+
+The [pattern library](patterns/catalog/) contains 134 patterns built from 54 reusable [subpatterns](patterns/subpatterns.json). Open `design-patterns/#M1` and add M2 and M3 to build a measurement report. Open `design-patterns/#salt` for a guided example under **Realizables and their grounds**. The walkthrough reuses the crystal across measurement, grounding and dissolution.
+
+For generically dependent continuants (GDCs) and roles, compare specific dependence (G1), process realization (P1) and role concretization (G2). G20 shows how two arguments share a sentence. G19 shows how two inferences use that content.
+
+The term browser follows the published release. The Composer’s **Terminology** controls switch measurement and geospatial terms independently between the 3.0 draft and example vocabulary. Edit [the profile mappings](patterns/profiles.json) when proposed terms change. Check both choices in the graph, shared link and SVG.
 
 ## Preview and test
 
@@ -30,8 +38,10 @@ python scripts/check_site.py
 node --check assets/site.js
 node --check assets/fieldwork.js
 node --check assets/explorer.js
-node --check patterns/app/composer.js
-node --check patterns/app/ui.js
+for script in patterns/app/*.js
+do
+  node --check "$script" || exit 1
+done
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
@@ -39,13 +49,13 @@ Open [the local site](http://127.0.0.1:8000/). The root and the GitHub Pages pro
 
 ### Export the self-contained preview
 
-After the build, run `python scripts/export_preview.py CCO-Fieldwork.html` to create the local review copy. Open the HTML file directly in a browser. The page selector, Back and Phone view controls are exclusive to this copy. External sources and release downloads require a network connection. All five examples and the draft patterns are embedded. The source for these review controls is under `scripts/preview/`. Only the ordinary website in `dist/` is packaged for Pages.
+After the build, run `python scripts/export_preview.py CCO-Fieldwork.html` to create the local review copy. Open the HTML file directly in a browser. The page selector, Back and Phone view controls are exclusive to this copy. External sources and release downloads require a network connection. The five worked examples and the Composer are embedded. The source for these review controls is under `scripts/preview/`. Only the ordinary website in `dist/` is packaged for Pages.
 
 ## Where to make a change
 
 | Task | Source | Review |
 |---|---|---|
-| Add a pattern using the GitHub editor | [Pattern contributor guide](patterns/README.md), `patterns/catalog/` | Check a graph by itself, with its dependencies and joined to another pattern. Confirm the labels, direction of each relation and saved diagram. |
+| Add or revise a pattern | [Pattern contributor guide](patterns/README.md), `patterns/catalog/` | Verify the graph alone and in a composition. Remove one pattern and confirm shared entities and required steps survive. Test undo, redo, link restoration and SVG export. |
 | Update downloads and reference documents | `content/releases.json` | Keep the newest published tag first. Its first file is the merged ontology. Keep document keys stable and verify checksums. |
 | Refresh term definitions, classifications or synonyms | [Vocabulary rebuild guide](docs/vocabulary.md) | Regenerate against a release tag. Keep old identifiers and aliases resolvable. Check removals and changed module assignments. |
 | Update a project or add evidence | `content/extensions.json`, `content/extension-groups.json` and `content/users.json` | Use a stable `key` for links. Include a primary source, the observed relationship and its limits. |

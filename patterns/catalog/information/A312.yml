@@ -1,0 +1,57 @@
+title: Three identifiers for one task plan
+version: 3.0.0-draft
+requires: []
+note: Assume posting creates the plan. The title names it. The scheme for AS-90-B3 encodes metadata,
+  while g092-tw345-3001 is assigned arbitrarily. A string’s appearance alone cannot establish its assignment
+  rule.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+steps:
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:taskTom", "ex:taskPost"]
+    types: [["ex:taskTom", "cco:ont00001262"], ["ex:taskPost", "cco:ont00000005"]]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:taskPost", "ex:taskSensorPlan"]
+    types: [["ex:taskSensorPlan", "cco:ont00000974"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:taskSensorPlan", "ex:taskSensorGoal"]
+    types: [["ex:taskSensorGoal", "cco:ont00000476"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:taskSensorName", "ex:taskSensorPlan"]
+    types: [["ex:taskSensorName", "cco:ont00000003"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:taskSensorName", "ex:taskSensorNameCard"]
+    types: [["ex:taskSensorNameCard", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:taskSensorNameCard", "\"Develop Sensor Analyst App\""]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:taskSensorCode", "ex:taskSensorPlan"]
+    types: [["ex:taskSensorCode", "cco:ont00000077"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:taskSensorCode", "ex:taskSensorCodeCard"]
+    types: [["ex:taskSensorCodeCard", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:taskSensorCodeCard", "\"AS-90-B3\""]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:taskSensorArbitrary", "ex:taskSensorPlan"]
+    types: [["ex:taskSensorArbitrary", "cco:ont00000923"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:taskSensorArbitrary", "ex:taskSensorArbitraryCard"]
+    types: [["ex:taskSensorArbitraryCard", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:taskSensorArbitraryCard", "\"g092-tw345-3001\""]

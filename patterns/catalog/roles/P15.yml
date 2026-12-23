@@ -1,0 +1,21 @@
+title: A multi-year tenure in office
+version: 3.0.0-draft
+requires: []
+note: The officeholder bears the same unchanged role throughout a term of at least one year. The interval
+  covers the whole stasis. A subsequent appointment may involve a different role.
+steps:
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:officeHolder", "ex:officeRole"]
+    types: [["ex:officeHolder", "cco:ont00001262"], ["ex:officeRole", "bfo:0000023"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:officeHolder", "ex:tenure"]
+    types: [["ex:tenure", "cco:ont00000824"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:officeRole", "ex:tenure"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:tenure", "ex:termTime"]
+    types: [["ex:termTime", "cco:ont00001206"]]

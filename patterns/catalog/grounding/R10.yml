@@ -1,0 +1,35 @@
+title: One marriage bond and two roles
+version: 3.0.0-draft
+requires: []
+note: Treat the marriage bond as a shared relational quality that helps ground both spouses’ roles.
+  Follow the arrow from Alex’s role to the bond, then the inverse relation from the bond to Sam’s role.
+proposal:
+- Grounding proposal
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grAlexRole", "ex:grAlex"]
+    types: [["ex:grAlex", "cco:ont00001262"], ["ex:grAlexRole", "cco:ont00000599"]]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grSamRole", "ex:grSam"]
+    types: [["ex:grSam", "cco:ont00001262"], ["ex:grSamRole", "cco:ont00000599"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grBond", "ex:grAlex"]
+    types: [["ex:grBond", "bfo:0000145"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grBond", "ex:grSam"]
+  - use: BE05
+    form: "cco:ont00002085"
+    values: ["ex:grAlexRole", "ex:grBond"]
+  - use: BE05
+    form: "cco:ont00002086"
+    values: ["ex:grBond", "ex:grSamRole"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grAlex", "ex:grSam"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grAlexRole", "ex:grSamRole"]

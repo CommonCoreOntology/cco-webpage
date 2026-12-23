@@ -1,37 +1,42 @@
 # Contributing a CCO design pattern
 
-Each pattern is a small YAML file. GitHub assembles the catalog, checks the input and builds the composer. Its public location is `design-patterns/` relative to the CCO homepage. The site displays each pattern as a diagram and a table of labeled relationships. Only the diagram is available to save as an SVG image. The build checks each pattern’s source data before rendering it.
+Each pattern is a small YAML file. GitHub assembles the catalog, checks the input and builds the composer. Its public location is `design-patterns/` relative to the CCO homepage. The site displays each pattern as a diagram and a table of labeled relationships. Save a diagram as an SVG or use Share to save a working HTML copy. The build checks each pattern’s source data before rendering it.
 
 ## Add or edit a pattern from GitHub
 
 1. Open [the catalog](https://github.com/CommonCoreOntology/cco-webpage/tree/main/patterns/catalog). Choose a folder from the table below. Use the pencil to edit an entry or **Add file → Create new file**. If you lack write access, propose the change from a fork.
-2. For a new pattern, copy [the example](example.yml) and use a new filename such as `M5.yml`. The filename provides the stable ID, and the folder determines the type. Leave existing IDs intact so links continue to work. For revisions, update the version. Use a short title and optional search tags.
+2. For a new pattern, copy [the example](example.yml) and use a new filename such as `M100.yml`. The filename provides the stable ID, and the folder determines the type. Leave existing IDs intact so links continue to work. For revisions, update the version. Use a short title and optional search tags.
 3. Write one triple per line in `triples`. End each with a space and a period. Reuse identifiers deliberately. Reference required patterns by ID and include only additional triples. Define any new terms in the same file. See [settings](settings.yml) for shared vocabulary and prefixes.
 4. Choose **Commit changes** and propose the change on a new branch. Open a pull request. Include the modeling purpose, intended joins, the CCO release or commit you used, and an inference a reviewer should check.
 5. In the pull request's **Checks** area, open the workflow run. Download the `website-preview` artifact, unzip it and open `design-patterns/index.html` in a browser. Check the pattern alone and in combination. The artifact is available for 14 days after a successful build. An outside contributor's workflow may need a maintainer to authorize its first run.
 6. Ask a CCO reviewer to confirm the modeling. A merge to `main` triggers the site build. Confirm the published URL and the contributor's expected graph. To reverse a content change, revert its pull request and review the regenerated preview.
 
-| Folder | Type | Default |
+| Folder | Type | Start |
 |---|---|---|
-| `catalog/measurement` | Measurement | M1 |
-| `catalog/space` | Geospatial | S1 |
-| `catalog/information` | Information & roles | P1 |
-| `catalog/grounding` | Dispositions and their grounds | R1 |
+| `measurement` | Measurement | M1 |
+| `space` | Geospatial | S1 |
+| `time` | Events and time | S5 |
+| `grounding` | Realizables and their grounds | Salt crystal, R1 |
+| `gdc` | GDCs and roles | G1 |
+| `information` | Information and carriers | P2 |
+| `roles` | Roles and participation | P7 |
+| `design` | Design and specification | P11 |
+| `modal` | Modal alternatives | U1 |
+| `operations` | Operations | A102 |
 
-## An example contribution
+## Sequential composition
 
-Copy `example.yml` into `catalog/measurement/M5.yml`. It contributes a second result for the same lattice structure by importing M1, reusing `ex:structure` and introducing `ex:secondResult`. You should see two results, one lattice structure and one crystal. The assertions alone do not establish that separate measurement processes occurred. This demonstration file is outside the catalog until you intentionally submit it.
-
-- Use prefixed names, `a` for type, decimals or integers, true/false, or a double-quoted string with an optional language or XSD datatype. The accepted syntax is a small, line-oriented subset of Turtle. Avoid blank nodes, lists, multiline strings, abbreviations for repeated subjects and inline comments.
-- Each entry under `terms` is a three-item array of label, vocabulary and kind. Kinds are `class`, `instance` and `relation`. Use `Example` for proposed terms or illustrative individuals. Reserve `CCO` and `BFO` for verified identifiers in those vocabularies. Check all additions against the intended version. Record the release behind the vocabulary in the source field in `settings.yml`.
-- Use `requires: []` for an independent example. Shared identifiers join automatically. Equal labels alone never merge nodes. Shared metadata must agree wherever a term is defined. Move reusable term declarations into `settings.yml` if several patterns rely on them.
-- To add a new type, add its title, description, ID and default pattern under `families` in `settings.yml` and give it a matching catalog folder. To add an external namespace, review its prefix and source once in settings. New layouts or interactions are developer work.
+- A pattern contains local `steps` and optional `requires`. The compiler derives the expanded sequence, reverse links and reuse counts. Keep the ID and the order of existing steps stable. The saved address of a partial composition can contain `M1.2`.
+- For an ordinary property with a single matching form, the one-file `triples` format above is sufficient. Otherwise follow [M1](catalog/measurement/M1.yml) and supply `steps`. Each step selects a `use` code and an exact `form` from [subpatterns.json](subpatterns.json), lists ordered `values` and optionally pairs each individual with its class in `types`. Pick one format per file.
+- [U1](catalog/modal/U1.yml) shows how a description constrains an anonymous class. Its join keys group conjuncts. They do not identify a person or any other individual. [G20](catalog/gdc/G20.yml) shares one sentence with the two inferences in G19.
+- [salt.json](salt.json) holds the guided salt exercise. Its steps reuse the same forms. [profiles.json](profiles.json) independently projects measurement and geospatial terminology. Set the local terms in `settings.yml` first. Preserve old identifiers so saved compositions continue to load.
+- Use `python -m unittest discover -s patterns` to run the catalog and engine checks with Python and Node installed. Use `python patterns/build.py` for just the editor. For a site build run `python build.py` and `python scripts/check_site.py`. The optional command `python scripts/export_preview.py CCO-Fieldwork.html --composer` opens the full offline preview on the Composer.
 
 ## Review and publishing
 
 The automated checks cover file names, duplicate fields, term declarations, triple syntax, term roles, default entries and dependency errors. Reviewers own intended meaning, domain and range, inferences, term status and consistency with the released OWL. Review changes to the workflow and renderer separately from routine content changes. The renderer and build scripts are shared. Keep one authoritative source for each pattern and snapshot it with each release.
 
-The address bar on the website records the explicit pattern IDs. To link to a combination, select the patterns and copy the URL. `design-patterns/#M3+S1` opens the measurement with number and unit plus the location record. It follows the current catalog, so retain the release commit for exact historical reproducibility.
+The website records simple selections as pattern IDs. More detailed links also preserve display settings and layout. To link to a combination, select the patterns and copy the URL. `design-patterns/#M3+S1` opens the measurement with number and unit plus the location record. It follows the current catalog, so retain the release commit for exact historical reproducibility.
 
 ## Build locally
 

@@ -1,0 +1,13 @@
+title: Birth in a city
+version: 3.0.0-draft
+requires: []
+note: Participation alone does not specify which participant was born.
+steps:
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:birthPerson", "ex:birthEvent"]
+    types: [["ex:birthPerson", "cco:ont00001262"], ["ex:birthEvent", "cco:ont00001237"]]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:birthEvent", "ex:portland"]
+    types: [["ex:portland", "cco:ont00000887"]]

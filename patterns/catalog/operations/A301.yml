@@ -1,0 +1,54 @@
+title: Aircraft readiness before and after maintenance
+version: 3.0.0-draft
+requires: []
+note: For the same mission, NMC records that the aircraft could perform none of its primary functions
+  and FMC that it could perform all of them. This example assumes independent evidence that maintenance
+  restored readiness.
+steps:
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:opModel", "ex:opJet"]
+    types: [["ex:opJet", "cco:ont00001043"], ["ex:opModel", "cco:ont00001045"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:opJet", "ex:opNmc"]
+    types: [["ex:opNmc", "cco:ont00000557"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:opJet", "ex:opService"]
+    types: [["ex:opService", "cco:ont00000950"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:opJet", "ex:opFmc"]
+    types: [["ex:opFmc", "cco:ont00000622"]]
+  - use: TM03
+    form: "bfo:0000063"
+    values: ["ex:opNmc", "ex:opService"]
+  - use: TM03
+    form: "bfo:0000063"
+    values: ["ex:opService", "ex:opFmc"]
+  - use: PR08
+    form: "cco:ont00001803"
+    values: ["ex:opService", "ex:opFmc"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:opNmcStatus", "ex:opNmc"]
+    types: [["ex:opNmcStatus", "cco:ont00000853"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:opFmcStatus", "ex:opFmc"]
+    types: [["ex:opFmcStatus", "cco:ont00000853"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ex:opNmcRecord", "ex:opNmcStatus"]
+    types: [["ex:opNmcRecord", "cco:ont00000253"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ex:opFmcRecord", "ex:opFmcStatus"]
+    types: [["ex:opFmcRecord", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:opNmcRecord", "\"NMC\""]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:opFmcRecord", "\"FMC\""]

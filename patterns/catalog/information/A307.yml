@@ -1,0 +1,53 @@
+title: Writing a prescription during a visit
+version: 3.0.0-draft
+requires: []
+note: On 16 October Smith writes a prescription for Bill. The paper copy carries the prescription, and
+  Bill uses that copy. The visit alone gives no evidence that Bill underwent the prescribed procedure.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+steps:
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:rxEncounter1", "ex:rxVisitSpan1"]
+    types: [["ex:rxEncounter1", "bfo:0000015"], ["ex:rxVisitSpan1", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:rxVisitSpan1", "ex:rxOct"]
+    types: [["ex:rxOct", "cco:ont00000921"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:rxEncounter1", "ex:rxPrescribe"]
+    types: [["ex:rxPrescribe", "cco:ont00000005"]]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:rxEncounter1", "ex:rxSmith"]
+    types: [["ex:rxSmith", "cco:ont00001262"]]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:rxEncounter1", "ex:rxBill"]
+    types: [["ex:rxBill", "cco:ont00001262"]]
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:rxSmith", "ex:rxPhysicianRole"]
+    types: [["ex:rxPhysicianRole", "bfo:0000023"]]
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:rxBill", "ex:rxPatientRole"]
+    types: [["ex:rxPatientRole", "bfo:0000023"]]
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:rxSmith", "ex:rxPrescribe"]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:rxPrescribe", "ex:rxOrder"]
+    types: [["ex:rxOrder", "cco:ont00000965"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ex:rxFirst", "ex:rxOrder"]
+    types: [["ex:rxFirst", "cco:ont00000253"]]
+  - use: PR05
+    form: "cco:ont00001813"
+    values: ["ex:rxBill", "ex:rxFirst"]

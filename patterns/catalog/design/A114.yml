@@ -1,0 +1,27 @@
+title: A ship’s propulsion system and its two listed motors
+version: 3.0.0-draft
+requires:
+- P13
+note: Assume a ship called Queen Mary 2 with the installation shown. The model includes the parts list,
+  and the propulsion system contains the motor aggregate. This example makes no verified inventory claim
+  about the vessel.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:linerModel", "ex:partList"]
+    types: [["ex:linerModel", "cco:ont00001045"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:linerModel", "ex:linerSystem"]
+    types: [["ex:linerSystem", "cco:ont00000096"]]
+  - use: WH01
+    form: "bfo:0000176"
+    values: ["ex:motors", "ex:linerSystem"]
+  - use: WH01
+    form: "bfo:0000176"
+    values: ["ex:linerSystem", "ex:linerCraft"]
+    types: [["ex:linerCraft", "cco:ont00000440"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:linerName", "ex:linerCraft"]
+    types: [["ex:linerName", "cco:ont00000003"]]

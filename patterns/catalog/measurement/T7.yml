@@ -1,0 +1,20 @@
+title: Two physical copies of a report
+version: 3.0.0-draft
+requires:
+- M3
+note: Two distinct sheets carry the original report. Copying it adds a bearer and leaves the measurement
+  result unchanged. Compare T6 for a repeated observation.
+proposal:
+- Measurement proposal
+steps:
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ex:labSheet", "ex:report"]
+    types: [["ex:labSheet", "cco:ont00000253"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ex:labCopy", "ex:report"]
+    types: [["ex:labCopy", "cco:ont00000253"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:labCopy", "ex:labSheet"]

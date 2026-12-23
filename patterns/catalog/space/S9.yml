@@ -1,0 +1,26 @@
+title: A point on a vehicle track
+version: 3.0.0-draft
+requires:
+- S8
+note: The position record gives coordinates in decimal degrees for a point on a vehicle track. The point’s
+  containment in the region occupied by the Buffalo site is assumed. Use A317 to link this track to
+  the truck’s movement.
+steps:
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:roadTrack", "ex:roadPoint"]
+    types: [["ex:roadTrack", "cco:ont00000904"], ["ex:roadPoint", "cco:ont00000122"]]
+  - use: SP03
+    form: "bfo:0000210"
+    values: ["ex:stopSite", "ex:roadExtent"]
+    types: [["ex:roadExtent", "bfo:0000028"]]
+  - use: SP04
+    form: "cco:ont00001944"
+    values: ["ex:roadPoint", "ex:roadExtent"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:roadSample1", "ex:roadPoint"]
+    types: [["ex:roadSample1", "cco:ont00000853"]]
+  - use: SP06
+    form: "cco:ont00001766 + cco:ont00001764"
+    values: ["ex:roadSample1", "42.894583", "-78.860639"]

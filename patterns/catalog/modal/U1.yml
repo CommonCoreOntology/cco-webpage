@@ -1,0 +1,40 @@
+title: Describing Superman without asserting a person
+version: 3.0.0-draft
+requires: []
+note: Any individual described would be a person with super strength and flight ability, described by
+  comic content and located in Earth. Earth names the site here. Nothing requires such a person to exist.
+tags:
+- anonymous class
+- description
+proposal:
+- ICE revision
+question: What would a person described by this text have to satisfy?
+guide: The five conditions form one anonymous class. Every described individual would meet all of them.
+  The description alone establishes neither a person nor a flight.
+steps:
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Hero", "cco:ont00001262"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:SuperStrength", "bfo:0000019"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Flight", "bfo:0000016"]
+  - use: LG03
+    form: "individual-only / cco:ont00001982"
+    values: ["ur:heroText", "ur:Hero"]
+    types: [["ur:heroText", "cco:ont00000853"]]
+  - use: LG04
+    form: "some / cco:ont00001917"
+    values: ["ur:Hero", "ur:Comic"]
+  - use: LG04
+    form: "some / bfo:0000196"
+    values: ["ur:Hero", "ur:SuperStrength"]
+  - use: LG04
+    form: "some / bfo:0000196"
+    values: ["ur:Hero", "ur:Flight"]
+  - use: LG06
+    form: "value individual / bfo:0000171"
+    values: ["ur:Hero", "ur:earth"]
+    types: [["ur:earth", "bfo:0000029"]]

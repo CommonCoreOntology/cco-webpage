@@ -1,0 +1,17 @@
+title: An event in a district and its city
+version: 3.0.0-draft
+requires:
+- A202
+note: The district is part of the city. The event is explicitly located at both sites. Its clock time
+  in A202 is expressed in Eastern Daylight Time, regardless of the local time in Baghdad.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:springCity", "ex:springDistrict"]
+    types: [["ex:springCity", "cco:ont00000887"], ["ex:springDistrict", "cco:ont00000472"]]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:springEvent", "ex:springCity"]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:springEvent", "ex:springDistrict"]

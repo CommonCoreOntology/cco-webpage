@@ -1,0 +1,935 @@
+{
+  "seed": [
+    "ex:crystal",
+    "bfo:0000040"
+  ],
+  "steps": {
+    "K1.1": {
+      "origin": "K1",
+      "code": "BE01",
+      "form": "bfo:0000197",
+      "properties": [
+        "bfo:0000197"
+      ],
+      "values": [
+        "ex:structure",
+        "ex:crystal"
+      ],
+      "types": [
+        [
+          "ex:crystal",
+          "bfo:0000040"
+        ],
+        [
+          "ex:structure",
+          "bfo:0000019"
+        ]
+      ]
+    },
+    "K2.1": {
+      "origin": "K2",
+      "code": "BE02",
+      "form": "bfo:0000197",
+      "properties": [
+        "bfo:0000197"
+      ],
+      "values": [
+        "ex:disposition",
+        "ex:crystal"
+      ],
+      "types": [
+        [
+          "ex:disposition",
+          "bfo:0000016"
+        ]
+      ]
+    },
+    "K3.1": {
+      "origin": "K3",
+      "code": "BE05",
+      "form": "cco:ont00002085",
+      "properties": [
+        "cco:ont00002085"
+      ],
+      "values": [
+        "ex:disposition",
+        "ex:structure"
+      ],
+      "types": []
+    },
+    "K4.1": {
+      "origin": "K4",
+      "code": "PR01",
+      "form": "bfo:0000057",
+      "properties": [
+        "bfo:0000057"
+      ],
+      "values": [
+        "ex:dissolving",
+        "ex:crystal"
+      ],
+      "types": [
+        [
+          "ex:dissolving",
+          "bfo:0000015"
+        ]
+      ]
+    },
+    "K4.2": {
+      "origin": "K4",
+      "code": "PR01",
+      "form": "bfo:0000057",
+      "properties": [
+        "bfo:0000057"
+      ],
+      "values": [
+        "ex:dissolving",
+        "ex:water"
+      ],
+      "types": [
+        [
+          "ex:water",
+          "bfo:0000040"
+        ]
+      ]
+    },
+    "K4.3": {
+      "origin": "K4",
+      "code": "PR03",
+      "form": "bfo:0000055",
+      "properties": [
+        "bfo:0000055"
+      ],
+      "values": [
+        "ex:dissolving",
+        "ex:disposition"
+      ],
+      "types": []
+    },
+    "K5.1": {
+      "origin": "K5",
+      "code": "BE01",
+      "form": "bfo:0000197",
+      "properties": [
+        "bfo:0000197"
+      ],
+      "values": [
+        "ex:planeDistance",
+        "ex:crystal"
+      ],
+      "types": [
+        [
+          "ex:crystal",
+          "bfo:0000040"
+        ],
+        [
+          "ex:planeDistance",
+          "bfo:0000019"
+        ]
+      ]
+    },
+    "K6.1": {
+      "origin": "K6",
+      "code": "ME01",
+      "form": "cco:ont00001983",
+      "properties": [
+        "cco:ont00001983"
+      ],
+      "values": [
+        "ex:result",
+        "ex:planeDistance"
+      ],
+      "types": [
+        [
+          "ex:result",
+          "cco:ont00001163"
+        ]
+      ]
+    },
+    "K6.2": {
+      "origin": "K6",
+      "code": "PR04",
+      "form": "cco:ont00001986",
+      "properties": [
+        "cco:ont00001986"
+      ],
+      "values": [
+        "ex:planeMeasurement",
+        "ex:result"
+      ],
+      "types": [
+        [
+          "ex:planeMeasurement",
+          "cco:ont00000345"
+        ]
+      ]
+    },
+    "K7.1": {
+      "origin": "K7",
+      "code": "ME04",
+      "form": "m:reportsValueOf",
+      "properties": [
+        "m:reportsValueOf"
+      ],
+      "values": [
+        "ex:report",
+        "ex:result"
+      ],
+      "types": [
+        [
+          "ex:report",
+          "m:MeasurementValueReport"
+        ],
+        [
+          "ex:report",
+          "m:DecimalValueReport"
+        ]
+      ]
+    },
+    "K7.2": {
+      "origin": "K7",
+      "code": "ME05",
+      "form": "m:reportedDecimal + m:reportedIn",
+      "properties": [
+        "m:reportedDecimal",
+        "m:reportedIn"
+      ],
+      "values": [
+        "ex:report",
+        "2.80",
+        "cco:ont00001478"
+      ],
+      "types": []
+    },
+    "K8.1": {
+      "origin": "K8",
+      "code": "ME04",
+      "form": "m:reportsValueOf",
+      "properties": [
+        "m:reportsValueOf"
+      ],
+      "values": [
+        "ex:converted",
+        "ex:result"
+      ],
+      "types": [
+        [
+          "ex:converted",
+          "m:MeasurementValueReport"
+        ],
+        [
+          "ex:converted",
+          "m:DecimalValueReport"
+        ]
+      ]
+    },
+    "K8.2": {
+      "origin": "K8",
+      "code": "ME05",
+      "form": "m:reportedDecimal + m:reportedIn",
+      "properties": [
+        "m:reportedDecimal",
+        "m:reportedIn"
+      ],
+      "values": [
+        "ex:converted",
+        "0.280",
+        "cco:ont00001637"
+      ],
+      "types": []
+    },
+    "K8.3": {
+      "origin": "K8",
+      "code": "LG01",
+      "form": "owl:differentFrom",
+      "properties": [
+        "owl:differentFrom"
+      ],
+      "values": [
+        "ex:converted",
+        "ex:report"
+      ],
+      "types": []
+    },
+    "K9.1": {
+      "origin": "K9",
+      "code": "ME01",
+      "form": "cco:ont00001983",
+      "properties": [
+        "cco:ont00001983"
+      ],
+      "values": [
+        "ex:saltRepeat",
+        "ex:planeDistance"
+      ],
+      "types": [
+        [
+          "ex:saltRepeat",
+          "cco:ont00001163"
+        ]
+      ]
+    },
+    "K9.2": {
+      "origin": "K9",
+      "code": "PR04",
+      "form": "cco:ont00001986",
+      "properties": [
+        "cco:ont00001986"
+      ],
+      "values": [
+        "ex:repeatMeasurement",
+        "ex:saltRepeat"
+      ],
+      "types": [
+        [
+          "ex:repeatMeasurement",
+          "cco:ont00000345"
+        ]
+      ]
+    },
+    "K9.3": {
+      "origin": "K9",
+      "code": "LG01",
+      "form": "owl:differentFrom",
+      "properties": [
+        "owl:differentFrom"
+      ],
+      "values": [
+        "ex:saltRepeat",
+        "ex:result"
+      ],
+      "types": []
+    },
+    "K9.4": {
+      "origin": "K9",
+      "code": "ME04",
+      "form": "m:reportsValueOf",
+      "properties": [
+        "m:reportsValueOf"
+      ],
+      "values": [
+        "ex:repeatReport",
+        "ex:saltRepeat"
+      ],
+      "types": [
+        [
+          "ex:repeatReport",
+          "m:MeasurementValueReport"
+        ],
+        [
+          "ex:repeatReport",
+          "m:DecimalValueReport"
+        ]
+      ]
+    },
+    "K9.5": {
+      "origin": "K9",
+      "code": "ME05",
+      "form": "m:reportedDecimal + m:reportedIn",
+      "properties": [
+        "m:reportedDecimal",
+        "m:reportedIn"
+      ],
+      "values": [
+        "ex:repeatReport",
+        "2.80",
+        "cco:ont00001478"
+      ],
+      "types": []
+    },
+    "K9.6": {
+      "origin": "K9",
+      "code": "LG01",
+      "form": "owl:differentFrom",
+      "properties": [
+        "owl:differentFrom"
+      ],
+      "values": [
+        "ex:repeatReport",
+        "ex:report"
+      ],
+      "types": []
+    },
+    "K9.7": {
+      "origin": "K9",
+      "code": "LG01",
+      "form": "owl:differentFrom",
+      "properties": [
+        "owl:differentFrom"
+      ],
+      "values": [
+        "ex:planeMeasurement",
+        "ex:repeatMeasurement"
+      ],
+      "types": []
+    },
+    "K10.1": {
+      "origin": "K10",
+      "code": "IN02",
+      "form": "bfo:0000101",
+      "properties": [
+        "bfo:0000101"
+      ],
+      "values": [
+        "ex:labSheet",
+        "ex:report"
+      ],
+      "types": [
+        [
+          "ex:labSheet",
+          "cco:ont00000253"
+        ]
+      ]
+    },
+    "K11.1": {
+      "origin": "K11",
+      "code": "IN02",
+      "form": "bfo:0000101",
+      "properties": [
+        "bfo:0000101"
+      ],
+      "values": [
+        "ex:labCopy",
+        "ex:report"
+      ],
+      "types": [
+        [
+          "ex:labCopy",
+          "cco:ont00000253"
+        ]
+      ]
+    },
+    "K11.2": {
+      "origin": "K11",
+      "code": "LG01",
+      "form": "owl:differentFrom",
+      "properties": [
+        "owl:differentFrom"
+      ],
+      "values": [
+        "ex:labCopy",
+        "ex:labSheet"
+      ],
+      "types": []
+    },
+    "K12.1": {
+      "origin": "K12",
+      "code": "WH03",
+      "form": "bfo:0000132",
+      "properties": [
+        "bfo:0000132"
+      ],
+      "values": [
+        "ex:profile",
+        "ex:dissolving"
+      ],
+      "types": [
+        [
+          "ex:profile",
+          "bfo:0000144"
+        ]
+      ]
+    },
+    "K12.2": {
+      "origin": "K12",
+      "code": "TM01",
+      "form": "bfo:0000199",
+      "properties": [
+        "bfo:0000199"
+      ],
+      "values": [
+        "ex:dissolving",
+        "ex:interval"
+      ],
+      "types": [
+        [
+          "ex:interval",
+          "bfo:0000202"
+        ]
+      ]
+    },
+    "K13.1": {
+      "origin": "K13",
+      "code": "ME01",
+      "form": "cco:ont00001983",
+      "properties": [
+        "cco:ont00001983"
+      ],
+      "values": [
+        "ex:saltRateResult",
+        "ex:profile"
+      ],
+      "types": [
+        [
+          "ex:saltRateResult",
+          "cco:ont00001163"
+        ]
+      ]
+    },
+    "K13.2": {
+      "origin": "K13",
+      "code": "ME08",
+      "form": "ex:referenceTime",
+      "properties": [
+        "ex:referenceTime"
+      ],
+      "values": [
+        "ex:saltRateResult",
+        "ex:interval"
+      ],
+      "types": []
+    },
+    "K13.3": {
+      "origin": "K13",
+      "code": "ME04",
+      "form": "m:reportsValueOf",
+      "properties": [
+        "m:reportsValueOf"
+      ],
+      "values": [
+        "ex:saltRateReport",
+        "ex:saltRateResult"
+      ],
+      "types": [
+        [
+          "ex:saltRateReport",
+          "m:MeasurementValueReport"
+        ],
+        [
+          "ex:saltRateReport",
+          "m:DecimalValueReport"
+        ]
+      ]
+    },
+    "K13.4": {
+      "origin": "K13",
+      "code": "ME05",
+      "form": "m:reportedDecimal + m:reportedIn",
+      "properties": [
+        "m:reportedDecimal",
+        "m:reportedIn"
+      ],
+      "values": [
+        "ex:saltRateReport",
+        "0.05844",
+        "cco:ont00001651"
+      ],
+      "types": []
+    },
+    "K14.1": {
+      "origin": "K14",
+      "code": "ME01",
+      "form": "cco:ont00001811",
+      "properties": [
+        "cco:ont00001811"
+      ],
+      "values": [
+        "ex:saltGrade",
+        "ex:disposition"
+      ],
+      "types": [
+        [
+          "ex:saltGrade",
+          "cco:ont00001163"
+        ]
+      ]
+    },
+    "K14.2": {
+      "origin": "K14",
+      "code": "ME04",
+      "form": "m:reportsValueOf",
+      "properties": [
+        "m:reportsValueOf"
+      ],
+      "values": [
+        "ex:saltGradeReport",
+        "ex:saltGrade"
+      ],
+      "types": [
+        [
+          "ex:saltGradeReport",
+          "m:MeasurementValueReport"
+        ]
+      ]
+    },
+    "K14.3": {
+      "origin": "K14",
+      "code": "ME07",
+      "form": "ex:gradeCode",
+      "properties": [
+        "ex:gradeCode"
+      ],
+      "values": [
+        "ex:saltGradeReport",
+        "\"II\""
+      ],
+      "types": []
+    },
+    "K15.1": {
+      "origin": "K15",
+      "code": "SP09",
+      "form": "g:specifiesLocationOf",
+      "properties": [
+        "g:specifiesLocationOf"
+      ],
+      "values": [
+        "ex:location",
+        "ex:crystal"
+      ],
+      "types": [
+        [
+          "ex:crystal",
+          "bfo:0000040"
+        ],
+        [
+          "ex:location",
+          "cco:ont00000958"
+        ]
+      ]
+    },
+    "K16.1": {
+      "origin": "K16",
+      "code": "SP10",
+      "form": "g:usesSpatialReferenceSystem",
+      "properties": [
+        "g:usesSpatialReferenceSystem"
+      ],
+      "values": [
+        "ex:location",
+        "ex:system"
+      ],
+      "types": [
+        [
+          "ex:system",
+          "cco:ont00000275"
+        ]
+      ]
+    },
+    "K17.1": {
+      "origin": "K17",
+      "code": "ME09",
+      "form": "bridge:unitCode",
+      "properties": [
+        "bridge:unitCode"
+      ],
+      "values": [
+        "cco:ont00001478",
+        "unit:ANGSTROM"
+      ],
+      "types": []
+    },
+    "K18.1": {
+      "origin": "K18",
+      "code": "ME01",
+      "form": "cco:ont00001983",
+      "properties": [
+        "cco:ont00001983"
+      ],
+      "values": [
+        "ex:saltDurationResult",
+        "ex:dissolving"
+      ],
+      "types": [
+        [
+          "ex:saltDurationResult",
+          "cco:ont00001163"
+        ]
+      ]
+    },
+    "K18.2": {
+      "origin": "K18",
+      "code": "ME08",
+      "form": "ex:referenceTime",
+      "properties": [
+        "ex:referenceTime"
+      ],
+      "values": [
+        "ex:saltDurationResult",
+        "ex:interval"
+      ],
+      "types": []
+    },
+    "K18.3": {
+      "origin": "K18",
+      "code": "ME04",
+      "form": "m:reportsValueOf",
+      "properties": [
+        "m:reportsValueOf"
+      ],
+      "values": [
+        "ex:saltDurationReport",
+        "ex:saltDurationResult"
+      ],
+      "types": [
+        [
+          "ex:saltDurationReport",
+          "m:MeasurementValueReport"
+        ],
+        [
+          "ex:saltDurationReport",
+          "m:DecimalValueReport"
+        ]
+      ]
+    },
+    "K18.4": {
+      "origin": "K18",
+      "code": "ME05",
+      "form": "m:reportedDecimal + m:reportedIn",
+      "properties": [
+        "m:reportedDecimal",
+        "m:reportedIn"
+      ],
+      "values": [
+        "ex:saltDurationReport",
+        "30.0",
+        "cco:ont00001536"
+      ],
+      "types": []
+    }
+  },
+  "actions": {
+    "K1": {
+      "id": "K1",
+      "title": "Lattice structure",
+      "short": "Identify a quality of the crystal.",
+      "note": "The crystal bears a particular lattice structure. Several different features of that structure can be measured.",
+      "requires": [],
+      "local": [
+        "K1.1"
+      ]
+    },
+    "K2": {
+      "id": "K2",
+      "title": "Solubility",
+      "short": "Identify what the crystal can do.",
+      "note": "Solubility is a disposition of this crystal. Asserting it does not say that the crystal ever dissolves.",
+      "requires": [],
+      "local": [
+        "K2.1"
+      ]
+    },
+    "K3": {
+      "id": "K3",
+      "title": "Qualitative ground",
+      "short": "Connect solubility to lattice structure.",
+      "note": "The lattice structure helps ground solubility. Both inhere in the same crystal. The grounding relation is under review.",
+      "requires": [
+        "K1",
+        "K2"
+      ],
+      "local": [
+        "K3.1"
+      ]
+    },
+    "K4": {
+      "id": "K4",
+      "title": "Dissolving in water",
+      "short": "Realize the disposition in a process.",
+      "note": "In this trial the crystal partially dissolves. The process realizes the disposition and has both water and the crystal as participants.",
+      "requires": [
+        "K2"
+      ],
+      "local": [
+        "K4.1",
+        "K4.2",
+        "K4.3"
+      ]
+    },
+    "K5": {
+      "id": "K5",
+      "title": "Interplanar distance",
+      "short": "Choose the feature to measure.",
+      "note": "The distance between adjacent (200) planes is a particular quality of the crystal. The measurement concerns that distance. The broader lattice structure remains the ground of solubility.",
+      "requires": [],
+      "local": [
+        "K5.1"
+      ]
+    },
+    "K6": {
+      "id": "K6",
+      "title": "Measurement result",
+      "short": "Measure the (200) plane spacing.",
+      "note": "A measuring act before immersion produces one measurement result about the interplanar distance. The result is information content.",
+      "requires": [
+        "K5"
+      ],
+      "local": [
+        "K6.1",
+        "K6.2"
+      ]
+    },
+    "K7": {
+      "id": "K7",
+      "title": "Report 2.80 Å",
+      "short": "Express the result in ångströms.",
+      "note": "The laboratory expresses the result with a numerical value and a unit on one report. The value is illustrative.",
+      "requires": [
+        "K6"
+      ],
+      "local": [
+        "K7.1",
+        "K7.2"
+      ]
+    },
+    "K8": {
+      "id": "K8",
+      "title": "Report 0.280 nm",
+      "short": "Give the same result in nanometers.",
+      "note": "The two reports are explicitly distinct and report the same result. Each has its own number and unit. This conversion is supplied as example data.",
+      "requires": [
+        "K7"
+      ],
+      "local": [
+        "K8.1",
+        "K8.2",
+        "K8.3"
+      ]
+    },
+    "K9": {
+      "id": "K9",
+      "title": "Repeat the measurement",
+      "short": "Produce a second result of 2.80 Å.",
+      "note": "A second act gives a different result with its own report. The number and unit are reused. Distinctness is stated explicitly for acts, results and reports.",
+      "requires": [
+        "K7"
+      ],
+      "local": [
+        "K9.1",
+        "K9.2",
+        "K9.3",
+        "K9.4",
+        "K9.5",
+        "K9.6",
+        "K9.7"
+      ]
+    },
+    "K10": {
+      "id": "K10",
+      "title": "Record the report",
+      "short": "Put the information on a lab sheet.",
+      "note": "The sheet is a physical carrier of the report. The report is about the result, which concerns the measured feature.",
+      "requires": [
+        "K7"
+      ],
+      "local": [
+        "K10.1"
+      ]
+    },
+    "K11": {
+      "id": "K11",
+      "title": "Copy the lab sheet",
+      "short": "Keep the same report on two sheets.",
+      "note": "A photocopy changes the carrier. Here the same report is on two distinct sheets.",
+      "requires": [
+        "K10"
+      ],
+      "local": [
+        "K11.1",
+        "K11.2"
+      ]
+    },
+    "K12": {
+      "id": "K12",
+      "title": "Dissolution rate profile",
+      "short": "Add a profile and time interval.",
+      "note": "The rate profile is part of the dissolving process. Its interval sets the time for the observation.",
+      "requires": [
+        "K4"
+      ],
+      "local": [
+        "K12.1",
+        "K12.2"
+      ]
+    },
+    "K13": {
+      "id": "K13",
+      "title": "Measure dissolution rate",
+      "short": "Report 0.05844 g/s over the interval.",
+      "note": "The reported mean rate concerns a process profile. This example assumes the proposed extension of ratio measurement to such profiles.",
+      "requires": [
+        "K12"
+      ],
+      "local": [
+        "K13.1",
+        "K13.2",
+        "K13.3",
+        "K13.4"
+      ]
+    },
+    "K14": {
+      "id": "K14",
+      "title": "Grade solubility",
+      "short": "Give the disposition an ordinal grade.",
+      "note": "In this example a protocol assigns grade II to solubility. The grade supplies neither a numerical rate nor a unit.",
+      "requires": [
+        "K2"
+      ],
+      "local": [
+        "K14.1",
+        "K14.2",
+        "K14.3"
+      ]
+    },
+    "K15": {
+      "id": "K15",
+      "title": "Location record",
+      "short": "Describe the location of the crystal.",
+      "note": "A record specifies where the crystal is located. The link alone supplies no actual position.",
+      "requires": [],
+      "local": [
+        "K15.1"
+      ]
+    },
+    "K16": {
+      "id": "K16",
+      "title": "Spatial reference system",
+      "short": "Interpret the location record.",
+      "note": "The reference system determines how to interpret the record. Use of the system alone does not establish that the record is about that system.",
+      "requires": [
+        "K15"
+      ],
+      "local": [
+        "K16.1"
+      ]
+    },
+    "K17": {
+      "id": "K17",
+      "title": "QUDT unit lookup",
+      "short": "Look up the ångström in QUDT.",
+      "note": "The example lookup supplies no identity or automatic conversion rule.",
+      "requires": [
+        "K7"
+      ],
+      "local": [
+        "K17.1"
+      ]
+    },
+    "K18": {
+      "id": "K18",
+      "title": "Duration of dissolving",
+      "short": "Report a duration of 30.0 seconds.",
+      "note": "An interval duration and a dissolution rate answer different questions.",
+      "requires": [
+        "K12"
+      ],
+      "local": [
+        "K18.1",
+        "K18.2",
+        "K18.3",
+        "K18.4"
+      ]
+    }
+  },
+  "labels": {
+    "ex:planeDistance": "Distance between (200) planes",
+    "ex:planeMeasurement": "Measurement act",
+    "ex:repeatMeasurement": "Repeat measurement",
+    "ex:crystal": "Salt crystal",
+    "ex:disposition": "Solubility",
+    "ex:dissolving": "Dissolving",
+    "ex:report": "Report A",
+    "ex:converted": "Report B",
+    "cco:ont00001478": "Ångström (Å)",
+    "cco:ont00001637": "Nanometer (nm)"
+  }
+}

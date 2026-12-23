@@ -1,0 +1,41 @@
+title: Recording a residential address
+version: 3.0.0-draft
+requires: []
+note: Assume Alice uses this building and records its address on an official form. Within the stated
+  city and state, the street entry identifies the building. The street text alone need not identify
+  it globally.
+steps:
+  - use: PR05
+    form: "cco:ont00001813"
+    values: ["ex:addrAlice", "ex:addrHome"]
+    types: [["ex:addrAlice", "cco:ont00001262"], ["ex:addrHome", "cco:ont00000410"]]
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:addrHome", "ex:addrCity"]
+    types: [["ex:addrCity", "cco:ont00000887"]]
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:addrCity", "ex:addrState"]
+    types: [["ex:addrState", "cco:ont00000934"]]
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:addrAlice", "ex:addrAction"]
+    types: [["ex:addrAction", "cco:ont00000438"]]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:addrAction", "ex:addrForm"]
+    types: [["ex:addrForm", "cco:ont00001298"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:addrForm", "ex:addrStreetField"]
+    types: [["ex:addrStreetField", "cco:ont00001243"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ex:addrStreetField", "ex:addrStreetId"]
+    types: [["ex:addrStreetId", "cco:ont00000292"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:addrStreetId", "ex:addrHome"]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:addrStreetField", "\"456 Oak St.\""]

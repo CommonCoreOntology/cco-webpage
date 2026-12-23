@@ -1,0 +1,18 @@
+title: A second algorithm for comparison
+version: 3.0.0-draft
+requires:
+- G6
+note: The baseline entry designates algorithm A. A comparison paragraph describes a distinct algorithm
+  B. That description alone cannot establish B as a baseline. Add G8 to compare their executions.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcProtocol", "ex:gdcComparison"]
+    types: [["ex:gdcComparison", "cco:ont00000853"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:gdcComparison", "ex:gdcOtherMethod"]
+    types: [["ex:gdcOtherMethod", "cco:ont00000653"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:algorithm", "ex:gdcOtherMethod"]

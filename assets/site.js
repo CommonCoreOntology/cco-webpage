@@ -79,6 +79,7 @@ dlg.onkeydown=e=>{
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const j=i+(e.key==='ArrowDown'?1:-1);(hits[j]||q).focus()}
 };
 document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||document.querySelector('#modal[open]'))return;
  if(e.key==='Escape'&&!dlg.open){
   const expanded=panels.find(b=>!b.nextElementSibling.hidden);
   const mobile=nav.classList.contains('active');

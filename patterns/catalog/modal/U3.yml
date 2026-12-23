@@ -1,0 +1,31 @@
+title: Unpacking the eye-laser description
+version: 3.0.0-draft
+requires: []
+note: A person fitting this description would have an eye with the ability to emit a beam. Participation
+  in an emission is a separate, stronger condition on that person. The description alone entails no
+  person or emission.
+proposal:
+- ICE revision
+steps:
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Hero", "cco:ont00001262"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:EmitterEye", "cco:ont00000500"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:LaserAbility", "bfo:0000016"]
+  - use: LG03
+    form: "individual-only / cco:ont00001982"
+    values: ["ur:heroText", "ur:Hero"]
+    types: [["ur:heroText", "cco:ont00000853"]]
+  - use: LG04
+    form: "some / bfo:0000178"
+    values: ["ur:Hero", "ur:EmitterEye"]
+  - use: LG04
+    form: "some / bfo:0000056"
+    values: ["ur:Hero", "ur:BeamEmission"]
+  - use: LG04
+    form: "some / bfo:0000196"
+    values: ["ur:EmitterEye", "ur:LaserAbility"]

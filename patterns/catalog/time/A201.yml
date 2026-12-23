@@ -1,0 +1,33 @@
+title: Birth and death on different days
+version: 3.0.0-draft
+requires: []
+note: Each event occupies its own interval within a calendar day. The days are ordered explicitly. Participation
+  by the same person in both events leaves open who was born and who died.
+steps:
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:lifePerson", "ex:lifeBirth"]
+    types: [["ex:lifePerson", "cco:ont00001262"], ["ex:lifeBirth", "cco:ont00001237"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:lifePerson", "ex:lifeDeath"]
+    types: [["ex:lifeDeath", "cco:ont00000920"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:lifeBirth", "ex:lifeBirthSpan"]
+    types: [["ex:lifeBirthSpan", "bfo:0000202"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:lifeDeath", "ex:lifeDeathSpan"]
+    types: [["ex:lifeDeathSpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:lifeBirthSpan", "ex:lifeBirthDay"]
+    types: [["ex:lifeBirthDay", "cco:ont00000921"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:lifeDeathSpan", "ex:lifeDeathDay"]
+    types: [["ex:lifeDeathDay", "cco:ont00000921"]]
+  - use: TM04
+    form: "cco:ont00001940"
+    values: ["ex:lifeBirthDay", "ex:lifeDeathDay"]

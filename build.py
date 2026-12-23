@@ -5,7 +5,7 @@ from collections import Counter
 from urllib.parse import quote
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
-from patterns.build import catalog, render, ROOT
+from patterns.build import stylesheet, catalog, render, ROOT
 from scripts.sync_reviews import load_snapshot
 from scripts.bundle_pages import context as bundle_context
 
@@ -126,7 +126,8 @@ for row in bundle_data["profiles"]:
     tag={"Core":"3.0","Archive22":"2.2"}.get(key,"3.0/"+key)
     label="Release" if key=="Archive22" else ("Bundle preview" if rel["latest"]["version"]=="2.2" else "Bundle")
     searchpages.append(["downloads/#cco-"+tag,row["name"],label,row["keywords"]])
-searchpages.extend([["design-patterns/#"+b["id"],b["title"],"Pattern",b["family"]+" "+b["id"]] for b in patterns["blocks"]])
+searchpages.extend([["design-patterns/#"+b["id"],b["title"],"Pattern"," ".join([b["family"],b["id"],*b["tags"]])] for b in patterns["blocks"]])
+searchpages.append(["design-patterns/#salt","Salt crystal","Pattern","solubility lattice structure measurement grounding dissolution"])
 searchpages.extend([["extensions/#project-"+e["key"],e["name"],e["status_label"]," ".join([e.get("short",""),e["area"],e["domain"],*e.get("modules",[])])] for e in extensions])
 searchpages.extend([["classes-and-relations/?module="+quote(m[0]),m[0]+" Ontology","Module",m[2]] for m in mods])
 searchpages.extend([["extensions/#review-"+str(r["number"]),r["title"],"Candidate review",
@@ -146,16 +147,9 @@ for c in cases:
         if r[0]==c['key']+'/':
             r[3]+=' '+c['area']+' '+c['question']+' '+' '.join(index[i]['name'] for i in c['used'])
 dataset("pages",searchpages)
-# Integrate the standalone composer without giving its stylesheet control of the site shell.
-raw=render(ROOT/"app",patterns)
-composer_css=raw.split("<style>",1)[1].split("</style>")[0]
-composer_css=composer_css.replace(":root{","&{").replace("\nbody{","\n&{")
-composer_body=raw.split("<body>",1)[1].split("</body>",1)[0]
-composer_body=re.sub(r"<header>.*?</header>",'<div hidden><button id="brand"></button><span id="siteLink"></span></div>',composer_body,flags=re.S)
-composer_body=composer_body.replace("Choose a pattern type","Design patterns")
-composer_body=composer_body.replace("<main>","<div class=\"appMain\">").replace("</main>","</div>",1)
-composer_css=composer_css.replace(",main",",.appMain")
-(out/"assets/composer.css").write_text(".composer{"+composer_css+"}\n")
+# Keep the site navigation and term search independent of the editor.
+composer_body=render(ROOT/"app",patterns)
+(out/"assets/composer.css").write_text(stylesheet(ROOT/"app"),encoding="utf-8")
 env.globals.update(snapshot=snapshot,reviews=reviews,stages=stages,history=history,
                    queue=repo+"/issues?q=is%3Aissue%20is%3Aopen%20label%3Aexternal-review",
                    decisions=repo+"/issues?q=is%3Aissue%20is%3Aclosed%20label%3Aexternal-review",

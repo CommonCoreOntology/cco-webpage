@@ -1,0 +1,31 @@
+title: Vienna and Wien
+version: 3.0.0-draft
+requires: []
+note: The English name Vienna and the German name Wien designate the same city. Each page carries one
+  name, with its printed text marked for language.
+steps:
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:enName", "ex:wien"]
+    types: [["ex:wien", "cco:ont00000887"], ["ex:enName", "cco:ont00000003"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:deName", "ex:wien"]
+    types: [["ex:deName", "cco:ont00000003"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:enName", "ex:enPage"]
+    types: [["ex:enPage", "cco:ont00000253"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:deName", "ex:dePage"]
+    types: [["ex:dePage", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:enPage", "\"Vienna\"@en"]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:dePage", "\"Wien\"@de"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:enName", "ex:deName"]

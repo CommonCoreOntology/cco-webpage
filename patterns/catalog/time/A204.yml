@@ -1,0 +1,31 @@
+title: Training and the day of degree conferral
+version: 3.0.0-draft
+requires:
+- P8
+note: The graduate acquires an education and participates in the conferral. The conferral takes place
+  within graduation day. The source leaves the century unspecified. That day and the full training interval
+  are assumed to end together.
+steps:
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:grad", "ex:studyTraining"]
+    types: [["ex:studyTraining", "cco:ont00001074"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:studyUniversity", "ex:studyTraining"]
+    types: [["ex:studyUniversity", "cco:ont00000564"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:studyTraining", "ex:studySpan"]
+    types: [["ex:studySpan", "cco:ont00001206"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:conferral", "ex:studyAwardSpan"]
+    types: [["ex:studyAwardSpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:studyAwardSpan", "ex:studyAwardDay"]
+    types: [["ex:studyAwardDay", "cco:ont00000921"]]
+  - use: TM04
+    form: "cco:ont00001814"
+    values: ["ex:studyAwardDay", "ex:studySpan"]

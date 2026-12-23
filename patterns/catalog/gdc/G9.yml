@@ -1,0 +1,41 @@
+title: Assigning a code to a specimen
+version: 3.0.0-draft
+requires: []
+note: A registrar assigns a code whose encoding conveys metadata. The register identifies both the code
+  and specimen. The code itself designates the specimen. Verify when the assignment is in force.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+question: Which specimen did the registrar assign this code to?
+guide: The two register fields identify the code and specimen 17. Follow the code’s own designation
+  to verify that both routes lead to the same specimen.
+steps:
+  - use: PR02
+    form: "cco:ont00001833"
+    values: ["ex:gdcCodeAct", "ex:gdcRegistrar"]
+    types: [["ex:gdcRegistrar", "cco:ont00001262"], ["ex:gdcCodeAct", "cco:ont00001374"]]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:gdcCodeAct", "ex:gdcAssignment"]
+    types: [["ex:gdcAssignment", "cco:ont00000958"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcAssignment", "ex:gdcCodeField"]
+    types: [["ex:gdcCodeField", "cco:ont00000686"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcAssignment", "ex:gdcSpecimenField"]
+    types: [["ex:gdcSpecimenField", "cco:ont00000686"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcCodeField", "ex:gdcCode"]
+    types: [["ex:gdcCode", "cco:ont00000077"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcSpecimenField", "ex:gdcSpecimen"]
+    types: [["ex:gdcSpecimen", "bfo:0000030"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcCode", "ex:gdcSpecimen"]

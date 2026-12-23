@@ -1,0 +1,29 @@
+title: GDC and execution
+version: 3.0.0-draft
+requires: []
+note: At the observation time, one execution both realizes the operator’s role and concretizes the algorithm.
+  The operator participates. Those facts alone leave open whether this is a Planned Act.
+tags:
+- algorithm
+- role
+- operator
+- process realization
+question: Which process realizes the role and concretizes the algorithm?
+guide: Trace both arrows from the same execution. Running a different algorithm can realize the same
+  role. G8 illustrates that contrast.
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:role", "ex:operator"]
+    types: [["ex:role", "bfo:0000023"], ["ex:operator", "cco:ont00001262"]]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:execution", "ex:operator"]
+    types: [["ex:execution", "bfo:0000015"]]
+  - use: BE08
+    form: "bfo:0000059"
+    values: ["ex:execution", "ex:algorithm"]
+    types: [["ex:algorithm", "bfo:0000031"], ["ex:algorithm", "cco:ont00000653"]]
+  - use: PR03
+    form: "bfo:0000055"
+    values: ["ex:execution", "ex:role"]

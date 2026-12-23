@@ -1,0 +1,100 @@
+title: Projecting a flight track onto the ground
+version: 3.0.0-draft
+requires: []
+note: The flight and both tracks are distinct. Local relations connect three changes of position to
+  points on the aircraft track and their ground projections. Each record gives a projected point’s latitude
+  and longitude in decimal degrees. The coordinate reference system is unspecified.
+overview:
+  text: A point on the flight track projects to a ground point with a recorded latitude and longitude.
+  steps:
+  - A314.8
+  - A314.9
+  - A314.10
+steps:
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:airliner", "ex:flight"]
+    types: [["ex:flight", "bfo:0000015"], ["ex:airliner", "cco:ont00001043"]]
+  - use: SP07
+    form: "ex:movementTrack"
+    values: ["ex:flight", "ex:airTrack"]
+    types: [["ex:airTrack", "cco:ont00000904"]]
+  - use: SP08
+    form: "ex:projectsTo"
+    values: ["ex:airTrack", "ex:airProjection"]
+    types: [["ex:airProjection", "cco:ont00000188"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:flight", "ex:airChange1"]
+    types: [["ex:airChange1", "cco:ont00000855"]]
+  - use: SP07
+    form: "ex:trackSample"
+    values: ["ex:airChange1", "ex:airPoint1"]
+    types: [["ex:airPoint1", "cco:ont00000122"]]
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:airTrack", "ex:airPoint1"]
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:airProjection", "ex:airGround1"]
+    types: [["ex:airGround1", "cco:ont00000070"]]
+  - use: SP08
+    form: "ex:projectsTo"
+    values: ["ex:airPoint1", "ex:airGround1"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:groundRecord1", "ex:airGround1"]
+    types: [["ex:groundRecord1", "cco:ont00000853"]]
+  - use: SP06
+    form: "cco:ont00001766 + cco:ont00001764"
+    values: ["ex:groundRecord1", "40.022389", "-83.036694"]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:flight", "ex:airChange2"]
+    types: [["ex:airChange2", "cco:ont00000855"]]
+  - use: SP07
+    form: "ex:trackSample"
+    values: ["ex:airChange2", "ex:airPoint2"]
+    types: [["ex:airPoint2", "cco:ont00000122"]]
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:airTrack", "ex:airPoint2"]
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:airProjection", "ex:airGround2"]
+    types: [["ex:airGround2", "cco:ont00000070"]]
+  - use: SP08
+    form: "ex:projectsTo"
+    values: ["ex:airPoint2", "ex:airGround2"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:groundRecord2", "ex:airGround2"]
+    types: [["ex:groundRecord2", "cco:ont00000853"]]
+  - use: SP06
+    form: "cco:ont00001766 + cco:ont00001764"
+    values: ["ex:groundRecord2", "39.290500", "-94.690000"]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:flight", "ex:airChange3"]
+    types: [["ex:airChange3", "cco:ont00000855"]]
+  - use: SP07
+    form: "ex:trackSample"
+    values: ["ex:airChange3", "ex:airPoint3"]
+    types: [["ex:airPoint3", "cco:ont00000122"]]
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:airTrack", "ex:airPoint3"]
+  - use: SP04
+    form: "cco:ont00001855"
+    values: ["ex:airProjection", "ex:airGround3"]
+    types: [["ex:airGround3", "cco:ont00000070"]]
+  - use: SP08
+    form: "ex:projectsTo"
+    values: ["ex:airPoint3", "ex:airGround3"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:groundRecord3", "ex:airGround3"]
+    types: [["ex:groundRecord3", "cco:ont00000853"]]
+  - use: SP06
+    form: "cco:ont00001766 + cco:ont00001764"
+    values: ["ex:groundRecord3", "36.016194", "-111.910889"]
