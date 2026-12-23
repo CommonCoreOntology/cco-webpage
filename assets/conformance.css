@@ -1,0 +1,141 @@
+/* Loaded only on the conformance proposal. */
+body[data-page="conformance"] .intro p{max-width:51rem}
+body[data-page="conformance"] .reading{max-width:1220px;padding-top:clamp(2rem,3.6vw,3.75rem)}
+.cf-layout{display:grid;grid-template-columns:minmax(15rem,1fr) minmax(0,51rem);gap:clamp(2.5rem,6vw,6.5rem);align-items:start}
+.cf-contents{position:sticky;top:1.5rem;max-height:calc(100dvh - 3rem);overflow:auto;scrollbar-width:thin}
+.cf-contents details{border-top:2px solid var(--ink)}
+.cf-contents summary,.cf-status strong,.cf-article h2 span,.cf-article caption,.cf-example legend{font:400 .81rem/1.45 var(--mono);text-transform:uppercase;letter-spacing:.055em;color:var(--teal)}
+.cf-contents summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;color:var(--ink);padding:1.05rem .35rem .95rem 0}
+.cf-contents summary::-webkit-details-marker{display:none}
+.cf-contents summary::after{content:'+';font:400 1.25rem/1 var(--base)}
+.cf-contents details[open] summary::after{content:'−'}
+.cf-contents :focus-visible{outline-offset:-2px}
+.cf-contents ol{padding:0;list-style:none}
+.cf-contents a{display:flex;align-items:baseline;gap:.88rem;font-size:.925rem;line-height:1.3;letter-spacing:-.01em;text-decoration:none;color:var(--muted);padding:.55rem .5rem .55rem .75rem;border-left:3px solid transparent}
+.cf-contents a span{font:400 .8rem/1.25 var(--mono);min-width:1.12rem;color:var(--teal)}
+.cf-contents a:hover{background:var(--ice);color:var(--ink)}
+.cf-contents a[aria-current]{border-color:var(--mint);background:#fff5d9;color:var(--ink);font-weight:640}
+.cf-article{min-width:0;color:#373933;font-size:clamp(1.02rem,1.35vw,1.1rem);line-height:1.7;overflow-wrap:anywhere}
+.cf-article strong,.cf-article b,.cf-article h2,.cf-article h3{color:var(--ink)}
+.cf-article a{font-weight:550}
+.cf-status{border-left:4px solid var(--mint);padding:0 0 0 1.1rem;font-size:.985rem;line-height:1.57}
+.cf-status strong{display:block;color:var(--teal);margin-bottom:.3rem}
+.cf-article section{margin-top:2.25rem;scroll-margin-top:1rem}
+.cf-article section+section{margin-top:3.25rem;border-top:1px solid var(--line);padding-top:2.45rem}
+.cf-article h2{display:flex;align-items:baseline;gap:.8rem;font:700 clamp(2rem,2.8vw,2.55rem)/1.09 var(--head);letter-spacing:-.014em;margin-bottom:1.15rem}
+.cf-article h2 span{font-size:.97rem;letter-spacing:0}
+.cf-article h3{font-size:1.26rem;line-height:1.35;margin:1.95rem 0 .65rem}
+.cf-article p+p,.cf-article li+li{margin-top:.85rem}
+.cf-article ul,.cf-article ol{padding-left:1.4rem;margin:1rem 0}
+.cf-article li{padding-left:.3rem}
+.cf-article li::marker{color:var(--teal);font-weight:600}
+.cf-article .cf-refs{display:flex;flex-wrap:wrap;gap:.4rem 1.45rem;border-left:2px solid var(--line);margin:1.35rem 0 0;padding-left:.92rem;font-size:.88rem;line-height:1.65;color:var(--muted)}
+.cf-cite a{white-space:nowrap}
+.cf-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.45rem 0 .75rem;border-block:1px solid var(--line)}
+.cf-paths a{display:grid;gap:.2rem;padding:.9rem .8rem .9rem 1rem;text-decoration:none}
+.cf-paths a+a{border-left:1px solid var(--line)}
+.cf-paths a:hover,.cf-paths a:focus-visible{background:#fff5d9}
+.cf-paths b{font-size:1rem}
+.cf-paths b::after{content:' ↓';color:var(--teal)}
+.cf-paths span{font-size:.92rem;color:var(--muted);font-weight:450}
+.cf-note{color:var(--muted);font-size:.92rem;line-height:1.6}
+.cf-math{margin:1.14rem 0;padding:.95rem 1.3rem;background:var(--ice);color:var(--ink);font:1.16rem/1.7 'Cambria Math','STIX Two Math','DejaVu Serif',Georgia,serif;break-inside:avoid}
+.cf-math span{display:inline-block;font:400 .94rem/1.5 var(--base);color:var(--muted);margin-inline:.28rem}
+.cf-article :is(sub,sup){line-height:0}
+.cf-article table{width:100%;border-collapse:collapse;font-size:.975rem;line-height:1.49;table-layout:fixed;margin:1.4rem 0}
+.cf-article caption{text-align:left;padding-bottom:.7rem;letter-spacing:.03em}
+.cf-article :is(th,td){padding:.72rem .68rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cf-article th{font-weight:600;color:var(--ink)}
+.cf-article thead th{background:var(--ice);border-top:2px solid var(--ink);font-size:.93rem}
+.cf-article table th:first-child{width:34%}
+.cf-article .cf-index th:first-child{width:6.9rem}
+.cf-article .cf-index :is(td,th):last-child{width:4.7rem;text-align:right}
+.cf-article :is(tr,li):target{background:#fff1c9;scroll-margin-top:15vh}
+.cf-article .cf-example{margin:1.5rem 0;break-inside:avoid}
+.cf-example fieldset{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border:0;padding:0;margin:0;min-width:0}
+.cf-example legend{float:left;padding:0;margin-right:auto}
+.cf-example label{display:flex;align-items:center;gap:.4rem;cursor:pointer;min-height:44px;font-weight:550;font-size:.99rem;color:var(--ink)}
+.cf-example input{margin:0;accent-color:var(--teal);width:1.1rem;height:1.1rem;cursor:pointer}
+.cf-example table{margin:.5rem 0 0}
+.cf-example .cf-controls:not([hidden])+table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cf-article .cf-example th:first-child{width:56%}
+.cf-example :is(td,th:not(:first-child)){text-align:center}
+.cf-example tbody th{font-weight:450}
+.cf-example figcaption{font-size:.97rem;line-height:1.6;border-left:4px solid var(--mint);background:#fff7e1;padding:.9rem 1rem}
+.cf-outcomes{margin:1rem 0 1.4rem;font-size:1rem}
+.cf-outcomes>div{display:grid;grid-template-columns:8rem 1fr;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.cf-outcomes dt{font-weight:650;color:var(--ink)}
+.cf-outcomes dd{margin:0}
+.cf-article .jump{border-top:1px solid var(--line);padding-top:1.5rem;margin-top:2rem;gap:1rem 1.75rem;font-size:1rem}
+.cf-article .jump a:hover{text-decoration:underline}
+@media(max-width:940px){
+ .cf-layout{display:block;max-width:48rem;margin-inline:auto}
+ .cf-contents{position:sticky;top:0;z-index:5;background:var(--paper);max-height:76dvh;overscroll-behavior:contain;margin:0 0 1.8rem;border-bottom:1px solid var(--line)}
+ .cf-contents summary{position:sticky;top:0;background:var(--paper)}
+ .cf-article [id]{scroll-margin-top:4.25rem}
+ .cf-article :is(tr,li):target{scroll-margin-top:5rem}
+ .cf-contents ol{padding-bottom:1rem}
+ .cf-contents a{min-height:44px;align-items:center}
+}
+@media(max-width:640px){
+ body[data-page="conformance"] .reading{padding-top:1.55rem}
+ .cf-article h2{gap:.5rem;font-size:1.91rem}
+ .cf-article h2 span{font-size:.82rem}
+ .cf-article h3{font-size:1.16rem}
+ .cf-article section+section{margin-top:2.3rem;padding-top:1.8rem}
+ .cf-paths{display:block}
+ .cf-paths a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.8rem .2rem}
+ .cf-paths a+a{border-left:0;border-top:1px solid var(--line)}
+ .cf-math{padding:.82rem .85rem;font-size:1.03rem}
+ .cf-example legend{margin:.45rem 0}
+ .cf-article table,.cf-article thead th{font-size:.885rem}
+ .cf-article :is(th,td){padding:.6rem .34rem}
+ .cf-article table th:first-child{width:39%;hyphens:auto}
+ .cf-article .cf-index th:first-child{width:4.9rem}
+ .cf-article .cf-index :is(td,th):last-child{width:3.42rem}
+ .cf-example legend{width:100%}
+ .cf-example fieldset{gap:.2rem 1.4rem}
+ .cf-article .cf-example th:first-child{width:46%}
+ .cf-outcomes>div{display:block}
+ .cf-outcomes dt{margin-bottom:.2rem}
+}
+@media(max-width:400px){
+ .cf-article .cf-example thead th,.cf-article .cf-example td{font-size:.81rem;padding-inline:.1rem}
+ .cf-article .cf-example th:first-child{width:42%}
+ .cf-article .cf-example thead th:first-child{font-size:.8rem}
+}
+@media print{
+ @page{
+   size:A4;
+   margin:17mm 18mm;
+   @top-left{content:"COMMON CORE ONTOLOGIES";font:8pt DM,monospace;color:#555}
+   @top-right{content:"CONFORMANCE PROPOSAL";font:8pt DM,monospace;color:#555}
+   @bottom-left{content:"FOR DISCUSSION";font:8pt DM,monospace;color:#814100}
+   @bottom-right{content:counter(page)"  /  "counter(pages);font:8pt DM,monospace}
+ }
+ .cf-contents,.cf-article .jump,.cf-controls,.fieldwork .crumbs,.fieldwork .skip{display:none!important}
+ .cf-layout{display:block}
+ body[data-page="conformance"] .reading{padding:1rem 0 0}
+ .cf-article,.cf-article table,.cf-article thead th,.cf-math,.cf-example figcaption,.cf-outcomes,.cf-note,.cf-status{font-size:10pt;line-height:1.42}
+ .cf-article h2{font-size:18pt;margin-bottom:9pt}
+ .cf-article h3{font-size:12pt;margin-top:13pt}
+ .cf-article p+p,.cf-article li+li{margin-top:6pt}
+ .cf-article :is(h2,h3,caption){break-after:avoid}
+ .cf-article :is(tr,li,.cf-status,.cf-paths,.cf-outcomes>div){break-inside:avoid}
+ .cf-article :is(td,th){padding:5pt}
+ .cf-article table{margin:10pt 0}
+ .cf-article .cf-math{padding:7pt 10pt;margin:9pt 0}
+ .cf-article section,.cf-article section+section{padding-top:.6rem;margin-top:.9rem}
+ .cf-article .cf-refs{break-before:avoid;margin-top:9pt;font-size:8.7pt}
+ .cf-article :is(#extension,#verification,#conservativity,#profiles,#equivalence,#mappings,#common-logic,#automation,#reporting,#summary,#references){break-before:page;margin:0;padding:0;border:0}
+ body.fieldwork[data-page="conformance"] .intro,body.fieldwork[data-page="conformance"] .intro p{background:white;color:black;padding:0}
+ .cf-article a{color:inherit}
+ .cf-article #iso-2{break-before:page;margin-top:0}
+ .cf-article :is(#mappings,#serialization){font-size:9.7pt;line-height:1.31}
+ .cf-article #mappings ol{margin-block:8pt}
+ .cf-article #automation :is(td,th){padding:3.4pt 5pt;font-size:9.5pt;line-height:1.35}
+ .cf-article #automation h3{margin-top:10pt}
+ .cf-article .cf-index{font-size:9.5pt}
+ .cf-article .cf-index :is(th,td){padding:4pt}
+ .cf-article .cf-refs,.cf-article .cf-status,.cf-article .cf-example figcaption{border-left:2pt solid #ffbd21}
+}

@@ -33,21 +33,5 @@
 </div>
 <div class="actions">{{local('extensions','View directory','blocks')}}<a class="btn secondary" href="{{repo}}/discussions">Discuss an extension</a></div>
 {% else %}
-<div class="notice"><div><strong>For discussion</strong><p>This proposal describes ways to evaluate conformance. It creates no certification program, badges or application process.</p></div></div>
-<div class="prose"><h2>Make a claim someone can check</h2>
-<p>Identify the artifact, CCO release, modules, imports, vocabulary, semantics and intended use. Before comparing logical consequences, check that the theories are consistent. Publish the transformation rules and enough evidence to reproduce the comparison.</p>
-<h2>Choose the claim</h2>
-<ul>
-<li><b>Exact RDF serialization.</b> Decode the artifact using the stated base identifier for relative references, the processing rules and any JSON-LD contexts. Check that the recovered <a href="https://www.w3.org/TR/rdf11-concepts/#graph-isomorphism">RDF graph</a> or <a href="https://www.w3.org/TR/rdf11-concepts/#section-dataset-isomorphism">dataset</a> matches the source up to a one-to-one renaming of blank nodes. Record document boundaries and import resolution separately.</li>
-<li><b>Equivalent representation.</b> Translate both theories into a common language and justify how the mapping preserves meaning. Check that each theory is consistent and prove that <a href="https://www.w3.org/TR/owl2-direct-semantics/#Inference_Problems">each entails the other</a>. Check class satisfiability and annotations separately.</li>
-<li><b>Sound projection.</b> Show that the reference theory entails each claim in the output under the stated mapping. Identify what the projection omits and which questions it can answer.</li>
-<li><b>Deductively conservative extension.</b> Include the baseline theory and specify the language and vocabulary to protect. Prove that every consequence of the extension expressible in that language using only the protected vocabulary already follows from the baseline. Extending every model of the baseline and preserving selected query answers are separate claims.</li>
-</ul>
-<h2>Why check both directions?</h2>
-<p>Suppose the only constraint on classes A and B is that they are disjoint. A converter drops that axiom. The original ontology still entails the remaining declarations, but the output now allows an individual to belong to both classes. If other axioms also implied disjointness, omitting the explicit axiom alone would leave that constraint intact.</p>
-<h2>Where Common Logic fits</h2>
-<p>A translation into Common Logic can use CLIF, the Common Logic Interchange Format. Document how the translation handles each supported OWL construct and datatype. Identify any additional axioms separately. A round trip through JSON-LD can verify preservation of a particular RDF graph. Equivalence to the Common Logic theory requires its own proof.</p>
-<h2>Report the limits</h2>
-<p>Publish all imported ontologies or their exact versions, proofs, test results, counterexamples and unresolved cases. Passing a finite set of examples alone cannot establish unrestricted logical equivalence or conservativity. If a required proof times out, record that claim as unverified.</p></div>
-<div class="jump">{{local('standards','Supporting standards','','txtlink')}}{{source(repo+'/discussions','Discuss the proposal','message-circle')}}</div>
+{% include "conformance.html" %}
 {% endif %}</div>
