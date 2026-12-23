@@ -274,6 +274,11 @@
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/LICENSE"
     },
     {
+      "question": "Why are there four geographic choices for one proposed extract?",
+      "answer": "The Geospatial Extension Ontology keeps 27 terms together. The CCO 3.0 chooser groups them by task. For example, Administrative Regions includes City, while Land Use and Settlement includes Park. Each selection keeps the original identifiers.",
+      "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/993"
+    },
+    {
       "question": "Does citing a CCO term make an ontology an official extension?",
       "answer": "No. Check the extension directory for a decision covering the particular ontology version and CCO release. Maintainers can submit a version for review while keeping the files in their own repository.",
       "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/HEAD/documentation/contributing/CCO-External-Review.md"

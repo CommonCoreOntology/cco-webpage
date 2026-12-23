@@ -86,9 +86,33 @@ Link to the maintained repository sections for governance and release instructio
 
 Dates in project history, publication records and release evidence identify sources. Keep those dates with the records. Describe the ontology version actually indexed here and follow [the vocabulary checks](docs/vocabulary.md#release-checks) to adopt a new release.
 
+## Downloads and ontology map
+
+CCO 2.2 remains the published release. The top buttons and the second row provide the real files. The first row previews CCO 3.0 Core with all eleven modules and BFO. Each of the other thirteen proposed choices starts with that same Core. The legacy combination is optional. The four geography choices divide the 27 terms of a single extract into groups of 11, 5, 7 and 4. The external mapping rows point to publisher references. An external review issue never adds a bundle.
+
+The templates, search results, ontology map and extract links use one selected catalog. `content/bundle-preview.json` contains the 2.2 archive index and proposed 3.0 choices. The public term browser follows the published vocabulary. `build.py` works offline. Share links such as `downloads/#cco-3.0`, `downloads/#cco-2.2` and `downloads/#cco-3.0/AdministrativeRegions`.
+
+The preview reconciles these development snapshots for review only — [develop be687aea](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/be687aea4bde17d61ed9c1b2390ca2a934a5825b), [#968 492dd783](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/492dd7831062b97212b65aee39bd12b6c52a42d6), [#970 15b4b9f4](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/15b4b9f4a35a0b386a98c1c8c3b67ba4cead3bd6), [#974 e90ae5ea](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/e90ae5ea8959d58953d1d18e8538362878ef460d), [#983 49dbfd0c](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/49dbfd0c2f3e77b332cba8618ebd4e9de82e57f1), [#984 26324342](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/26324342ae6c89aba0dfbc4921c63ac40f852aef), [#989 53d7dea2](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/53d7dea289f00e4701ffaba15ffbc13b774a8328), [#993 4a6ba8a8](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/4a6ba8a8a8ed86fc0da46a95169a7bee685b0492), [#994 1ef97663](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/1ef97663021dd50c364c4aa128d4920fa029c4cb). The package checks run separately. The website receives no ontology binaries, ZIP archives, private paths or approval records.
+
+### Connect an approved CCO 3.0 release
+
+1. In the CCO release review, obtain the independently checked SHA-256 of `CCO-3.0-catalog.json`. Keep this value separate from the downloaded file. Before publication, rehearse against the approved export using `python3 -B scripts/sync_bundles.py --sha256 "$CATALOG_SHA256" --assets "$EXPORT/assets"`. This checks the local files without changing the site.
+2. After publication, run the following in a website release branch. The sync fetches the pinned public catalog from the v3.0 GitHub release, verifies each listed manifest, ZIP and member, compares the shared files, and atomically replaces `content/bundle-release.json`. It only reads public assets. If a file fails verification, the previous snapshot stays intact.
+
+```bash
+python3 -B scripts/sync_bundles.py --sha256 "$CATALOG_SHA256"
+```
+
+3. In the same release branch, update `content/releases.json` and the [vocabulary](docs/vocabulary.md) together. Keep the 2.2 record. Match the 3.0 release date in the catalog. Review the extract descriptions, current release files and previously published lessons for the accepted terms. The site continues to show the 2.2 preview until the release and vocabulary switch. Missing or changed snapshots stop the 3.0 build.
+4. Run the usual tests, build and inspect the release branch. Commit the verified catalog snapshot alongside the release records and vocabulary. The static site links directly to versioned GitHub assets. Keep ZIP files, external ontologies and review attestations out of the website repository. Use the same sync and review process to add approved bundles later.
+
+Only Core is required. Every optional row, related link and search result follows the approved list. The map distinguishes the CCO 2.2 import diagram from bundle selection. Regenerate the diagram from accepted 3.0 imports before changing that label. A change to the supported bundle identifiers or upstream version pins needs a corresponding review of the website configuration.
+
+Use `--check` to verify live files without writing a snapshot. For an offline rehearsal, `--assets "$EXPORT/assets" --output "$TEMP/verified.json"` writes to a scratch path. Keep rehearsals in a disposable checkout and exclude simulated files from release commits.
+
 ## External ontology reviews
 
-The [directory](https://commoncoreontology.github.io/cco-webpage/extensions/) distinguishes the four proposed CCO extracts, approved external versions, open reviews, community extensions and uses of CCO. ARGO and Military Ranks retain their 2.2 records and existing links. The proposed sources point to the reviewed commits of [#970](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/970) and [#984](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/984). Replace those links and update the proposal wording when a release includes the extracts.
+The [directory](https://commoncoreontology.github.io/cco-webpage/extensions/) distinguishes the five proposed CCO extracts, approved external versions, open reviews, community extensions and uses of CCO. ARGO and Military Ranks retain their 2.2 records and existing links. The proposed sources point to the reviewed commits of [#970](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/970), [#984](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/984), [#994](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/994) and [#993](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/993). Replace those links and update the proposal wording when a release includes the extracts.
 
 For a current preview, run `python scripts/sync_reviews.py` before `python build.py`. The sync reads the public GitHub API. A local build without a snapshot shows a link to GitHub. The generated `.review-snapshot.json` stays out of Git. The submission link appears when the form exists on the ontology repository’s default branch.
 

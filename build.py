@@ -7,6 +7,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 from patterns.build import catalog, render, ROOT
 from scripts.sync_reviews import load_snapshot
+from scripts.bundle_pages import context as bundle_context
 
 HERE = Path(__file__).resolve().parent
 os.chdir(HERE)
@@ -26,6 +27,9 @@ def read(key, default=None):
 icons=read("icons")
 pages=read("pages")
 rel=read("releases")
+bundles=bundle_context(rel)
+if not bundles["bundle_preview"]:
+    pages["downloads"][1]="Download CCO 3.0 Core, search available bundles or open an earlier release."
 refs={d["key"]:d for d in rel["documents"]}
 if len(refs)!=len(rel["documents"]):
     raise ValueError("Duplicate key in reference documents")
@@ -103,17 +107,25 @@ patterns=catalog()
 dataset("terms",terms)
 dataset("history",dict(aliases=read("legacy"),archive=read("historical")))
 navigation=[
-    ("Explore",["explore","classes-and-relations","design-patterns","extensions","standards","conformance"]),
+    ("Explore",["explore","ontology-map","classes-and-relations","design-patterns","extensions","standards","conformance"]),
     ("Examples",[c["key"] for c in cases]),
     ("Learn",["get-started","learn","faq","useful-links","publications"]),
     ("Community",["community","about","board","users","office-hours","working-groups","news"])]
 nav_group={route:heading for heading,routes in navigation for route in routes}
 nav_group["extension-policy"]="Explore"
 menu_labels={"explore":"Ontology modules"}
-foot=[("Explore",["explore","design-patterns","extensions"]),
+foot=[("Explore",["explore","ontology-map","design-patterns","extensions"]),
       ("Learn",["get-started","learn","useful-links"]),
       ("Community",["board","office-hours","news"])]
 searchpages=[[(k+"/" if k else ""),a[0],a[2],a[1]] for k,a in pages.items() if k!="404"]
+# Index the bundle names in site search while keeping the draft term index on Downloads.
+bundle_data=bundles["bundle_data"]
+env.globals.update(bundles)
+for row in bundle_data["profiles"]:
+    key=row["id"]
+    tag={"Core":"3.0","Archive22":"2.2"}.get(key,"3.0/"+key)
+    label="Release" if key=="Archive22" else ("Bundle preview" if rel["latest"]["version"]=="2.2" else "Bundle")
+    searchpages.append(["downloads/#cco-"+tag,row["name"],label,row["keywords"]])
 searchpages.extend([["design-patterns/#"+b["id"],b["title"],"Pattern",b["family"]+" "+b["id"]] for b in patterns["blocks"]])
 searchpages.extend([["extensions/#project-"+e["key"],e["name"],e["status_label"]," ".join([e.get("short",""),e["area"],e["domain"],*e.get("modules",[])])] for e in extensions])
 searchpages.extend([["classes-and-relations/?module="+quote(m[0]),m[0]+" Ontology","Module",m[2]] for m in mods])
@@ -153,7 +165,7 @@ env.globals.update(cases=cases,stories=stories,featured_extensions=featured_exte
                    foot=foot, com=community, rel=rel, current=rel["releases"][0], docs=rel["documents"], references=refs, repo=repo,
                    users=users, projects=projects, project_groups=project_groups, extensions=extensions, date=date, urlquote=quote, composer=Markup(composer_body))
 names={"":"home","design-patterns":"composer","classes-and-relations":"explorer","explore":"explore",
-       "extensions":"extensions","downloads":"downloads","404":"lost"}
+       "extensions":"extensions","ontology-map":"ontology-map","downloads":"downloads","404":"lost"}
 learn={"learn","measurements","information","geospatial-tracking","get-started","faq","useful-links"}
 standard={"extension-policy","conformance","standards"}
 for slug, (title,desc,group,ico) in pages.items():

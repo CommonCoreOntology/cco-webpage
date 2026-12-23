@@ -21,7 +21,10 @@
 {% for g in project_groups %}
 <section id="{{g.id}}" class="project-group {{g.id}}" data-project-group="{{g.status}}" aria-labelledby="title-{{g.id}}">
  <div class="group-line"><h2 id="title-{{g.id}}">{{g.title}}</h2><span class="table-count">{{'—' if g.id=='candidates' and not snapshot else g.count}}</span><a class="totop" href="#directory">Back to filters</a></div>
- <p class="group-desc">{{g.description}}{% if g.id=='vetted' %} <a href="{{g.source}}">{{g.sourceLabel}}</a> · <a href="{{g.catalog}}">Unit catalog proposal</a>{% endif %}</p>
+ <p class="group-desc">{{g.description}}{% if g.id=='vetted' %}
+  {% if current.version=='2.2' %} CCO 3.0 is under review. <a href="{{url('downloads')}}#cco-2.2">Download CCO 2.2</a> for the current release.{% endif %}
+  <a href="{{url('ontology-map')}}#extensions">Explore the ontology map</a>{% if 'Standard' in bundle_ids %} or <a href="{{url('downloads')}}#cco-3.0/Standard">view legacy units and places together</a>{% endif %}.
+ {% endif %}</p>
  {% if g.id=='candidates' %}
  <div class="review-meta">
   {% if snapshot %}<span>Checked <time data-checked datetime="{{snapshot.checked_at}}">{{date(snapshot.checked_at[:10])}} at {{snapshot.checked_at[11:16]}} UTC</time></span>{% endif %}
@@ -64,12 +67,19 @@
  <th scope="row">{% if e.key=='champ' %}<span id="project-product-life-cycle"></span>{% endif %}
  <a class="project-name" href="{{e.url}}">{{e.name}}{% if e.short and (e.short|lower) not in (e.name|lower) and e.short|length<=12 %} ({{e.short}}){% endif %} {{ic('external-link',15)}}</a>
  <div class="topic">{{e.area}}{% if e.historical %}<span>Historical</span>{% endif %}</div></th>
- <td>{% if g.id=='approved' %}<strong>{{e.version}} · CCO {{e.ccoVersion}}</strong><br>{% endif %}{{e.description}}</td>
+ <td>{% if g.id=='approved' %}<strong>{{e.version}} · CCO {{e.ccoVersion}}</strong><br>{% endif %}{{e.description}}
+ {% set choices=e.bundles|default([])|selectattr('id','in',bundle_ids)|list %}
+ {% if choices and e.bundles|length > 1 %}
+ <ul class="module-list">{% for option in choices %}<li><a href="{{url('downloads')}}#cco-3.0/{{option.id}}">{{option.label}}</a> ({{option.terms}})</li>{% endfor %}</ul>
+ {% elif choices %}
+ <div class="topic"><a href="{{url('downloads')}}#cco-3.0/{{choices[0].id}}">{{choices[0].label}}</a></div>
+ {% endif %}
+ </td>
  <td><details class="proof"><summary>{{'View decision' if g.id=='approved' else 'View evidence'}} {{ic('chevron-down',16)}}</summary>
  <p>{{e.evidence}}</p>
  {% if e.history %}<p>{{e.history}}</p>{% endif %}
  {% if e.modules %}<ul class="module-list">{% for m in e.modules %}<li>{{m}}</li>{% endfor %}</ul>{% endif %}
- <div class="proof-links"><a href="{{e.source}}">{{e.sourceLabel}}</a>{% if e.alternate %}<a href="{{e.alternate}}">{{e.alternateLabel}}</a>{% endif %}<a href="#project-{{e.key}}">Permalink</a></div></details></td>
+ <div class="proof-links">{% if e.core %}<a href="{{e.core}}">{{e.coreLabel}}</a>{% endif %}<a href="{{e.source}}">{{e.sourceLabel}}</a>{% if e.alternate %}<a href="{{e.alternate}}">{{e.alternateLabel}}</a>{% endif %}<a href="#project-{{e.key}}">Permalink</a></div></details></td>
  </tr>
  {% else %}
  <tr><td colspan="3" class="directory-note">No approved external versions are listed yet. <a href="{{decisions}}">See past decisions</a>.</td></tr>

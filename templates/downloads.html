@@ -1,12 +1,10 @@
-{% macro files(r) %}<div class="doclist">{% for file in r.files %}{{row(file.url,file.name,file.detail,file.format,'file-archive' if file.format=='ZIP' else 'file-down')}}{% endfor %}</div>{% endmacro %}
-<div class="wrap band reading">
-<div class="split"><div><h2>Ontology files</h2><span class="muted">This site uses CCO {{current.version}}</span></div><span class="muted">{{date(current.date)}}</span></div>
-<p>{{current.description}}</p>{{files(current)}}
-<div class="notice"><div><strong>Opening CCO for the first time?</strong><p>The merged file contains all eleven modules and BFO. Open the Turtle file in an OWL editor or browse the definitions online. The file uses Turtle syntax to express an OWL ontology.</p></div>{{local('get-started','Quick start','','btn secondary')}}</div>
-{{section('Previous releases')}}
-{% for r in rel.releases[1:] %}
-<details class="guide"><summary>CCO {{r.version}} · {{date(r.date)}} {{ic('chevron-down')}}</summary><div><p>{{r.description}}</p>{{files(r)}}{{source(r.url,'Release notes','book-open')}}</div></details>
-{% endfor %}
+<div class="wrap band">
+{% include "cco-bundle-finder.html" %}
+{% if not bundle_preview and current.files %}
+<details class="guide"><summary>Other CCO {{current.version}} release files</summary>
+<div class="doclist">{% for file in current.files %}{{row(file.url,file.name,file.detail,file.format,'file-archive' if file.format=='ZIP' else 'file-down')}}{% endfor %}</div>
+</details>
+{% endif %}
 <div class="jump">{{source(repo+'/releases','All GitHub releases','github')}}{{source(repo+'/releases/latest','Check the latest release','tag')}}</div>
 {{section('Official documentation','The project maintains these files alongside the ontology. Consult the release notes before migrating older data.')}}
 <div class="doclist">{% for i in ['release-guide', 'overview', 'migration', 'iri-map', 'style', 'cco-license'] %}{{doc(i)}}{% endfor %}</div>

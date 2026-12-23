@@ -4,10 +4,7 @@
     "label": "CCO extracts",
     "status": "CCO extract",
     "title": "CCO extracts",
-    "description": "The CCO 3.0 proposals keep these four optional ontologies alongside the eleven core modules. Project names link to the proposed source files.",
-    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/970",
-    "sourceLabel": "Barcode, Familial Relations and MRO",
-    "catalog": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/984"
+    "description": "Five optional ontologies extend the eleven CCO modules. Select a name to review the proposed source file."
   },
   {
     "id": "approved",

@@ -143,9 +143,15 @@
     "Community",
     "newspaper"
   ],
+  "ontology-map": [
+    "How CCO fits together",
+    "Explore the eleven modules, their imports and the bundles that use them.",
+    "Explore",
+    "network"
+  ],
   "downloads": [
     "Downloads",
-    "Get the published ontology files, release notes and documentation directly from their maintainers.",
+    "Download the current release or search the proposed CCO 3.0 bundles by term, relation or identifier.",
     "Downloads",
     "download"
   ],

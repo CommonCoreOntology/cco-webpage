@@ -12,7 +12,13 @@
     "domain": "Infrastructure and operations",
     "key": "barcode",
     "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/BarcodeOntology.ttl",
-    "alternateLabel": "v2.2 source"
+    "alternateLabel": "v2.2 source",
+    "bundles": [
+      {
+        "id": "Barcode",
+        "label": "View bundle"
+      }
+    ]
   },
   {
     "name": "Familial Relations Ontology",
@@ -27,7 +33,13 @@
     "domain": "Society and institutions",
     "key": "familial-relations",
     "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/FamilialRelationsOntology.ttl",
-    "alternateLabel": "v2.2 source"
+    "alternateLabel": "v2.2 source",
+    "bundles": [
+      {
+        "id": "FamilialRelations",
+        "label": "View bundle"
+      }
+    ]
   },
   {
     "name": "Modal Relation Ontology",
@@ -42,7 +54,13 @@
     "domain": "Infrastructure and operations",
     "key": "mro",
     "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/ModalRelationOntology.ttl",
-    "alternateLabel": "v2.2 source"
+    "alternateLabel": "v2.2 source",
+    "bundles": [
+      {
+        "id": "ModalRelations",
+        "label": "View bundle"
+      }
+    ]
   },
   {
     "name": "Measurement Unit Catalog Ontology",
@@ -51,13 +69,60 @@
     "description": "Collects named units such as the meter and second for use with the Units of Measure Ontology.",
     "area": "Measurement",
     "domain": "Infrastructure and operations",
-    "evidence": "The proposal moves 170 terms into an optional catalog. Users of named units would import this catalog alongside the measurement core.",
-    "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/983",
-    "alternateLabel": "Units of Measure proposal",
+    "evidence": "Proposal #984 moves 170 existing terms into the catalog. Proposal #994 corrects unit classifications and adds four classes, bringing the proposed total to 174. Users of named units would load the catalog alongside Core.",
+    "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/994",
+    "alternateLabel": "Corrections #994",
     "status": "CCO extract",
-    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/cc4b0c97d9f930fe30135400334b96fc15339f28/src/cco-extracts/measurement-unit-catalog/MeasurementUnitCatalogOntology.ttl",
+    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/1ef97663021dd50c364c4aa128d4920fa029c4cb/src/cco-extracts/measurement-unit-catalog/MeasurementUnitCatalogOntology.ttl",
     "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/984",
-    "sourceLabel": "Proposal #984"
+    "sourceLabel": "Extraction #984",
+    "bundles": [
+      {
+        "id": "UnitsOfMeasure",
+        "label": "View bundle"
+      }
+    ],
+    "core": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/983",
+    "coreLabel": "Measurement reporting #983"
+  },
+  {
+    "name": "Geospatial Extension Ontology",
+    "key": "geospatial",
+    "short": "Geospatial Extension",
+    "description": "The chooser groups 27 terms from this single ontology into four selections.",
+    "area": "Geography",
+    "domain": "Environment and energy",
+    "status": "CCO extract",
+    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/4a6ba8a8a8ed86fc0da46a95169a7bee685b0492/src/cco-extracts/geospatial/GeospatialExtensionOntology.ttl",
+    "evidence": "The proposal moves 20 classes and seven named individuals into one extract and preserves their identifiers. City describes an administrative region. Park belongs to land use. The three aircraft axes stay in Core.",
+    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/993",
+    "sourceLabel": "Proposal #993",
+    "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/4a6ba8a8a8ed86fc0da46a95169a7bee685b0492/src/cco-extracts/geospatial/terms.csv",
+    "alternateLabel": "27-term inventory",
+    "bundles": [
+      {
+        "id": "AdministrativeRegions",
+        "label": "Administrative Regions",
+        "terms": 11
+      },
+      {
+        "id": "LandUseAndSettlement",
+        "label": "Land Use and Settlement",
+        "terms": 5
+      },
+      {
+        "id": "SpatialReferenceCatalog",
+        "label": "Spatial Reference Catalog",
+        "terms": 7
+      },
+      {
+        "id": "SpecializedGeometryAndFrames",
+        "label": "Specialized Geometry and Frames",
+        "terms": 4
+      }
+    ],
+    "core": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/989",
+    "coreLabel": "Geospatial core #989"
   },
   {
     "name": "Arguments Ontology",

@@ -13,6 +13,7 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from patterns.build import catalog
 from scripts.sync_reviews import load_snapshot
+from scripts.bundle_pages import context as bundle_context
 
 dist = root / "dist"
 base = "https://commoncoreontology.github.io/cco-webpage/"
@@ -28,18 +29,33 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids = set()
+        self.svg_depth = 0
         self.refs = []
+        self.nodes = set()
+        self.options = set()
         self.counts = Counter()
         self.path = path
         self.feed(path.read_text())
         self.close()
 
+    def handle_endtag(self, tag):
+        if tag=="svg":
+            self.svg_depth-=1
+
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        self.counts[tag] += 1
+        if tag=="svg":
+            self.svg_depth+=1
+        # SVG accessibility titles name diagram elements, not the HTML document.
+        if tag!="title" or not self.svg_depth:
+            self.counts[tag] += 1
         if "id" in attrs:
             check(attrs["id"] not in self.ids, f"Duplicate id {attrs['id']} in {self.path}")
             self.ids.add(attrs["id"])
+        if tag=="a" and "data-node" in attrs:
+            self.nodes.add(attrs["data-node"])
+        if tag=="option" and "value" in attrs:
+            self.options.add(attrs["value"])
         for key in ("href", "src"):
             if key in attrs:
                 self.refs.append(attrs[key])
@@ -84,6 +100,15 @@ def validate(href,path):
     h=unquote(ref.fragment)
     if h and loc in pages:
         ok=h in pages[loc].ids
+        # The chooser and the map use JavaScript fragments for real, rendered controls.
+        if loc=="downloads/index.html":
+            key={"cco-3.0":"Core","cco-2.2":"Archive22"}.get(h)
+            if re.fullmatch(r"cco-3\.0/[A-Za-z0-9]+",h):
+                key=h.split("/")[1]
+                if key in ("Core","Archive22"): key=None
+            if key:ok |= "bf-opt-"+key in pages[loc].ids
+        if loc=="ontology-map/index.html" and h.startswith("mod-"):
+            ok |= h[4:] in pages[loc].nodes & pages[loc].options
         if loc=="classes-and-relations/index.html":ok |= h in aliases
         if loc=="design-patterns/index.html":ok |= set(h.split("+"))<=patterns
         check(ok,f"Missing fragment from {path}: {href}")
@@ -217,6 +242,17 @@ for release in rels["releases"]:
     for file in release["files"]:
         check(tag in urlsplit(file["url"]).path.split("/"), "Unpinned file "+file["url"])
         check(file["url"] in external and urlsplit(file["url"]).hostname in ("github.com","raw.githubusercontent.com","codeload.github.com") and urlsplit(file["url"]).path.startswith("/CommonCoreOntology/CommonCoreOntologies/"),"Incorrect release URL "+file["url"])
+if rels["latest"]["version"]=="2.2":
+    published={f["url"] for r in rels["releases"] for f in r["files"]}
+    downloads=pages["downloads/index.html"]
+    check(published.issubset(downloads.refs), "Keep all published links on Downloads")
+    check("CCO 3.0 is under review" in downloads.path.read_text(), "Identify the proposed release")
+    for path in ("downloads/index.html", "ontology-map/index.html", "extensions/index.html"):
+        for ref in pages[path].refs:
+            check(not re.search(r"(?i)(/download/v3[.]|CCO-3[.]0-|[.]manifest[.]json|^file:)",ref),
+                  "Unexpected draft download on "+path)
+            if "/CommonCoreOntology/CommonCoreOntologies/releases/download/" in ref:
+                check(ref in published, "Unlisted CCO release asset "+ref)
 # The label and source of the term browser must travel with the released data.
 vocab=content("vocabulary")
 check(vocab["release"]==rels["latest"]["version"],"Browser/download version mismatch")
@@ -225,15 +261,53 @@ check("/blob/"+rels["latest"]["url"].split("/")[-1]+"/" in vocab["source"],"Unpi
 check(vocab["index_sha256"]==sha256((root/"content/terms.json").read_bytes()).hexdigest(),"Stale vocabulary index")
 check({r[0] for r in content("modules")}=={t["module"] for t in terms if t["module"]!="BFO" and not t["deprecated"]},"Module list mismatch")
 check(not any("CommonCoreOntology/CommonCoreOntologies/"+part+"/develop/" in href for href in external for part in ("tree","blob")),"Development file link in public content")
-for key in ["barcode","familial-relations","mro","measurement-unit-catalog"]:
+extracts={
+    "barcode":("970",{"Barcode":None}),
+    "familial-relations":("970",{"FamilialRelations":None}),
+    "mro":("970",{"ModalRelations":None}),
+    "measurement-unit-catalog":("984",{"UnitsOfMeasure":None}),
+    "geospatial":("993",{"AdministrativeRegions":11,"LandUseAndSettlement":5,
+                         "SpatialReferenceCatalog":7,"SpecializedGeometryAndFrames":4}),
+}
+check({key for key,r in projects.items() if r["status"]=="CCO extract"}==set(extracts),
+      "Check the five proposed extracts separately from external projects")
+bundles=bundle_context(rels)
+active=bundles['bundle_ids']
+check("../ontology-map/#extensions" in directory.refs, "Missing map link")
+check(("../downloads/#cco-3.0/Standard" in directory.refs)==("Standard" in active),
+      "Incorrect legacy units and places link")
+downloads=pages["downloads/index.html"]
+check({v[7:] for v in downloads.ids if v.startswith("bf-opt-")}==active,"Wrong chooser rows")
+search_paths={r[0] for r in search_rows if r[0].startswith("downloads/#cco-")}
+expected={"downloads/#cco-"+{"Core":"3.0","Archive22":"2.2"}.get(k,"3.0/"+k) for k in active}
+check(search_paths==expected,"Bundle search and chooser differ")
+if bundles['bundle_preview']:
+    check("../downloads/#cco-2.2" in directory.refs, "Keep the current release accessible")
+else:
+    urls={row[k] for row in bundles['bundle_links'].values() for k in ('url','manifest')}
+    check(urls <= set(downloads.refs),"Missing approved assets")
+    check("CCO 3.0 is under review" not in downloads.path.read_text(),"Stale release notice")
+    for url in external:
+        if re.search(r"/releases/download/v3[.]0/CCO-3[.]0-[A-Za-z0-9]+[.](?:zip|manifest[.]json)$",url):
+            check(url in urls,"Unlisted release asset "+url)
+for key,(pr,choices) in extracts.items():
     rec=projects[key]
-    pr="984" if key=="measurement-unit-catalog" else "970"
+    links=rec["bundles"]
+    check(len(links)==len(choices) and {link["id"]:link.get("terms") for link in links}==choices,
+          "Wrong selection or term inventory on "+key)
+    check(all(("../downloads/#cco-3.0/"+part in directory.refs)==(part in active) for part in choices),
+          "Missing bundle links for "+key)
     folder="modal-relations" if key=="mro" else key
     check(rec["status"]=="CCO extract" and rec["source"]==repo+"/pull/"+pr and
           re.fullmatch(repo+r"/blob/[0-9a-f]{40}/src/cco-extracts/"+folder+r"/[A-Za-z]+\.ttl",rec["url"]),
           "Extracts must link to their pinned source and proposal")
     if pr=="970":
         check("/blob/v2.2/src/cco-extensions/" in rec["alternate"], "Keep v2.2 extract evidence")
+    elif pr=="993":
+        check(rec["url"].endswith("/GeospatialExtensionOntology.ttl") and
+              rec["alternate"]==rec["url"].rsplit("/",1)[0]+"/terms.csv","Pin the matching geographic inventory")
+    elif pr=="984":
+        check(rec["alternate"]==repo+"/pull/994", "Keep catalog corrections distinct from the extraction")
 p=blocks["P1"]["triples"]
 check(["ex:role","bfo:0000197","ex:operator"] in p and ["ex:execution","bfo:0000057","ex:operator"] in p,
       "Role and participant inconsistent")

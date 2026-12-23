@@ -43,7 +43,7 @@
 {% if slug and slug not in case_keys and slug not in ['design-patterns','classes-and-relations'] %}
 <section class="intro"><div class="wrap"><div class="crumbs"><a href="{{root}}">Home</a>{{ic('chevron-right',14)}}{% if slug=="extension-policy" %}<a href="{{url('extensions')}}">Extensions</a>{{ic('chevron-right',14)}}{% elif slug in ['measurements','information','geospatial-tracking'] %}<a href="{{url('learn')}}">Learn</a>{{ic('chevron-right',14)}}{% endif %}{{title}}</div>
 <h1>{{title}}</h1><p>{{desc}}</p>
-{% if slug=="downloads" %}<div class="actions"><a class="btn primary" href="{{current.files[0].url}}">{{ic("download")}}Download merged ontology</a><a class="btn outline" href="{{current.url}}">Release notes</a></div>{% endif %}</div></section>
+{% if slug=="downloads" %}<div class="actions">{% if bundle_preview %}<a class="btn primary" href="{{current.files[0].url}}">{{ic("download")}}Download CCO {{current.version}} merged</a><a class="btn outline" href="{{current.files[1].url}}">Individual modules</a>{% else %}<a class="btn primary" href="{{bundle_links.Core.url}}">{{ic("download")}}Download CCO 3.0 Core</a>{% endif %}<a class="btn outline" href="{{current.url}}">Release notes</a></div>{% endif %}</div></section>
 {% endif %}
 {% include template %}
 </main>
