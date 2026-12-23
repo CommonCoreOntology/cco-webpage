@@ -1,0 +1,31 @@
+title: Performing the prescribed radiography
+version: 3.0.0-draft
+requires:
+- A307
+note: Assume two visits in the same year. The first precedes the 9 November radiography visit. The second
+  visit supplies evidence for linking the prescription to the procedure Bill underwent.
+steps:
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:rxEncounter2", "ex:rxVisitSpan2"]
+    types: [["ex:rxEncounter2", "bfo:0000015"], ["ex:rxVisitSpan2", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:rxVisitSpan2", "ex:rxNov"]
+    types: [["ex:rxNov", "cco:ont00000921"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:rxEncounter2", "ex:rxImage"]
+    types: [["ex:rxImage", "cco:ont00000005"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:rxOrder", "ex:rxImage"]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:rxImage", "ex:rxBill"]
+  - use: TM03
+    form: "bfo:0000063"
+    values: ["ex:rxVisitSpan1", "ex:rxVisitSpan2"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:rxEncounter1", "ex:rxEncounter2"]

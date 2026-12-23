@@ -1,0 +1,44 @@
+{
+  "measurement": {
+    "name": "Measurement",
+    "terms": {
+      "m:MeasurementValueReport": [
+        "cco:ont00002087",
+        "Measurement Value Report"
+      ],
+      "m:reportsValueOf": [
+        "cco:ont00002088",
+        "reports value of"
+      ],
+      "m:reportedIn": [
+        "cco:ont00002089",
+        "has reported unit"
+      ],
+      "m:reportedDecimal": [
+        "cco:ont00002090",
+        "has reported numerical value"
+      ]
+    }
+  },
+  "geospatial": {
+    "name": "Geospatial",
+    "terms": {
+      "g:specifiesLocationOf": [
+        "cco:ont00002091",
+        "specifies spatial location of"
+      ],
+      "g:usesSpatialReferenceSystem": [
+        "cco:ont00002092",
+        "is spatially interpreted relative to"
+      ],
+      "cco:ont00000472": [
+        "cco:ont00000472",
+        "Geospatial Site"
+      ],
+      "cco:ont00000373": [
+        "cco:ont00000373",
+        "Geospatial Point"
+      ]
+    }
+  }
+}

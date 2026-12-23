@@ -1,0 +1,29 @@
+title: A guide pin and socket compatibility
+version: 3.0.0-draft
+requires: []
+note: A guide pin is fixed in the plug. Its alignment with the plug helps the plug fit a matching socket.
+  Bending the pin changes the plug physically. The socket need never be present.
+proposal:
+- Grounding proposal
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:grAssembly", "ex:grReference"]
+    types: [["ex:grAssembly", "bfo:0000040"], ["ex:grReference", "bfo:0000040"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grAssembly", "ex:grReference"]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grAlignment", "ex:grAssembly"]
+    types: [["ex:grAlignment", "bfo:0000145"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grAlignment", "ex:grReference"]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grFit", "ex:grAssembly"]
+    types: [["ex:grFit", "bfo:0000016"]]
+  - use: BE05
+    form: "cco:ont00002085"
+    values: ["ex:grFit", "ex:grAlignment"]

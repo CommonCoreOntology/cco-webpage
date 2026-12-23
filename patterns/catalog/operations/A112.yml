@@ -1,0 +1,53 @@
+title: A submarine run under the specified conditions
+version: 3.0.0-draft
+requires:
+- A111
+note: Assume the submarine stays submerged throughout the run at the specified economical speed. The
+  propulsion system’s function is realized in the motion. The 120 miles in A111 are a requirement. This
+  run supplies no measured maximum range.
+steps:
+  - use: WH01
+    form: "bfo:0000176"
+    values: ["ex:runPropulsion", "ex:runSubmarine"]
+    types: [["ex:runSubmarine", "cco:ont00000440"], ["ex:runPropulsion", "cco:ont00000096"]]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:runFunction", "ex:runPropulsion"]
+    types: [["ex:runFunction", "cco:ont00001252"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:runSubmarine", "ex:runMotion"]
+    types: [["ex:runMotion", "cco:ont00001133"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:runPropulsion", "ex:runMotion"]
+  - use: PR03
+    form: "bfo:0000055"
+    values: ["ex:runMotion", "ex:runFunction"]
+  - use: WH03
+    form: "bfo:0000117"
+    values: ["ex:runMotion", "ex:runSpeed"]
+    types: [["ex:runSpeed", "cco:ont00000830"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:runSubmarine", "ex:runSubmerged"]
+    types: [["ex:runSubmerged", "cco:ont00000819"]]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:runRange", "ex:runSubmarine"]
+    types: [["ex:runRange", "bfo:0000016"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:subRangeClause", "ex:runRange"]
+  - use: IN01
+    form: "cco:ont00001980"
+    values: ["ex:subRangeClause", "ex:runSubmerged"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:subConditionText", "ex:runSubmerged"]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:subPostureClause", "ex:runMotion"]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:subSpeedClause", "ex:runSpeed"]

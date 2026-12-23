@@ -1,0 +1,38 @@
+title: A war game with two scenario parts
+version: 3.0.0-draft
+requires: []
+note: The simulation describes a scenario with targeting and response phases. It names the US Army and
+  specifies an adversary by type. The representation does not establish that the attack or either phase
+  occurred.
+proposal:
+- ICE revision
+steps:
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Scenario", "ur:Attack"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Attack", "bfo:0000015"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Targeting", "cco:ont00000741"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Response", "bfo:0000015"]
+  - use: LG03
+    form: "individual-only / cco:ont00001938"
+    values: ["ur:simulation", "ur:Scenario"]
+    types: [["ur:simulation", "cco:ont00001069"]]
+  - use: LG06
+    form: "value individual / bfo:0000057"
+    values: ["ur:Scenario", "ur:army"]
+    types: [["ur:army", "cco:ont00001180"]]
+  - use: LG04
+    form: "some / bfo:0000057"
+    values: ["ur:Scenario", "ur:Opponent"]
+  - use: LG04
+    form: "some / bfo:0000117"
+    values: ["ur:Scenario", "ur:Targeting"]
+  - use: LG04
+    form: "some / bfo:0000117"
+    values: ["ur:Scenario", "ur:Response"]

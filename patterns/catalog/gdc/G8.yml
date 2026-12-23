@@ -1,0 +1,24 @@
+title: Two executions in one operator role
+version: 3.0.0-draft
+requires:
+- P1
+note: Two distinct runs concretize different algorithms and realize the same role. The operator participates
+  in both. Selecting either algorithm as a baseline requires separate evidence from the protocol.
+steps:
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:gdcOtherRun", "ex:operator"]
+    types: [["ex:gdcOtherRun", "bfo:0000015"]]
+  - use: PR03
+    form: "bfo:0000055"
+    values: ["ex:gdcOtherRun", "ex:role"]
+  - use: BE08
+    form: "bfo:0000059"
+    values: ["ex:gdcOtherRun", "ex:gdcOtherMethod"]
+    types: [["ex:gdcOtherMethod", "bfo:0000031"], ["ex:gdcOtherMethod", "cco:ont00000653"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:algorithm", "ex:gdcOtherMethod"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:execution", "ex:gdcOtherRun"]

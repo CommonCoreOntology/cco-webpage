@@ -1,0 +1,23 @@
+title: Birth on 1 January 1999
+version: 3.0.0-draft
+requires:
+- S4
+note: The birth occurs within the first day of January. In a single calendar and time zone, the day,
+  month and year begin together. Each shorter interval ends before the longer one.
+steps:
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:birthEvent", "ex:birthSpan"]
+    types: [["ex:birthEvent", "cco:ont00001237"], ["ex:birthSpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:birthSpan", "ex:janDay"]
+    types: [["ex:janDay", "cco:ont00000921"]]
+  - use: TM04
+    form: "cco:ont00001923"
+    values: ["ex:janDay", "ex:janMonth"]
+    types: [["ex:janMonth", "cco:ont00000259"]]
+  - use: TM04
+    form: "cco:ont00001923"
+    values: ["ex:janMonth", "ex:janYear"]
+    types: [["ex:janYear", "cco:ont00000674"]]

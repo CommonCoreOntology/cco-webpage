@@ -1,0 +1,32 @@
+title: A label role depends on a particular mark
+version: 3.0.0-draft
+requires: []
+note: The label bears the role. Assume the role cannot exist without the shape of this particular ink
+  mark. That shape concretizes the code. A replacement mark can carry the same code while the original
+  role ends.
+tags:
+- specific dependence
+- identification role
+question: What happens if the mark is destroyed?
+guide: The identification role depends on this particular mark’s shape. The code can survive a reprint.
+  G11 follows the replacement.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcLabel", "ex:gdcInk"]
+    types: [["ex:gdcLabel", "cco:ont00000253"], ["ex:gdcInk", "bfo:0000040"]]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:gdcCodeRole", "ex:gdcLabel"]
+    types: [["ex:gdcCodeRole", "bfo:0000023"]]
+  - use: BE07
+    form: "bfo:0000195"
+    values: ["ex:gdcCodeRole", "ex:gdcMark"]
+    types: [["ex:gdcMark", "bfo:0000019"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:gdcMark", "ex:gdcInk"]
+  - use: BE08
+    form: "bfo:0000059"
+    values: ["ex:gdcMark", "ex:gdcCode"]
+    types: [["ex:gdcCode", "bfo:0000031"], ["ex:gdcCode", "cco:ont00000077"]]

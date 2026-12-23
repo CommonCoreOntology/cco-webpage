@@ -1,0 +1,405 @@
+{# The section numbers and the two ISO clause indexes are shared with the local citations. #}
+{% set sections = [
+  ('background','Background'), ('meaning','Ontology conformance'),
+  ('extension','Extending CCO'), ('verification','Logical verification'),
+  ('conservativity','Conservative extensions'), ('profiles','Conformant profiles'),
+  ('equivalence','Equivalent representations'), ('mappings','Mappings and bridges'),
+  ('serialization','Serialization'), ('common-logic','Common Logic'),
+  ('automation','Automated verification'), ('reporting','Reporting results'),
+  ('summary','Summary of conditions')
+] %}
+{% set iso1 = [
+  ('3.13','Logical interpretability','4'),('3.15','Signature','4'),
+  ('3.23','Ontology conformance','5'),('4.2','OWL 2 axiomatization','6–7'),
+  ('4.3','Common Logic axiomatization','7'),('4.4.3','Documenting domain ontology conformance','8'),
+  ('4.4.4','Consistency of the Common Logic axiomatization','8'),
+  ('4.4.5','Relationship between OWL and Common Logic','8–9'),
+  ('5','Conformity to the standard','13–14'),('D.2','Direct extension','21'),
+  ('D.3','Indirect extension','21'),('D.4','Re-engineering','21'),
+  ('D.5','Validation of conformance','22'),
+  ('D.5.1','Validation in OWL or Common Logic','22'),
+  ('D.5.2','Validation in other syntaxes','22')
+] %}
+{% set iso2 = [
+  ('3.2','Universal','2'),('3.5','Defined class','2'),
+  ('4.5.3','Common Core Ontologies as an example','4–5'),
+  ('4.6','Conformance of domain ontologies to BFO','5–6'),
+  ('4.6.2','Direct extension','5–6'),('4.6.3','Indirect extension','6'),
+  ('4.6.4','Re-engineering','6'),('4.6.5.1','Validation in English using OWL or Common Logic','6'),
+  ('4.6.5.2','Validation across languages or syntaxes','6'),
+  ('4.7','Consistency of BFO-2020-CL','6–7'),
+  ('4.8.1','Interpretability of BFO-2020-OWL in BFO-2020-CL','7'),
+  ('4.8.2.1','General condition for conformant profiles','8'),
+  ('4.8.2.2','Alternative axiomatization','8'),('4.8.2.3','Signature restriction','8'),
+  ('4.8.2.4','Incorporation of defined classes','8'),('4.8.2.5','Relabelling','8')
+] %}
+{% macro cite(n, keys) -%}
+<span class="cf-cite">ISO/IEC 21838-{{n}}:2021{% for key in keys.split() %} <a href="#iso-{{n}}-{{key|replace('.','-')}}">{{'§' if not key.startswith('D.') else 'Annex '}}{{key}}</a>{{', ' if not loop.last}}{% endfor %}</span>
+{%- endmacro %}
+{% macro heading(n, label) %}
+<h2><span>{{'%02d'|format(n)}}</span>{{label}}</h2>
+{% endmacro %}
+{% macro clauses(n, title, link, rows) %}
+<h3 id="iso-{{n}}"><a href="{{link}}">ISO/IEC 21838-{{n}}:2021</a></h3>
+<p>Information technology — Top-level ontologies (TLO) — Part {{n}}: {{title}}.</p>
+{% if n == 1 %}<p>Annex D provides informative guidance.</p>{% endif %}
+<table class="cf-index">
+<caption>Part {{n}} of ISO/IEC 21838. Page numbers refer to the printed edition.</caption>
+<thead><tr><th scope="col">Clause</th><th scope="col">Subject</th><th scope="col">Page</th></tr></thead>
+<tbody>{% for key, topic, page in rows %}
+<tr id="iso-{{n}}-{{key|replace('.','-')}}"><th scope="row">{{key}}</th><td>{{topic}}</td><td>{{page}}</td></tr>
+{% endfor %}</tbody>
+</table>
+{% endmacro %}
+
+<div class="cf-layout" id="contents">
+<nav class="cf-contents" aria-label="Proposal contents">
+  <details open>
+    <summary>On this page</summary>
+    <ol>
+    {% for id, title in sections %}
+      <li><a href="#{{id}}"><span>{{'%02d'|format(loop.index)}}</span>{{title}}</a></li>
+    {% endfor %}
+      <li><a href="#references"><span aria-hidden="true">§</span>References</a></li>
+    </ol>
+  </details>
+</nav>
+
+<article class="cf-article" aria-label="CCO conformance proposal">
+  <aside class="cf-status"><strong>For discussion</strong><p>This proposal sets out criteria for evaluating conformance to the Common Core Ontologies (CCO). It creates no certification program. <a href="{{repo}}/discussions">Join the discussion</a>.</p></aside>
+
+  <section id="background">
+    {{heading(1,'Background')}}
+    <p>CCO is a suite of mid-level ontologies that extend Basic Formal Ontology (BFO). <a href="#iso-1">ISO/IEC 21838-1:2021</a> specifies requirements for top-level ontologies. <a href="#iso-2">Part 2</a> describes BFO and identifies CCO as an example of an ontology suite built on BFO.</p>
+    <p>We propose to adapt these principles to CCO. Whether CCO conforms to BFO and whether a domain ontology conforms to CCO are separate questions. The example in Part 2 does not certify any release of CCO.</p>
+    <p><strong>The direction of the proof depends on the claim.</strong> An extension must preserve CCO’s commitments. A profile may omit some of them, but CCO must support everything the profile asserts.</p>
+    <div class="cf-paths" aria-label="Compare the direction of entailment">
+      <a href="#extension"><b>Extension</b><span>Extension ⊨ CCO</span></a>
+      <a href="#profiles"><b>Profile</b><span>CCO ⊨ Profile</span></a>
+      <a href="#equivalence"><b>Equivalence</b><span>Both directions</span></a>
+    </div>
+    <p class="cf-note">The symbol ⊨ means “entails”. Every model of the theory on the left must satisfy the theory on the right. <a href="#summary">Compare all seven claims</a>.</p>
+    <p class="cf-refs">{{cite(1,'4.4.3 5')}} {{cite(2,'4.5.3 4.6')}}</p>
+  </section>
+
+  <section id="meaning">
+    {{heading(2,'What is ontology conformance?')}}
+    <p>Part 1 defines ontology conformance as a relationship between two ontologies in which one consistently extends the other. It distinguishes that relationship from conformity to a standard.</p>
+    <p>Consider an ontology of maritime transportation. It may introduce types of cargo vessels, navigation processes and occupations. To establish conformance, its developers would show how the new categories specialize appropriate CCO categories and how the resulting ontology preserves the commitments of the specified CCO release.</p>
+    <p>Identify the artifact, its intended use, the reference release, the modules, the resolved imports and the logic under consideration. For an application, specify which output or behavior will be evaluated. An application can produce an exact RDF serialization without implementing an OWL reasoner.</p>
+    <p class="cf-refs">{{cite(1,'3.13 3.23 4.4.3')}} {{cite(2,'4.6')}}</p>
+  </section>
+
+  <section id="extension">
+    {{heading(3,'Establishing conformance to CCO')}}
+    <h3>3.1 Direct extension</h3>
+    <p>Choose the most specific suitable CCO categories for the domain. Where CCO lacks an appropriate intermediate category, document the gap and explain the proposed connection to BFO. The BFO direct extension criteria require the lowest suitable category below <em>entity</em>.</p>
+    <p>We propose that a direct extension of CCO meet the following conditions.</p>
+    <ol>
+      <li>The domain content and the declared reference are jointly consistent.</li>
+      <li>Every reference axiom remains derivable under the stated interpretation.</li>
+      <li>Terms denoting universals connect to the reference categories by unique chains of <em>is a</em> relations.</li>
+      <li>Defined classes outside such chains are constructed logically from terms meeting the preceding condition.</li>
+      <li>The new relations are compatible with the definitions and axioms of the reference ontology.</li>
+    </ol>
+    <p>Distinguish immediate parents from more distant ancestors. A universal may have many inferred ancestors along a single chain. An OWL equivalence axiom alone does not determine whether a term denotes a universal or a defined class in the BFO sense.</p>
+    <p class="cf-refs">{{cite(1,'D.2')}} {{cite(2,'3.2 3.5 4.6.2')}}</p>
+    <h3>3.2 Indirect extension</h3>
+    <p>An ontology of naval aviation might extend an aviation ontology that extends CCO. Its claim depends on the conformance of the aviation ontology and on what the new axioms preserve. If there are several parent ontologies, evaluate their combination as well.</p>
+    <p class="cf-refs">{{cite(1,'D.3')}} {{cite(2,'4.6.3')}}</p>
+    <h3>3.3 Re-engineering</h3>
+    <p>To bring an existing ontology into conformance, examine its uppermost terms and relations first. Revise the definitions, axioms and classifications as necessary, then inspect successive layers of child terms. Evaluate the result as a direct or indirect extension. A mapping may help identify revisions, but cannot by itself establish conformance.</p>
+    <p class="cf-refs">{{cite(1,'D.4')}} {{cite(2,'4.6.4')}}</p>
+  </section>
+
+  <section id="verification">
+    {{heading(4,'Logical verification of conformance')}}
+    <p>Part 2 identifies consistency and logical interpretability as central requirements for validating BFO conformance in English using OWL or Common Logic. We propose corresponding checks for CCO.</p>
+    <p>Let <i>C</i> be the selected CCO theory and <i>D</i> the domain axioms. Let <i>E</i> denote the resulting extension with its declared dependencies. For direct inclusion, <i>E = C ∪ D</i>. Let <i>τ</i> translate reference axioms into the language of the extension.</p>
+    <h3>4.1 Consistency</h3>
+    <p>The resulting ontology must have at least one model.</p>
+    <div class="cf-math">Mod(E) ≠ ∅ <span>or equivalently</span> E ⊭ ⊥</div>
+    <p>Check class satisfiability separately. A consistent ontology may contain a class that cannot possibly have instances.</p>
+    <h3>4.2 Logical interpretability</h3>
+    <p>The extension must entail the translation of every reference axiom.</p>
+    <div class="cf-math">∀ α ∈ C, &nbsp; E ⊨ τ(α)</div>
+    <p>When the vocabulary and semantics are shared, the identity interpretation gives <strong>E ⊨ C</strong>. Importing CCO can establish retention by inclusion. The reviewer must still assess how the domain terms and relations extend CCO.</p>
+    <p>For a standalone claim, evaluate the candidate with its own imports. Adding the missing reference axioms during evaluation would change the artifact under review.</p>
+    <p class="cf-refs">{{cite(1,'3.13 D.5.1')}} {{cite(2,'4.6.5.1')}}</p>
+  </section>
+
+  <section id="conservativity">
+    {{heading(5,'Conservative extensions')}}
+    <p>A conformant extension can introduce new consequences about terms already in the reference ontology. Part 2 explicitly allows for this possibility. <strong>Deductive conservativity</strong> is a stronger claim.</p>
+    <p>Let Σ<sub>C</sub> be the protected vocabulary and L(Σ<sub>C</sub>) the sentences expressible with that vocabulary in the chosen language. A conservative extension retains the reference and satisfies the following condition.</p>
+    <div class="cf-math">∀ φ ∈ L(Σ<sub>C</sub>), &nbsp; E ⊨ φ &nbsp; ⇒ &nbsp; C ⊨ φ</div>
+    <p>Every consequence of the extension expressible in the protected language must already follow from CCO.</p>
+    <h3>Adding a subclass</h3>
+    <p>Here ICE abbreviates <em>Information Content Entity</em>. Introduce a new class, <em>Laboratory Ratio Measurement ICE</em>, with just one logical axiom.</p>
+    <div class="cf-math">Laboratory Ratio Measurement ICE ⊑ Ratio Measurement ICE</div>
+    <p>Every model of CCO can be expanded by interpreting the new class as empty and leaving the existing vocabulary unchanged. This proves conservativity for this construction. Other models can give the new class instances if the parent is satisfiable.</p>
+    <h3>Adding a constraint through an intermediary</h3>
+    <p>Introduce a new class <i>A</i> and two axioms.</p>
+    <div class="cf-math">Ratio Measurement ICE ⊑ A<br>A ⊓ Estimate ICE ⊑ ⊥</div>
+    <p>These axioms imply that no Ratio Measurement ICE can be an Estimate ICE.</p>
+    <div class="cf-math">Ratio Measurement ICE ⊓ Estimate ICE ⊑ ⊥</div>
+    <p>If the reference permits overlap, this one consequence refutes conservativity. The extension may still be consistent, and both classes may still be satisfiable. The example illustrates a test, without proposing a change to CCO.</p>
+    <p>Specify whether the claim concerns selected queries, subclass relationships or all sentences in the chosen language. These require different evidence.</p>
+    <p class="cf-refs">{{cite(1,'3.15 D.2')}} {{cite(2,'4.6.2')}} <a href="#survey">Survey of conservative extensions</a></p>
+  </section>
+
+  <section id="profiles">
+    {{heading(6,'Conformant profiles of CCO')}}
+    <p>A smaller representation of CCO may omit commitments. To establish that it is a sound profile, show that the reference supports every consequence of the profile. Part 2 uses <strong>BFO-2020-CL</strong> as the reference for BFO profiles. For CCO, state the exact reference theory being used. A comparison of OWL files alone establishes a result only for the specified OWL theory.</p>
+    <p>Let <i>P</i> be a profile and L(P) its language. Here the translation τ<sub>P</sub> goes from the profile to the reference.</p>
+    <div class="cf-math">∀ φ ∈ L(P), &nbsp; P ⊨ φ &nbsp; ⇒ &nbsp; C ⊨ τ<sub>P</sub>(φ)</div>
+    <p>With shared vocabulary and semantics, it suffices to establish <strong>C ⊨ P</strong>. The following approaches may be combined, provided this general condition holds.</p>
+    <p class="cf-refs">{{cite(2,'4.8.2.1')}}</p>
+    <h3>6.1 Alternative axiomatization</h3>
+    <p>An alternative OWL axiomatization can use a different set of axioms. For example, an OWL 2 EL representation may omit commitments that cannot be expressed in that profile. Each retained or reformulated axiom must follow from the reference.</p>
+    <p class="cf-refs">{{cite(2,'4.8.2.2')}}</p>
+    <h3>6.2 Signature restriction</h3>
+    <p>A profile may use only a subset of the CCO vocabulary, such as terms for measurements, processes or geospatial entities. Document the scope and the commitments omitted. An optional extract needs its own evaluation before it can be described as a conformant profile.</p>
+    <p class="cf-refs">{{cite(2,'4.8.2.3')}}</p>
+    <h3>6.3 Incorporation of defined classes</h3>
+    <p>A profile may introduce names defined logically from the reference vocabulary. Supply the definitions and expand the new names when checking derivability, or justify a conservative definitional extension of the reference.</p>
+    <p class="cf-refs">{{cite(2,'4.8.2.4')}}</p>
+    <h3>6.4 Relabelling</h3>
+    <p>A profile may translate labels into another natural language or adopt a community’s terminology while preserving the original identifiers and logical interpretations.</p>
+    <p class="cf-refs">{{cite(2,'4.8.2.5')}}</p>
+    <h3>6.5 Coverage and intended use</h3>
+    <p>Even an empty set of axioms is entailed by CCO. Document what users need to do with the profile and provide competency questions or tests showing that the profile supports those tasks. Evaluate coverage separately from derivability.</p>
+  </section>
+
+  <section id="equivalence">
+    {{heading(7,'Equivalent representations')}}
+    <p>Fix a faithful interpretation in a common language and verify that both theories are consistent. For an alternative representation <i>A</i> to be logically equivalent to <i>C</i>, each must entail the other on the agreed vocabulary.</p>
+    <div class="cf-math">C ⊨ A <span>and</span> A ⊨ C</div>
+    <p>The first direction rules out unsupported additions. The second detects lost commitments. A translation must never supply missing constraints that the comparison is meant to detect.</p>
+    <h3>Why check both directions?</h3>
+    <p>Consider a reference with exactly four logical axioms. Ratio Measurement ICE and Interval Measurement ICE are subclasses of Measurement ICE. Measurement ICE is a subclass of Descriptive ICE. The last axiom makes the ratio and interval classes disjoint.</p>
+    <div class="cf-math">Ratio Measurement ICE ⊑ Measurement ICE<br>
+      Interval Measurement ICE ⊑ Measurement ICE<br>
+      Measurement ICE ⊑ Descriptive ICE<br>
+      Ratio Measurement ICE ⊓ Interval Measurement ICE ⊑ ⊥</div>
+    <p>Compare the reference with a copy. What follows if the conversion omits just the disjointness axiom?</p>
+    <figure class="cf-example">
+      <div class="cf-controls" hidden>
+        <fieldset>
+          <legend>Disjointness axiom in the copy</legend>
+          <label><input type="radio" name="cf-axiom" value="omit" checked> Omit</label>
+          <label><input type="radio" name="cf-axiom" value="keep"> Retain</label>
+        </fieldset>
+      </div>
+      <table>
+        <caption>Entailment in the four-axiom example</caption>
+        <thead><tr><th scope="col">Consequence</th><th scope="col">Reference</th><th scope="col">Copy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Every Ratio Measurement ICE is a Measurement ICE.</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Every Interval Measurement ICE is a Measurement ICE.</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Every Ratio Measurement ICE is a Descriptive ICE.</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">No Ratio Measurement ICE is an Interval Measurement ICE.</th><td>Yes</td><td id="cf-result">Not entailed</td></tr>
+        </tbody>
+      </table>
+      <figcaption aria-live="polite" aria-atomic="true"><strong id="cf-verdict">Sound projection. Equivalence fails.</strong> <span id="cf-reason">The copy permits one instance to belong to both classes. The reference rules this out.</span></figcaption>
+    </figure>
+    <p>If other axioms independently ruled out overlap, removing the explicit axiom would preserve disjointness. The comparison concerns logical consequences, so a list of missing statements cannot settle the question.</p>
+    <p class="cf-refs">{{cite(1,'3.13')}} <a href="#owl-source">OWL 2 Direct Semantics §2.5</a></p>
+  </section>
+
+  <section id="mappings">
+    {{heading(8,'Conformance across languages')}}
+    <p>For a representation in another language or syntax, we propose a procedure analogous to Part 2’s mapping criterion for BFO.</p>
+    <ol>
+      <li>Identify the candidate’s terms and relational expressions.</li>
+      <li>Map them into OWL 2 or Common Logic and justify how the mapping preserves meaning.</li>
+      <li>Identify the portion of the candidate signature that maps to CCO terms and relations.</li>
+      <li>Show that every consequence expressed solely in this portion maps to a consequence of the reference theory.</li>
+    </ol>
+    <p>Let Σ<sub>A</sub><sup>C</sup> denote that portion of the candidate’s vocabulary. Let τ<sub>A</sub> translate its sentences to the reference language.</p>
+    <div class="cf-math">∀ φ ∈ L(Σ<sub>A</sub><sup>C</sup>), &nbsp; A ⊨ φ &nbsp; ⇒ &nbsp; C ⊨ τ<sub>A</sub>(φ)</div>
+    <p>Part 2 uses BFO-2020-CL as the target for the corresponding BFO criterion. Matching labels or checking only explicitly asserted relationships can miss consequences derived through intermediary terms.</p>
+    <p class="cf-refs">{{cite(1,'D.5.2')}} {{cite(2,'4.6.5.2')}}</p>
+    <h3>8.1 Interoperability bridges</h3>
+    <p>A bridge is a separate ontology that relates independently developed vocabularies. For example, a bridge could connect CCO measurements to QUDT or gist, or relate CCO spatial descriptions to GeoSPARQL and RCC8. Intermediary classes and relations can express distinctions without changing either source ontology.</p>
+    <p>Evaluate each combination of core, optional extracts, external ontologies and bridges separately. Check consistency, class satisfiability, intended inferences and unexpected classifications or equivalences. Record new consequences in each source vocabulary and any loss of information. Distinguish logical consequences from results obtained by external computations.</p>
+    <p>A claim of conservativity over either source requires a separate proof for that source. A successful check of CCO together with QUDT and a bridge applies to that combination. It does not establish that QUDT independently extends CCO.</p>
+  </section>
+
+  <section id="serialization">
+    {{heading(9,'Serialization and data exchange')}}
+    <p>Turtle, RDF/XML and JSON-LD can encode RDF content. To check exact preservation, parse both artifacts and compare the resulting graphs or datasets up to a consistent one-to-one renaming of blank nodes.</p>
+    <p>Account for identifiers, literal forms, datatypes, language tags and named graphs. Fix the base identifiers, JSON-LD contexts and processing rules. Verify document boundaries and import resolution separately.</p>
+    <p>Different RDF graphs can express equivalent OWL theories. Conversely, a successful JSON-LD round trip establishes preservation of the graph under the stated conditions. It cannot establish equivalence with a stronger theory in another logic.</p>
+    <p>For exports to relational databases, property graphs or JSON schemas, specify the commitments the export preserves and those it omits.</p>
+    <p class="cf-refs"><a href="#rdf-source">RDF 1.1 Concepts and Abstract Syntax §§3.6 and 4.1</a></p>
+  </section>
+
+  <section id="common-logic">
+    {{heading(10,'Common Logic and CCO')}}
+    <p>We propose to follow the approach in Part 1 for relating the OWL 2 and Common Logic (CL) axiomatizations of CCO. Part 2 describes how BFO addresses consistency and interpretability.</p>
+    <h3>10.1 OWL and Common Logic</h3>
+    <p>Let C<sub>OWL</sub> and C<sub>CL</sub> be the two axiomatizations. Let <i>T</i> translate supported OWL expressions into CL. Let <i>B</i> contain any definitions needed to reconcile their signatures.</p>
+    <div class="cf-math">C<sub>CL</sub> ∪ B ⊨ T(C<sub>OWL</sub>)</div>
+    <p>To establish this result, prove the translation of every OWL axiom individually or supply a proof covering the full set.</p>
+    <div class="cf-math">∀ α ∈ C<sub>OWL</sub>, &nbsp; C<sub>CL</sub> ∪ B ⊨ T(α)</div>
+    <p>The additional definitions must conservatively extend the CL theory. In particular, they must introduce no new theorems expressible solely in its original vocabulary. This specific requirement for translation definitions is stronger than the general condition for domain extensions.</p>
+    <p class="cf-refs">{{cite(1,'4.2 4.3 4.4.5')}} {{cite(2,'4.8.1')}}</p>
+    <h3>10.2 Additional expressive resources</h3>
+    <p>Common Logic can express a relation between two entities and a time as a single three-place relation. An OWL representation may use a binary property with a corresponding temporal interpretation. Document how each supported construct and datatype is translated and identify additional CL commitments separately.</p>
+    <p>Common Logic Interchange Format (CLIF) is a notation for Common Logic. Rendering OWL in CLIF records the translated OWL commitments. An independently specified CCO theory may be stronger. Its adequacy and any claim of equivalence require separate evidence.</p>
+    <h3>10.3 Consistency of the Common Logic theory</h3>
+    <p>Document a model, the organization of the theory into modules and a reproducible way to check satisfaction. Specify the domain, the interpretation of each symbol and how to verify every axiom. If a reduced theory is used, justify the reductions and show how to restore the omitted definitions while preserving satisfaction.</p>
+    <p class="cf-refs">{{cite(1,'4.4.4')}} {{cite(2,'4.7')}} <a href="#cl-source">ISO/IEC 24707:2018</a></p>
+  </section>
+
+  <section id="automation">
+    {{heading(11,'Automated verification')}}
+    <p>Our long-term objective is to automate as much of the evaluation as possible. Each claim should lead to a set of questions that a reviewer can check independently.</p>
+    <table>
+      <caption>Proposed methods by task</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Method</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Consistency</th><td>Automated reasoning or a verified model</td></tr>
+        <tr><th scope="row">Class satisfiability</th><td>Test whether each class can have an instance</td></tr>
+        <tr><th scope="row">Reference retention</th><td>Check inclusion, then prove the remaining axioms</td></tr>
+        <tr><th scope="row">Inheritance</th><td>Compare asserted and inferred parent relationships</td></tr>
+        <tr><th scope="row">Profile soundness</th><td>Derive each translated profile axiom from the reference</td></tr>
+        <tr><th scope="row">Equivalence</th><td>Test entailment independently in both directions</td></tr>
+        <tr><th scope="row">RDF preservation</th><td>Check graph or dataset isomorphism</td></tr>
+        <tr><th scope="row">Bridges</th><td>Compare consequences before and after combining the sources</td></tr>
+        <tr><th scope="row">Conservativity</th><td>Use a proof, an applicable decision procedure or a verified counterexample</td></tr>
+        <tr><th scope="row">OWL to Common Logic</th><td>Translate axioms and use automated theorem proving</td></tr>
+        <tr><th scope="row">CL consistency</th><td>Construct a model and verify satisfaction</td></tr>
+      </tbody>
+    </table>
+    <h3>11.1 Proof obligations</h3>
+    <p>Suppose <i>A</i> is a finite theory consisting of axioms α₁ through αₙ. In the same logic, establishing that CCO entails each of those axioms suffices to establish that CCO entails the theory.</p>
+    <div class="cf-math">C ⊨ α₁, &nbsp; C ⊨ α₂, &nbsp; …, &nbsp; C ⊨ αₙ</div>
+    <p>Check consistency first. Record which axioms are already present, then submit the rest to a reasoner. When working across languages, first justify how the translation preserves consequences.</p>
+    <p>For example, to check whether every instance of class <i>X</i> must belong to class <i>Y</i>, test whether an instance of <i>X</i> outside <i>Y</i> is possible.</p>
+    <div class="cf-math">C ⊨ X ⊑ Y <span>if and only if</span> X ⊓ ¬Y <span>is unsatisfiable in C.</span></div>
+    <p>A model permitting such an instance refutes the proposed entailment. Unsatisfiability establishes it. Check <i>X</i> itself as well, since an impossible class is trivially a subclass of every class.</p>
+    <h3>11.2 Limits of automation</h3>
+    <p>Expert review is needed to assess textual definitions, the distinction between universals and defined classes, the suitability of a parent category and the faithfulness of a mapping. Available reasoning methods also depend on the language and the form of the claim.</p>
+    <p>Successful regression tests establish the results tested. A claim about all consequences requires a proof or a method shown to cover the entire claim. One verified counterexample can refute it.</p>
+  </section>
+
+  <section id="reporting">
+    {{heading(12,'Reporting conformance')}}
+    <p>Supply enough information for an independent reviewer to repeat the evaluation. Each finding applies only to the versions and scope reviewed.</p>
+    <table>
+      <caption>What to include in a conformance report</caption>
+      <thead><tr><th scope="col">Record</th><th scope="col">Include</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Candidate and reference</th><td>Artifact, release, modules, exact files and intended use</td></tr>
+        <tr><th scope="row">Dependencies</th><td>Resolved imports, versions, bridges and bundle choices</td></tr>
+        <tr><th scope="row">Claim</th><td>Relationship under review, protected vocabulary and scope</td></tr>
+        <tr><th scope="row">Interpretation</th><td>Logic, semantics, translation rules and additional definitions</td></tr>
+        <tr><th scope="row">Methods</th><td>Tools, versions, commands and relevant settings</td></tr>
+        <tr><th scope="row">Evidence</th><td>Proofs, models, tests, counterexamples and review decisions</td></tr>
+        <tr><th scope="row">Limitations</th><td>Omissions, unsupported constructs and unresolved questions</td></tr>
+      </tbody>
+    </table>
+    <h3>Report each requirement separately</h3>
+    <dl class="cf-outcomes">
+      <div><dt>Pass</dt><dd>The evidence establishes that the requirement is satisfied.</dd></div>
+      <div><dt>Fail</dt><dd>The evidence establishes a violation.</dd></div>
+      <div><dt>Unverified</dt><dd>The evidence does not settle the question. This includes a timeout, an unsupported construct or a missing proof.</dd></div>
+    </dl>
+    <p>One failed requirement defeats a claim. Otherwise, any unresolved requirement leaves it unverified. Repeat the affected checks when inputs, dependencies or mappings change.</p>
+    <p class="cf-refs">{{cite(1,'4.4.3 4.4.4 4.4.5 D.5')}} {{cite(2,'4.6.5.1 4.6.5.2 4.7 4.8.1')}}</p>
+  </section>
+
+  <section id="summary">
+    {{heading(13,'Summary of proposed conditions')}}
+    <p>Here <i>C</i> is the CCO reference, <i>E</i> an extension, <i>P</i> a profile and <i>A</i> another representation. Logical comparisons assume consistent theories and justified interpretations in a common language.</p>
+    <table>
+      <caption>Which claim are you making?</caption>
+      <thead><tr><th scope="col">Claim</th><th scope="col">What to establish</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#extension">Domain extension</a></th><td>E ⊨ C, with consistency and appropriate classification</td></tr>
+        <tr><th scope="row"><a href="#profiles">Sound profile</a></th><td>C ⊨ P, with coverage assessed separately</td></tr>
+        <tr><th scope="row"><a href="#equivalence">Equivalent representation</a></th><td>C ⊨ A and A ⊨ C</td></tr>
+        <tr><th scope="row"><a href="#conservativity">Conservative extension</a></th><td>E retains C and adds no consequence in the protected language</td></tr>
+        <tr><th scope="row"><a href="#mappings">Cross-language mapping</a></th><td>Consequences in the mapped sub-signature translate to reference consequences</td></tr>
+        <tr><th scope="row"><a href="#common-logic">OWL interpretability in CL</a></th><td>C<sub>CL</sub> ∪ B ⊨ T(C<sub>OWL</sub>), with conservative translation definitions</td></tr>
+        <tr><th scope="row"><a href="#serialization">Exact RDF serialization</a></th><td>Graph or dataset isomorphism</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="references">
+    <h2><span>§</span>References</h2>
+    {{clauses(1,'Requirements','https://www.iso.org/standard/71954.html',iso1)}}
+    {{clauses(2,'Basic Formal Ontology (BFO)','https://www.iso.org/standard/74572.html',iso2)}}
+    <h3>Supporting standards and research</h3>
+    <ul class="cf-bibliography">
+      <li id="cl-source"><a href="https://www.iso.org/standard/66249.html">ISO/IEC 24707:2018</a>. Common Logic (CL) — A framework for a family of logic-based languages.</li>
+      <li id="owl-source">W3C. <a href="https://www.w3.org/TR/owl2-direct-semantics/#Inference_Problems">OWL 2 Web Ontology Language Direct Semantics</a>, second edition, §2.5, Inference Problems.</li>
+      <li id="rdf-source">W3C. RDF 1.1 Concepts and Abstract Syntax, <a href="https://www.w3.org/TR/rdf11-concepts/#graph-isomorphism">§3.6, Graph Comparison</a> and <a href="https://www.w3.org/TR/rdf11-concepts/#section-dataset-isomorphism">§4.1, RDF Dataset Comparison</a>.</li>
+      <li id="survey">Botoeva, E., Konev, B., Lutz, C., Ryzhikov, V., Wolter, F. and Zakharyaschev, M. <a href="https://arxiv.org/abs/1804.07805">Inseparability and Conservative Extensions of Description Logic Ontologies: A Survey</a>.</li>
+    </ul>
+    <div class="jump">{{local('standards','Standards and alignment','','txtlink')}}{{source(repo+'/discussions','Discuss the proposal','message-circle')}}<a href="#contents" class="txtlink">Back to contents ↑</a></div>
+  </section>
+</article>
+</div>
+<script>
+(() => {
+  const nav = document.querySelector('.cf-contents details');
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+  const narrow = matchMedia('(max-width: 940px)');
+  function resize() { nav.open = !narrow.matches; }
+  resize();
+  narrow.addEventListener('change', resize);
+  nav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && narrow.matches && nav.open) {
+      nav.open = false;
+      nav.querySelector('summary').focus({preventScroll:true});
+    }
+  });
+  nav.addEventListener('click', event => {
+    if (narrow.matches && event.target.closest('a')) nav.open = false;
+  });
+  document.querySelector('a[href="#contents"]').addEventListener('click', () => { nav.open = true; });
+  // Section navigation and the comparison remain readable without scripting.
+  let active = -1;
+  function update() {
+    let index = 0;
+    for (let i = 1; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top > innerHeight * .24) break;
+      index = i;
+    }
+    if (index === active) return;
+    if (active !== -1) links[active].removeAttribute('aria-current');
+    links[index].setAttribute('aria-current', 'location');
+    if (!narrow.matches && nav.open) {
+      const item = links[index].getBoundingClientRect();
+      const view = nav.parentElement.getBoundingClientRect();
+      if (item.bottom > view.bottom) nav.parentElement.scrollTop += item.bottom - view.bottom;
+      if (item.top < view.top) nav.parentElement.scrollTop -= view.top - item.top;
+    }
+    active = index;
+  }
+  update();
+  addEventListener('scroll', update, {passive:true});
+  addEventListener('resize', update);
+
+  // These two results are specific to the four stated axioms. No reasoner runs in the browser.
+  const controls = document.querySelector('.cf-controls');
+  const verdict = document.getElementById('cf-verdict');
+  const reason = document.getElementById('cf-reason');
+  const result = document.getElementById('cf-result');
+  const omitted = [result.textContent, verdict.textContent, reason.textContent];
+  const retained = ['Yes', 'Equivalent on these axioms.', 'The copy rules out overlap and retains all four axioms. Each theory entails the other.'];
+  function compare() {
+    const keep = controls.querySelector('input:checked').value === 'keep';
+    [result.textContent, verdict.textContent, reason.textContent] = keep ? retained : omitted;
+  }
+  controls.hidden = false;
+  controls.addEventListener('change', compare);
+  addEventListener('pageshow', compare);
+  compare();
+})();
+</script>

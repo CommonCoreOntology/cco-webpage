@@ -1,0 +1,17 @@
+title: A physical basis for pumping
+version: 3.0.0-draft
+requires: []
+note: Assume this pump needs its installed coupling to transfer fluid through the outlet. The coupling
+  supplies a material basis for that function. R4 concerns the shape of the pump at the outlet.
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grTransfer", "ex:grPump"]
+    types: [["ex:grPump", "cco:ont00000116"], ["ex:grTransfer", "cco:ont00000323"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:grPump", "ex:grCoupling"]
+    types: [["ex:grCoupling", "cco:ont00000995"]]
+  - use: BE06
+    form: "bfo:0000218"
+    values: ["ex:grTransfer", "ex:grCoupling"]

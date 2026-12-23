@@ -1,0 +1,26 @@
+title: Two value reports · proposal
+version: 3.0.0-draft
+requires:
+- M6
+note: The proposed reporting pattern gives two distinct expressions of one result, 1.0 in and 2.54 cm.
+  The numbers are supplied. No conversion rule or second determination is asserted.
+proposal:
+- Measurement proposal
+steps:
+  - use: ME04
+    form: "m:reportsValueOf"
+    values: ["ex:inchReport", "ex:lengthResult"]
+    types: [["ex:inchReport", "m:MeasurementValueReport"], ["ex:inchReport", "m:DecimalValueReport"]]
+  - use: ME04
+    form: "m:reportsValueOf"
+    values: ["ex:cmReport", "ex:lengthResult"]
+    types: [["ex:cmReport", "m:MeasurementValueReport"], ["ex:cmReport", "m:DecimalValueReport"]]
+  - use: ME05
+    form: "m:reportedDecimal + m:reportedIn"
+    values: ["ex:inchReport", "1.0", "cco:ont00001677"]
+  - use: ME05
+    form: "m:reportedDecimal + m:reportedIn"
+    values: ["ex:cmReport", "2.54", "cco:ont00001397"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:inchReport", "ex:cmReport"]

@@ -72,3 +72,11 @@ class PatternTests(unittest.TestCase):
     def test_term_conflict(self):
         with self.assertRaisesRegex(ValueError, "conflicting definition"):
             self.make(terms={"ex:structure": ["Another idea", "Example", "instance"]})
+
+    def test_stable_step_numbers(self):
+        b = {"title": "Step numbers", "version": "1.0.0"}
+        step = {"use": "BE01", "form": "bfo:0000197", "values": ["ex:structure", "ex:crystal"]}
+        for number, msg in [(0, "invalid"), (True, "invalid"), (1, "duplicate")]:
+            with self.subTest(number=number), self.assertRaisesRegex(ValueError, msg + " step number"):
+                self.file.write_text(yaml.safe_dump(dict(b, steps=[step, dict(step, number=number)])))
+                catalog(self.root)

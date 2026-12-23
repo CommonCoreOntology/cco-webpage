@@ -1,0 +1,22 @@
+title: An employer assigns duties
+version: 3.0.0-draft
+requires:
+- A210
+note: The company assigns Jane duties for compensation. Her participation in the assignment is recorded.
+  The interval covers the assignment process and leaves open whether or when she performed the work.
+steps:
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:dbaCompany", "ex:dbaAssignment"]
+    types: [["ex:dbaAssignment", "cco:ont00002071"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:dbaPerson", "ex:dbaAssignment"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:dbaAssignment", "ex:dbaAssignmentSpan"]
+    types: [["ex:dbaAssignmentSpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:dbaAssignmentSpan", "ex:dbaPeriod"]
+    types: [["ex:dbaPeriod", "cco:ont00000211"]]

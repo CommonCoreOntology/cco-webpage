@@ -1,0 +1,60 @@
+title: A ZIP code on an address form
+version: 3.0.0-draft
+requires:
+- A310
+note: The field displays 43215. The example assumes a documented delivery area for that code and a building
+  in that area. The digits alone establish no political boundary.
+overview:
+  text: The field displays “43215”. The code designates a postal delivery area.
+  steps:
+  - A311.10
+  - A311.11
+  - A311.12
+  - A311.13
+steps:
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:addrHome", "ex:addrPostalArea"]
+    types: [["ex:addrPostalArea", "cco:ont00000472"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:addrForm", "ex:addrCityField"]
+    types: [["ex:addrCityField", "cco:ont00001243"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ex:addrCityField", "ex:addrCityId"]
+    types: [["ex:addrCityId", "cco:ont00000686"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:addrCityId", "ex:addrCity"]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:addrCityField", "\"Columbus\""]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:addrForm", "ex:addrStateField"]
+    types: [["ex:addrStateField", "cco:ont00001243"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ex:addrStateField", "ex:addrStateId"]
+    types: [["ex:addrStateId", "cco:ont00000686"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:addrStateId", "ex:addrState"]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:addrStateField", "\"Ohio\""]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:addrForm", "ex:addrZIPField"]
+    types: [["ex:addrZIPField", "cco:ont00001243"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ex:addrZIPField", "ex:addrZIPId"]
+    types: [["ex:addrZIPId", "cco:ont00000686"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:addrZIPId", "ex:addrPostalArea"]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:addrZIPField", "\"43215\""]

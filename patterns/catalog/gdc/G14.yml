@@ -1,0 +1,25 @@
+title: The proposal and the ratification
+version: 3.0.0-draft
+requires:
+- G13
+note: Article V provides the rules for the ratification completed in 1992. The 1991 inventory refers
+  to the 1789 proposal. A reference to that proposal does not make the pay clause part of the 1991 text.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcProposal", "ex:gdcPayClause"]
+    types: [["ex:gdcProposal", "cco:ont00000958"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcInventory91", "ex:gdcHistoryEntry"]
+    types: [["ex:gdcHistoryEntry", "cco:ont00000686"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcHistoryEntry", "ex:gdcProposal"]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:gdcArticleV", "ex:gdcRatification"]
+    types: [["ex:gdcRatification", "bfo:0000015"]]
+  - use: IN01
+    form: "cco:ont00001808"
+    values: ["ex:gdcInventory93", "ex:gdcRatification"]

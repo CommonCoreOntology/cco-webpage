@@ -1,0 +1,947 @@
+{
+  "BE01": {
+    "name": "Quality and bearer",
+    "group": "Bearers, roles and grounds",
+    "kind": "one",
+    "form": "Attach a quality to its bearer. The same relational quality can have several bearers.",
+    "properties": [
+      "bfo:0000197",
+      "bfo:0000196"
+    ],
+    "forms": {
+      "bfo:0000197": [
+        "bfo:0000197"
+      ],
+      "bfo:0000196": [
+        "bfo:0000196"
+      ]
+    }
+  },
+  "BE02": {
+    "name": "Realizable and bearer",
+    "group": "Bearers, roles and grounds",
+    "kind": "one",
+    "form": "Bind a role, function or disposition to its bearer. Keep its actual class.",
+    "properties": [
+      "bfo:0000197",
+      "bfo:0000196"
+    ],
+    "forms": {
+      "bfo:0000196": [
+        "bfo:0000196"
+      ],
+      "bfo:0000197": [
+        "bfo:0000197"
+      ]
+    }
+  },
+  "BE03": {
+    "name": "Organizational context",
+    "group": "Bearers, roles and grounds",
+    "kind": "one",
+    "form": "Place the role in the context of an organization.",
+    "properties": [
+      "cco:ont00001992"
+    ],
+    "forms": {
+      "cco:ont00001992": [
+        "cco:ont00001992"
+      ]
+    }
+  },
+  "BE04": {
+    "name": "Role of an aggregate",
+    "group": "Bearers, roles and grounds",
+    "kind": "one",
+    "form": "Connect the role to its aggregate via the explicit aggregate relation.",
+    "properties": [
+      "cco:ont00001799"
+    ],
+    "forms": {
+      "cco:ont00001799": [
+        "cco:ont00001799"
+      ]
+    }
+  },
+  "BE05": {
+    "name": "Qualitative ground",
+    "group": "Bearers, roles and grounds",
+    "kind": "one",
+    "form": "Relate a realizable to its grounding quality. The catalog also uses the reverse direction.",
+    "properties": [
+      "cco:ont00002085",
+      "cco:ont00002086"
+    ],
+    "forms": {
+      "cco:ont00002085": [
+        "cco:ont00002085"
+      ],
+      "cco:ont00002086": [
+        "cco:ont00002086"
+      ]
+    }
+  },
+  "BE06": {
+    "name": "Material basis",
+    "group": "Bearers, roles and grounds",
+    "kind": "one",
+    "form": "Connect a disposition or function to its material basis.",
+    "properties": [
+      "bfo:0000218"
+    ],
+    "forms": {
+      "bfo:0000218": [
+        "bfo:0000218"
+      ]
+    }
+  },
+  "BE07": {
+    "name": "Specific dependence",
+    "group": "Bearers, roles and grounds",
+    "kind": "one",
+    "form": "A dependent entity specifically depends on another entity, as with a role and a particular mark.",
+    "properties": [
+      "bfo:0000195"
+    ],
+    "forms": {
+      "bfo:0000195": [
+        "bfo:0000195"
+      ]
+    }
+  },
+  "BE08": {
+    "name": "Concretization",
+    "group": "Bearers, roles and grounds",
+    "kind": "one",
+    "form": "A particular quality, role or process concretizes a generically dependent continuant. Keep the concretizer’s type.",
+    "properties": [
+      "bfo:0000059"
+    ],
+    "forms": {
+      "bfo:0000059": [
+        "bfo:0000059"
+      ]
+    }
+  },
+  "PR01": {
+    "name": "Participation",
+    "group": "Processes and participation",
+    "kind": "one",
+    "form": "Connect a participant and a process. Preserve the explicit direction.",
+    "properties": [
+      "bfo:0000056",
+      "bfo:0000057"
+    ],
+    "forms": {
+      "bfo:0000057": [
+        "bfo:0000057"
+      ],
+      "bfo:0000056": [
+        "bfo:0000056"
+      ]
+    }
+  },
+  "PR02": {
+    "name": "Agency",
+    "group": "Processes and participation",
+    "kind": "one",
+    "form": "Connect an agent to the act in which it acts. Do not upgrade plain participation to agency.",
+    "properties": [
+      "cco:ont00001787",
+      "cco:ont00001833"
+    ],
+    "forms": {
+      "cco:ont00001787": [
+        "cco:ont00001787"
+      ],
+      "cco:ont00001833": [
+        "cco:ont00001833"
+      ]
+    }
+  },
+  "PR03": {
+    "name": "Realization",
+    "group": "Processes and participation",
+    "kind": "one",
+    "form": "A process realizes a role, function or disposition. The bearer and its involvement are checked separately.",
+    "properties": [
+      "bfo:0000055"
+    ],
+    "forms": {
+      "bfo:0000055": [
+        "bfo:0000055"
+      ]
+    }
+  },
+  "PR04": {
+    "name": "Process input or output",
+    "group": "Processes and participation",
+    "kind": "one",
+    "form": "Select the input or output position of the item in a process. The two positions are distinct.",
+    "properties": [
+      "cco:ont00001921",
+      "cco:ont00001986"
+    ],
+    "forms": {
+      "cco:ont00001986": [
+        "cco:ont00001986"
+      ],
+      "cco:ont00001921": [
+        "cco:ont00001921"
+      ]
+    }
+  },
+  "PR05": {
+    "name": "Use of a resource",
+    "group": "Processes and participation",
+    "kind": "one",
+    "form": "Identify what the acting entity uses.",
+    "properties": [
+      "cco:ont00001813"
+    ],
+    "forms": {
+      "cco:ont00001813": [
+        "cco:ont00001813"
+      ]
+    }
+  },
+  "PR06": {
+    "name": "Object of an act",
+    "group": "Processes and participation",
+    "kind": "one",
+    "form": "Record the object of an act, such as the thing owned.",
+    "properties": [
+      "cco:ont00001778"
+    ],
+    "forms": {
+      "cco:ont00001778": [
+        "cco:ont00001778"
+      ]
+    }
+  },
+  "PR07": {
+    "name": "Communication endpoints",
+    "group": "Processes and participation",
+    "kind": "pair",
+    "form": "Bind sender and recipient to the same communication. Add the content separately.",
+    "properties": [
+      "cco:ont00001844",
+      "cco:ont00001922"
+    ],
+    "forms": {
+      "cco:ont00001844 + cco:ont00001922": [
+        "cco:ont00001844",
+        "cco:ont00001922"
+      ]
+    }
+  },
+  "PR08": {
+    "name": "Causal connection",
+    "group": "Processes and participation",
+    "kind": "one",
+    "form": "Assert causation between two occurrences. Ordering alone is weaker.",
+    "properties": [
+      "cco:ont00001803"
+    ],
+    "forms": {
+      "cco:ont00001803": [
+        "cco:ont00001803"
+      ]
+    }
+  },
+  "WH01": {
+    "name": "Continuant part",
+    "group": "Parts and membership",
+    "kind": "one",
+    "form": "Connect a continuant with a component, clause, field or other continuant part.",
+    "properties": [
+      "bfo:0000178",
+      "bfo:0000176"
+    ],
+    "forms": {
+      "bfo:0000178": [
+        "bfo:0000178"
+      ],
+      "bfo:0000176": [
+        "bfo:0000176"
+      ]
+    }
+  },
+  "WH02": {
+    "name": "Aggregate member",
+    "group": "Parts and membership",
+    "kind": "one",
+    "form": "Connect an aggregate to a member. This differs from the component relation.",
+    "properties": [
+      "bfo:0000115"
+    ],
+    "forms": {
+      "bfo:0000115": [
+        "bfo:0000115"
+      ]
+    }
+  },
+  "WH03": {
+    "name": "Process or occurrent part",
+    "group": "Parts and membership",
+    "kind": "one",
+    "form": "Pick the exact CCO process-part or BFO occurrent-part relation and its direction.",
+    "properties": [
+      "cco:ont00001777",
+      "cco:ont00001857",
+      "bfo:0000117",
+      "bfo:0000132"
+    ],
+    "forms": {
+      "cco:ont00001777": [
+        "cco:ont00001777"
+      ],
+      "bfo:0000117": [
+        "bfo:0000117"
+      ],
+      "cco:ont00001857": [
+        "cco:ont00001857"
+      ],
+      "bfo:0000132": [
+        "bfo:0000132"
+      ]
+    }
+  },
+  "IN01": {
+    "name": "Information and its target",
+    "group": "Information and records",
+    "kind": "one",
+    "form": "Select the asserted relation to an identified target. Keep aboutness, designation, prescription, representation, description and condition description distinct.",
+    "properties": [
+      "cco:ont00001808",
+      "cco:ont00001916",
+      "cco:ont00001942",
+      "cco:ont00001938",
+      "cco:ont00001982",
+      "cco:ont00001980"
+    ],
+    "forms": {
+      "cco:ont00001942": [
+        "cco:ont00001942"
+      ],
+      "cco:ont00001916": [
+        "cco:ont00001916"
+      ],
+      "cco:ont00001980": [
+        "cco:ont00001980"
+      ],
+      "cco:ont00001982": [
+        "cco:ont00001982"
+      ],
+      "cco:ont00001808": [
+        "cco:ont00001808"
+      ],
+      "cco:ont00001938": [
+        "cco:ont00001938"
+      ]
+    }
+  },
+  "IN02": {
+    "name": "Content and physical carrier",
+    "group": "Information and records",
+    "kind": "one",
+    "form": "Link the same information to a bearer using the asserted direction. A second use can add another carrier.",
+    "properties": [
+      "bfo:0000084",
+      "bfo:0000101"
+    ],
+    "forms": {
+      "bfo:0000084": [
+        "bfo:0000084"
+      ],
+      "bfo:0000101": [
+        "bfo:0000101"
+      ]
+    }
+  },
+  "IN03": {
+    "name": "Text on a carrier",
+    "group": "Information and records",
+    "kind": "one",
+    "form": "Record literal text on the physical carrier or note. Matching text never merges contents.",
+    "properties": [
+      "ex:printedText",
+      "ur:inscription"
+    ],
+    "forms": {
+      "ex:printedText": [
+        "ex:printedText"
+      ],
+      "ur:inscription": [
+        "ur:inscription"
+      ]
+    }
+  },
+  "IN06": {
+    "name": "Dated utterance",
+    "group": "Information and records",
+    "kind": "chain",
+    "form": "Connect an expression to its utterance and record the calendar date on that utterance.",
+    "properties": [
+      "ur:context",
+      "ur:date"
+    ],
+    "forms": {
+      "ur:context + ur:date": [
+        "ur:context",
+        "ur:date"
+      ]
+    }
+  },
+  "ME01": {
+    "name": "Result and measured entity",
+    "group": "Measurement and specification",
+    "kind": "one",
+    "form": "Relate a result to its subject. Keep general, ordinal and ratio measurement distinct, including stated inverses.",
+    "properties": [
+      "cco:ont00001966",
+      "cco:ont00001983",
+      "cco:ont00001811",
+      "cco:ont00001965",
+      "cco:ont00001904"
+    ],
+    "forms": {
+      "cco:ont00001983": [
+        "cco:ont00001983"
+      ],
+      "cco:ont00001966": [
+        "cco:ont00001966"
+      ],
+      "cco:ont00001965": [
+        "cco:ont00001965"
+      ],
+      "cco:ont00001904": [
+        "cco:ont00001904"
+      ],
+      "cco:ont00001811": [
+        "cco:ont00001811"
+      ]
+    }
+  },
+  "ME02": {
+    "name": "Measured value on a field",
+    "group": "Measurement and specification",
+    "kind": "either",
+    "form": "Use the same field for a written number and measurement unit. Keep the original numerical predicate.",
+    "properties": [
+      "cco:ont00001863",
+      "ex:writtenDecimal"
+    ],
+    "forms": {
+      "cco:ont00001863 + ex:writtenDecimal": [
+        "cco:ont00001863",
+        "ex:writtenDecimal"
+      ]
+    }
+  },
+  "ME03": {
+    "name": "Specified value on a field",
+    "group": "Measurement and specification",
+    "kind": "pair",
+    "form": "A specification field carries the unit and bears the written number. This is a design requirement.",
+    "properties": [
+      "bfo:0000101",
+      "ex:writtenDecimal"
+    ],
+    "forms": {
+      "bfo:0000101 + ex:writtenDecimal": [
+        "bfo:0000101",
+        "ex:writtenDecimal"
+      ]
+    }
+  },
+  "ME04": {
+    "name": "Report of a result",
+    "group": "Measurement and specification",
+    "kind": "one",
+    "form": "Connect a value report to the measurement result it expresses.",
+    "properties": [
+      "m:reportsValueOf"
+    ],
+    "forms": {
+      "m:reportsValueOf": [
+        "m:reportsValueOf"
+      ]
+    }
+  },
+  "ME05": {
+    "name": "Reported number and unit",
+    "group": "Measurement and specification",
+    "kind": "pair",
+    "form": "Attach the decimal and unit to the same proposed value report.",
+    "properties": [
+      "m:reportedDecimal",
+      "m:reportedIn"
+    ],
+    "forms": {
+      "m:reportedDecimal + m:reportedIn": [
+        "m:reportedDecimal",
+        "m:reportedIn"
+      ]
+    }
+  },
+  "ME06": {
+    "name": "Reported parameter",
+    "group": "Measurement and specification",
+    "kind": "one",
+    "form": "Name the particular parameter in a report.",
+    "properties": [
+      "m:reportsParameter"
+    ],
+    "forms": {
+      "m:reportsParameter": [
+        "m:reportsParameter"
+      ]
+    }
+  },
+  "ME07": {
+    "name": "Ordinal grade",
+    "group": "Measurement and specification",
+    "kind": "one",
+    "form": "Record the grade code on the report.",
+    "properties": [
+      "ex:gradeCode"
+    ],
+    "forms": {
+      "ex:gradeCode": [
+        "ex:gradeCode"
+      ]
+    }
+  },
+  "ME08": {
+    "name": "Measurement reference time",
+    "group": "Measurement and specification",
+    "kind": "one",
+    "form": "Connect a measurement result to its time of reference.",
+    "properties": [
+      "ex:referenceTime"
+    ],
+    "forms": {
+      "ex:referenceTime": [
+        "ex:referenceTime"
+      ]
+    }
+  },
+  "ME09": {
+    "name": "Unit lookup",
+    "group": "Measurement and specification",
+    "kind": "one",
+    "form": "Supply an external QUDT code for the unit. The reference is a lookup, without asserting identity.",
+    "properties": [
+      "bridge:unitCode"
+    ],
+    "forms": {
+      "bridge:unitCode": [
+        "bridge:unitCode"
+      ]
+    }
+  },
+  "ME10": {
+    "name": "Required quantity",
+    "group": "Measurement and specification",
+    "kind": "one",
+    "form": "State the listed number of parts. This literal does not impose an OWL cardinality restriction.",
+    "properties": [
+      "ex:requiredCount"
+    ],
+    "forms": {
+      "ex:requiredCount": [
+        "ex:requiredCount"
+      ]
+    }
+  },
+  "TM01": {
+    "name": "Occurrence and time",
+    "group": "Time and ordering",
+    "kind": "one",
+    "form": "Connect a process or event to the temporal region it occupies.",
+    "properties": [
+      "bfo:0000199"
+    ],
+    "forms": {
+      "bfo:0000199": [
+        "bfo:0000199"
+      ]
+    }
+  },
+  "TM02": {
+    "name": "Temporal part",
+    "group": "Time and ordering",
+    "kind": "one",
+    "form": "Add a temporal part to a larger whole in either stated direction.",
+    "properties": [
+      "bfo:0000121",
+      "bfo:0000139"
+    ],
+    "forms": {
+      "bfo:0000139": [
+        "bfo:0000139"
+      ],
+      "bfo:0000121": [
+        "bfo:0000121"
+      ]
+    }
+  },
+  "TM03": {
+    "name": "Precedence",
+    "group": "Time and ordering",
+    "kind": "one",
+    "form": "Order two occurrences without asserting causation.",
+    "properties": [
+      "bfo:0000063",
+      "bfo:0000062"
+    ],
+    "forms": {
+      "bfo:0000063": [
+        "bfo:0000063"
+      ],
+      "bfo:0000062": [
+        "bfo:0000062"
+      ]
+    }
+  },
+  "TM04": {
+    "name": "Interval relation",
+    "group": "Time and ordering",
+    "kind": "one",
+    "form": "Select the precise interval relation and direction, such as starts, finishes, meets, during or before.",
+    "properties": [
+      "cco:ont00001923",
+      "cco:ont00001814",
+      "cco:ont00001875",
+      "cco:ont00001821",
+      "cco:ont00001896",
+      "cco:ont00001869",
+      "cco:ont00001940"
+    ],
+    "forms": {
+      "cco:ont00001940": [
+        "cco:ont00001940"
+      ],
+      "cco:ont00001869": [
+        "cco:ont00001869"
+      ],
+      "cco:ont00001814": [
+        "cco:ont00001814"
+      ],
+      "cco:ont00001923": [
+        "cco:ont00001923"
+      ],
+      "cco:ont00001896": [
+        "cco:ont00001896"
+      ],
+      "cco:ont00001875": [
+        "cco:ont00001875"
+      ],
+      "cco:ont00001821": [
+        "cco:ont00001821"
+      ]
+    }
+  },
+  "TM05": {
+    "name": "Instant within or bounding an interval",
+    "group": "Time and ordering",
+    "kind": "one",
+    "form": "Select first instant, last instant or interior instant and retain its direction.",
+    "properties": [
+      "bfo:0000222",
+      "bfo:0000224",
+      "cco:ont00001848"
+    ],
+    "forms": {
+      "cco:ont00001848": [
+        "cco:ont00001848"
+      ],
+      "bfo:0000222": [
+        "bfo:0000222"
+      ],
+      "bfo:0000224": [
+        "bfo:0000224"
+      ]
+    }
+  },
+  "TM06": {
+    "name": "Observation timestamp",
+    "group": "Time and ordering",
+    "kind": "pair",
+    "form": "Connect an observation record to an instant and preserve its literal timestamp on the record.",
+    "properties": [
+      "ex:observationTime",
+      "ex:recordTime"
+    ],
+    "forms": {
+      "ex:observationTime + ex:recordTime": [
+        "ex:observationTime",
+        "ex:recordTime"
+      ]
+    }
+  },
+  "SP01": {
+    "name": "Location of a continuant",
+    "group": "Space and movement",
+    "kind": "one",
+    "form": "Link what is located to a location using the stated direction.",
+    "properties": [
+      "bfo:0000171",
+      "bfo:0000124"
+    ],
+    "forms": {
+      "bfo:0000171": [
+        "bfo:0000171"
+      ],
+      "bfo:0000124": [
+        "bfo:0000124"
+      ]
+    }
+  },
+  "SP02": {
+    "name": "Occurrence at a place",
+    "group": "Space and movement",
+    "kind": "one",
+    "form": "Relate an event to where it occurs.",
+    "properties": [
+      "cco:ont00001918"
+    ],
+    "forms": {
+      "cco:ont00001918": [
+        "cco:ont00001918"
+      ]
+    }
+  },
+  "SP03": {
+    "name": "Spatial occupation",
+    "group": "Space and movement",
+    "kind": "one",
+    "form": "Connect an occupant to the spatial region it occupies.",
+    "properties": [
+      "bfo:0000210"
+    ],
+    "forms": {
+      "bfo:0000210": [
+        "bfo:0000210"
+      ]
+    }
+  },
+  "SP04": {
+    "name": "Spatial part",
+    "group": "Space and movement",
+    "kind": "one",
+    "form": "Connect a spatial whole and its spatial part.",
+    "properties": [
+      "cco:ont00001855",
+      "cco:ont00001944"
+    ],
+    "forms": {
+      "cco:ont00001855": [
+        "cco:ont00001855"
+      ],
+      "cco:ont00001944": [
+        "cco:ont00001944"
+      ]
+    }
+  },
+  "SP05": {
+    "name": "External connection",
+    "group": "Space and movement",
+    "kind": "one",
+    "form": "Record external connection between the two particular entities.",
+    "properties": [
+      "cco:ont00001931"
+    ],
+    "forms": {
+      "cco:ont00001931": [
+        "cco:ont00001931"
+      ]
+    }
+  },
+  "SP06": {
+    "name": "Coordinate pair",
+    "group": "Space and movement",
+    "kind": "pair",
+    "form": "Keep latitude and longitude on the same record or carrier.",
+    "properties": [
+      "cco:ont00001766",
+      "cco:ont00001764"
+    ],
+    "forms": {
+      "cco:ont00001766 + cco:ont00001764": [
+        "cco:ont00001766",
+        "cco:ont00001764"
+      ]
+    }
+  },
+  "SP07": {
+    "name": "Track or sample",
+    "group": "Space and movement",
+    "kind": "one",
+    "form": "Select the track for a movement or the sample for a specific change. Preserve the two predicates.",
+    "properties": [
+      "ex:movementTrack",
+      "ex:trackSample"
+    ],
+    "forms": {
+      "ex:movementTrack": [
+        "ex:movementTrack"
+      ],
+      "ex:trackSample": [
+        "ex:trackSample"
+      ]
+    }
+  },
+  "SP08": {
+    "name": "Projection",
+    "group": "Space and movement",
+    "kind": "one",
+    "form": "Project a track or a point onto its corresponding ground representation.",
+    "properties": [
+      "ex:projectsTo"
+    ],
+    "forms": {
+      "ex:projectsTo": [
+        "ex:projectsTo"
+      ]
+    }
+  },
+  "SP09": {
+    "name": "Location specification",
+    "group": "Space and movement",
+    "kind": "one",
+    "form": "Connect the location record to what it locates.",
+    "properties": [
+      "g:specifiesLocationOf"
+    ],
+    "forms": {
+      "g:specifiesLocationOf": [
+        "g:specifiesLocationOf"
+      ]
+    }
+  },
+  "SP10": {
+    "name": "Spatial reference system",
+    "group": "Space and movement",
+    "kind": "one",
+    "form": "Identify the system used to interpret the record.",
+    "properties": [
+      "g:usesSpatialReferenceSystem"
+    ],
+    "forms": {
+      "g:usesSpatialReferenceSystem": [
+        "g:usesSpatialReferenceSystem"
+      ]
+    }
+  },
+  "LG01": {
+    "name": "Distinguish individuals",
+    "group": "Classification and logic",
+    "kind": "difference",
+    "form": "State pairwise difference or an explicit AllDifferent list. Preserve original membership and serialization.",
+    "properties": [
+      "owl:differentFrom"
+    ],
+    "forms": {
+      "owl:differentFrom": [
+        "owl:differentFrom"
+      ]
+    }
+  },
+  "LG02": {
+    "name": "Subclass",
+    "group": "Classification and logic",
+    "kind": "one",
+    "form": "Include a superclass condition in a class expression or connect a named class to its superclass.",
+    "properties": [
+      "rdfs:subClassOf"
+    ],
+    "forms": {
+      "rdfs:subClassOf": [
+        "rdfs:subClassOf"
+      ]
+    }
+  },
+  "LG03": {
+    "name": "Restrict the targets of one information item",
+    "group": "Classification and logic",
+    "kind": "individual-only",
+    "form": "Use only to constrain every potential target to the anonymous class. A target need not exist.",
+    "properties": [],
+    "forms": {
+      "individual-only / cco:ont00001942": [
+        "cco:ont00001942"
+      ],
+      "individual-only / cco:ont00001982": [
+        "cco:ont00001982"
+      ],
+      "individual-only / cco:ont00001938": [
+        "cco:ont00001938"
+      ],
+      "individual-only / cco:ont00001916": [
+        "cco:ont00001916"
+      ]
+    }
+  },
+  "LG04": {
+    "name": "Require a target for each member of a class",
+    "group": "Classification and logic",
+    "kind": "some",
+    "form": "Instances of the class must have at least one filler of the specified type.",
+    "properties": [],
+    "forms": {
+      "some / bfo:0000196": [
+        "bfo:0000196"
+      ],
+      "some / cco:ont00001917": [
+        "cco:ont00001917"
+      ],
+      "some / ur:origin": [
+        "ur:origin"
+      ],
+      "some / bfo:0000178": [
+        "bfo:0000178"
+      ],
+      "some / bfo:0000056": [
+        "bfo:0000056"
+      ],
+      "some / bfo:0000057": [
+        "bfo:0000057"
+      ],
+      "some / bfo:0000117": [
+        "bfo:0000117"
+      ],
+      "some / ur:target": [
+        "ur:target"
+      ],
+      "some / bfo:0000222": [
+        "bfo:0000222"
+      ]
+    }
+  },
+  "LG06": {
+    "name": "Fix a value for a class",
+    "group": "Classification and logic",
+    "kind": "value",
+    "form": "Use a class-level hasValue restriction with an individual or literal. Keep its object or data form.",
+    "properties": [],
+    "forms": {
+      "value individual / bfo:0000171": [
+        "bfo:0000171"
+      ],
+      "value individual / ur:origin": [
+        "ur:origin"
+      ],
+      "value individual / bfo:0000057": [
+        "bfo:0000057"
+      ],
+      "value individual / bfo:0000199": [
+        "bfo:0000199"
+      ],
+      "value literal / ur:time": [
+        "ur:time"
+      ]
+    }
+  }
+}

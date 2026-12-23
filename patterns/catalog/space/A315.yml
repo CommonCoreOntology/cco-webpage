@@ -1,0 +1,57 @@
+title: An observation during Flight 323
+version: 3.0.0-draft
+requires:
+- A314
+- S6
+note: Each record describes a change of position and a point on the aircraft track. Its time falls within
+  the flight interval. The recorded timestamp alone does not identify the beginning or end of that change.
+overview:
+  text: The first observation links a position change and track point to a recorded time.
+  steps:
+  - A315.1
+  - A315.2
+  - A315.3
+  - A315.4
+steps:
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:airObservation1", "ex:airChange1"]
+    types: [["ex:airObservation1", "cco:ont00000853"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:airObservation1", "ex:airPoint1"]
+  - use: TM06
+    form: "ex:observationTime + ex:recordTime"
+    values: ["ex:airObservation1", "ex:airInstant1", "\"2016-10-28T11:15:44-04:00\"^^xsd:dateTime"]
+    types: [["ex:airInstant1", "cco:ont00000223"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:airInstant1", "ex:wholeSpan"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:airObservation2", "ex:airChange2"]
+    types: [["ex:airObservation2", "cco:ont00000853"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:airObservation2", "ex:airPoint2"]
+  - use: TM06
+    form: "ex:observationTime + ex:recordTime"
+    values: ["ex:airObservation2", "ex:airInstant2", "\"2016-10-28T12:31:14-04:00\"^^xsd:dateTime"]
+    types: [["ex:airInstant2", "cco:ont00000223"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:airInstant2", "ex:wholeSpan"]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:airObservation3", "ex:airChange3"]
+    types: [["ex:airObservation3", "cco:ont00000853"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:airObservation3", "ex:airPoint3"]
+  - use: TM06
+    form: "ex:observationTime + ex:recordTime"
+    values: ["ex:airObservation3", "ex:airInstant3", "\"2016-10-28T14:30:40-04:00\"^^xsd:dateTime"]
+    types: [["ex:airInstant3", "cco:ont00000223"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:airInstant3", "ex:wholeSpan"]

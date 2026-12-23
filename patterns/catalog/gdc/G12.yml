@@ -1,0 +1,26 @@
+title: The U.S. Constitution and its 1991 text
+version: 3.0.0-draft
+requires: []
+note: An illustrative 1991 inventory describes the continuing constitutional instrument. Its selected
+  entry designates the fixed text. Continuity is a modeling assumption. The companion test records the
+  exclusion of the pay clause explicitly.
+steps:
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:gdcInventory91", "ex:gdcConstitution"]
+    types: [["ex:gdcConstitution", "cco:ont00000958"], ["ex:gdcInventory91", "cco:ont00000853"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcInventory91", "ex:gdcEditionField91"]
+    types: [["ex:gdcEditionField91", "cco:ont00000686"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcEditionField91", "ex:gdcVersion91"]
+    types: [["ex:gdcVersion91", "cco:ont00000958"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcVersion91", "ex:gdcConstitution"]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcVersion91", "ex:gdcArticleV"]
+    types: [["ex:gdcArticleV", "cco:ont00000965"]]

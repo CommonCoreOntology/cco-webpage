@@ -1,6 +1,13 @@
 title: Value report
-version: 0.2.0
-requires: [M1]
-triples: |
-  ex:report a m:MeasurementValueReport .
-  ex:report m:reportsValueOf ex:result .
+version: 3.0.0-draft
+requires:
+- M1
+note: The report states how the result is expressed. Both the report class and the relation to the measurement
+  result are proposed terms.
+proposal:
+- Measurement proposal
+steps:
+  - use: ME04
+    form: "m:reportsValueOf"
+    values: ["ex:report", "ex:result"]
+    types: [["ex:report", "m:MeasurementValueReport"]]

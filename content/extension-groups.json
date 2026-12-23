@@ -1,22 +1,26 @@
 [
   {
     "id": "vetted",
-    "label": "Repository",
-    "status": "Repository extension",
-    "title": "Repository extensions",
-    "release": "2.2",
-    "description": "These extensions appear in the cited release. The project names link to their development repositories.",
-    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/README.md",
-    "sourceLabel": "Extension list"
+    "label": "CCO extracts",
+    "status": "CCO extract",
+    "title": "CCO extracts",
+    "description": "Six proposed ontologies extend the eleven CCO modules. Select a name to review the proposed source file."
+  },
+  {
+    "id": "approved",
+    "label": "Approved",
+    "status": "Approved extension",
+    "title": "Approved extensions",
+    "description": "Approval covers the external version and CCO release identified in the decision. The maintainer publishes the files."
   },
   {
     "id": "candidates",
-    "label": "Candidates",
-    "status": "Candidate extension",
-    "title": "Candidate extensions",
-    "release": "2.2",
-    "description": "These projects appear as candidates in the cited release. Check each project’s records for later decisions.",
+    "label": "Open reviews",
+    "status": "Candidate review",
+    "title": "Candidate ontology reviews",
+    "description": "Each row links to an open review of a submitted ontology or mapping. Follow the issue to see the evidence, questions and next steps.",
     "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/candidates/README.md",
+    "release": "2.2",
     "sourceLabel": "Candidate instructions"
   },
   {

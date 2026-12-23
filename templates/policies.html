@@ -8,42 +8,30 @@
 <div class="doclist">{% for i in ['qudt', 'geosparql', 'iof'] %}{{doc(i)}}{% endfor %}</div>
 {{links(['conformance','extension-policy','useful-links'])}}
 {% elif slug=='extension-policy' %}
-<div class="notice"><div><strong>Candidate requirements</strong>
-<p>{% set candidates = project_groups | selectattr('id','equalto','candidates') | first %}The <a href="{{candidates.source}}">candidate instructions for the cited release</a> require a branch for review and revision, along with automated quality checks.</p></div></div>
 <div class="prose">
-<h2>Preparing an extension for review</h2>
-<p>For advice on a particular submission, start a discussion in the CCO repository. We recommend sharing the following information so others can review and test your work.</p>
+<h2>Submit a version</h2>
+<p>Use one public GitHub issue for each version you want reviewed. Keep the ontology, mappings and tests in your repository. A CCO maintainer or reviewer records findings and next steps in the issue.</p>
+<div class="actions">{% if form %}<a href="{{form}}" class="btn mainbtn">Submit a version {{ic('external-link',16)}}</a>{% endif %}<a href="{{guide}}" class="btn secondary">Contributor guide</a></div>
+<h2>What to include</h2>
 <ol>
-<li><b>Scope and source.</b> Link to the review branch and a specific commit. Identify the maintainer, license, CCO version and terms you extend.</li>
-<li><b>A worked example.</b> Show the relevant axioms, a question the model should answer and the expected result. Include a similar example that should yield a different result.</li>
-<li><b>Reproducible checks.</b> Explain how to resolve the imports, run the quality checks and test for unintended inferences.</li>
+<li><b>Version and source.</b> Identify the maintainer and license. Link to a release or a file at a specific commit.</li>
+<li><b>Relationship to CCO.</b> Identify the CCO version and modules. Link to the axioms or mappings that support your use case.</li>
+<li><b>Reproducible checks.</b> Link to the import instructions, SPARQL checks and expected results. Include an inference that should follow and a similar one that should not.</li>
 </ol>
-<h2>Reading the directory</h2>
-<p>The <a href="{{url('board')}}">CCO Governance Board</a> oversees development and releases. A directory listing documents a project’s relationship to CCO. For formal recognition, look for a Board decision that identifies the extension and its scope.</p>
+<h2>Follow a submission</h2>
+<p>The <a href="{{url('extensions')}}#candidates">candidate table</a> shows the reviewer, current status and date of the last update. Select a status below to find the corresponding open issues on GitHub.</p>
 <ul>
-<li><a href="{{url('extensions')}}#vetted">Repository extensions</a> appear in the cited CCO source. Check the <a href="{{url('downloads')}}">release downloads</a> to see which files were distributed separately.</li>
-<li><a href="{{url('extensions')}}#candidates">Candidate extensions</a> were listed for consideration in the cited release. Their review status may have changed since then.</li>
-<li><a href="{{url('extensions')}}#community">Community extensions</a> introduce specializations of CCO terms or are described by their authors as extensions.</li>
-<li><a href="{{url('extensions')}}#uses">Projects that use CCO</a> may import a module, reuse terms or map another vocabulary to CCO. An import alone does not establish that a project extends CCO.</li>
+{% for key, pair in stages.items() if key!='unconfirmed' %}
+<li><a href="{{queue}}%20label%3A%22review%3A{{key}}%22">{{pair[0]}}</a> · {{pair[1]}}.</li>
+{% endfor %}
 </ul>
-<p>Consult each project’s repository for development and compatibility information.</p></div>
+<p>If a reviewer requests changes, revise the files in your repository. Reply in the original issue with the new commit and a summary of the changes. If a status is unconfirmed, read the issue for the latest comment.</p>
+<h2>Read the decision</h2>
+<p>The <a href="{{url('board')}}">CCO Governance Board</a> reviews proposed release changes during the regular two-week window. The time needed to evaluate a submission can vary. The closing comment records the versions, scope, outcome and reasons. <a href="{{decisions}}">Browse past decisions</a>.</p>
+<p>An <a href="{{url('extensions')}}#approved">approved extension</a> is listed for the versions covered by its decision. A mapping review covers only the correspondences identified in that decision. For a later release, open a new issue and link the previous decision.</p>
+<p><a href="{{url('extensions')}}#vetted">CCO extracts</a> are optional ontologies maintained by CCO. The <a href="{{url('ontology-map')}}#extensions">ontology map</a> shows which bundles draw on each extract. <a href="{{url('extensions')}}#community">Community extensions</a> and <a href="{{url('extensions')}}#uses">projects using CCO</a> document independent work. Listing these projects does not establish approval.</p>
+</div>
 <div class="actions">{{local('extensions','View directory','blocks')}}<a class="btn secondary" href="{{repo}}/discussions">Discuss an extension</a></div>
 {% else %}
-<div class="notice"><div><strong>For discussion</strong><p>This proposal describes ways to evaluate conformance. It creates no certification program, badges or application process.</p></div></div>
-<div class="prose"><h2>Make a claim someone can check</h2>
-<p>Identify the artifact, CCO release, modules, imports, vocabulary, semantics and intended use. Before comparing logical consequences, check that the theories are consistent. Publish the transformation rules and enough evidence to reproduce the comparison.</p>
-<h2>Choose the claim</h2>
-<ul>
-<li><b>Exact RDF serialization.</b> Decode the artifact using the stated base identifier for relative references, the processing rules and any JSON-LD contexts. Check that the recovered <a href="https://www.w3.org/TR/rdf11-concepts/#graph-isomorphism">RDF graph</a> or <a href="https://www.w3.org/TR/rdf11-concepts/#section-dataset-isomorphism">dataset</a> matches the source up to a one-to-one renaming of blank nodes. Record document boundaries and import resolution separately.</li>
-<li><b>Equivalent representation.</b> Translate both theories into a common language and justify how the mapping preserves meaning. Check that each theory is consistent and prove that <a href="https://www.w3.org/TR/owl2-direct-semantics/#Inference_Problems">each entails the other</a>. Check class satisfiability and annotations separately.</li>
-<li><b>Sound projection.</b> Show that the reference theory entails each claim in the output under the stated mapping. Identify what the projection omits and which questions it can answer.</li>
-<li><b>Deductively conservative extension.</b> Include the baseline theory and specify the language and vocabulary to protect. Prove that every consequence of the extension expressible in that language using only the protected vocabulary already follows from the baseline. Extending every model of the baseline and preserving selected query answers are separate claims.</li>
-</ul>
-<h2>Why check both directions?</h2>
-<p>Suppose the only constraint on classes A and B is that they are disjoint. A converter drops that axiom. The original ontology still entails the remaining declarations, but the output now allows an individual to belong to both classes. If other axioms also implied disjointness, omitting the explicit axiom alone would leave that constraint intact.</p>
-<h2>Where Common Logic fits</h2>
-<p>A translation into Common Logic can use CLIF, the Common Logic Interchange Format. Document how the translation handles each supported OWL construct and datatype. Identify any additional axioms separately. A round trip through JSON-LD can verify preservation of a particular RDF graph. Equivalence to the Common Logic theory requires its own proof.</p>
-<h2>Report the limits</h2>
-<p>Publish all imported ontologies or their exact versions, proofs, test results, counterexamples and unresolved cases. Passing a finite set of examples alone cannot establish unrestricted logical equivalence or conservativity. If a required proof times out, record that claim as unverified.</p></div>
-<div class="jump">{{local('standards','Supporting standards','','txtlink')}}{{source(repo+'/discussions','Discuss the proposal','message-circle')}}</div>
+{% include "conformance.html" %}
 {% endif %}</div>

@@ -1,0 +1,17 @@
+title: One name on two documents
+version: 3.0.0-draft
+requires:
+- P2
+note: The license and Social Security cards are distinct. Both carry the same personal name. Matching
+  text alone would leave it open whether two cards referred to the same person.
+steps:
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:writtenName", "ex:cardTwo"]
+    types: [["ex:cardTwo", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:cardTwo", "\"John Doe\""]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:cardOne", "ex:cardTwo"]

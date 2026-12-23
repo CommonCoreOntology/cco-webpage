@@ -1,0 +1,16 @@
+title: A name on a document
+version: 3.0.0-draft
+requires: []
+note: The material card carries the name. The name designates the person.
+steps:
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:writtenName", "ex:namedPerson"]
+    types: [["ex:namedPerson", "cco:ont00001262"], ["ex:writtenName", "cco:ont00000003"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:writtenName", "ex:cardOne"]
+    types: [["ex:cardOne", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:cardOne", "\"John Doe\""]

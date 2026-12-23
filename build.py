@@ -5,7 +5,9 @@ from collections import Counter
 from urllib.parse import quote
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
-from patterns.build import catalog, render, ROOT
+from patterns.build import stylesheet, catalog, render, ROOT
+from scripts.sync_reviews import load_snapshot
+from scripts.bundle_pages import context as bundle_context
 
 HERE = Path(__file__).resolve().parent
 os.chdir(HERE)
@@ -25,6 +27,9 @@ def read(key, default=None):
 icons=read("icons")
 pages=read("pages")
 rel=read("releases")
+bundles=bundle_context(rel)
+if not bundles["bundle_preview"]:
+    pages["downloads"][1]="Download CCO 3.0 Core, search available bundles or open an earlier release."
 refs={d["key"]:d for d in rel["documents"]}
 if len(refs)!=len(rel["documents"]):
     raise ValueError("Duplicate key in reference documents")
@@ -38,9 +43,22 @@ community=read("community",{})
 users=read("users",[])
 extensions=read("extensions",[])
 projects={e["key"]:e for e in extensions}
+snapshot=load_snapshot()
+reviews=snapshot["reviews"] if snapshot else []
+stages={
+    "submitted": ("Submitted", "CCO assigns a reviewer"),
+    "in-progress": ("In progress", "Reviewer checks the submission"),
+    "changes-requested": ("Changes requested", "Submitter responds"),
+    "ready-for-decision": ("Ready for decision", "CCO considers the recommendation"),
+    "unconfirmed": ("Status unconfirmed", "Check the issue for details"),
+}
+history=[e for e in extensions if e["status"]=="Historical candidate"]
+for e in history:
+    e["status_label"]=e["status"]
 project_groups=read("extension-groups")
 for group in project_groups:
     group["records"]=sorted((e for e in extensions if e["status"]==group["status"]), key=lambda e:e["name"].casefold())
+    group["count"]=len(reviews) if group["id"]=="candidates" else len(group["records"])
     for project in group["records"]:
         project["status_label"] = group["status"]
 if any(u["project"] not in projects for u in users):
@@ -89,20 +107,32 @@ patterns=catalog()
 dataset("terms",terms)
 dataset("history",dict(aliases=read("legacy"),archive=read("historical")))
 navigation=[
-    ("Explore",["explore","classes-and-relations","design-patterns","extensions","standards","conformance"]),
+    ("Explore",["explore","ontology-map","classes-and-relations","design-patterns","extensions","standards","conformance"]),
     ("Examples",[c["key"] for c in cases]),
     ("Learn",["get-started","learn","faq","useful-links","publications"]),
     ("Community",["community","about","board","users","office-hours","working-groups","news"])]
 nav_group={route:heading for heading,routes in navigation for route in routes}
 nav_group["extension-policy"]="Explore"
 menu_labels={"explore":"Ontology modules"}
-foot=[("Explore",["explore","design-patterns","extensions"]),
+foot=[("Explore",["explore","ontology-map","design-patterns","extensions"]),
       ("Learn",["get-started","learn","useful-links"]),
       ("Community",["board","office-hours","news"])]
 searchpages=[[(k+"/" if k else ""),a[0],a[2],a[1]] for k,a in pages.items() if k!="404"]
-searchpages.extend([["design-patterns/#"+b["id"],b["title"],"Pattern",b["family"]+" "+b["id"]] for b in patterns["blocks"]])
+# Index the bundle names in site search while keeping the draft term index on Downloads.
+bundle_data=bundles["bundle_data"]
+env.globals.update(bundles)
+for row in bundle_data["profiles"]:
+    key=row["id"]
+    tag={"Core":"3.0","Archive22":"2.2"}.get(key,"3.0/"+key)
+    label="Release" if key=="Archive22" else ("Bundle preview" if rel["latest"]["version"]=="2.2" else "Bundle")
+    if row["kind"]=="supplement":label="Proposed extract"
+    searchpages.append(["downloads/#cco-"+tag,row["name"],label,row["keywords"]])
+searchpages.extend([["design-patterns/#"+b["id"],b["title"],"Pattern"," ".join([b["family"],b["id"],*b["tags"]])] for b in patterns["blocks"]])
+searchpages.append(["design-patterns/#salt","Salt crystal","Pattern","solubility lattice structure measurement grounding dissolution"])
 searchpages.extend([["extensions/#project-"+e["key"],e["name"],e["status_label"]," ".join([e.get("short",""),e["area"],e["domain"],*e.get("modules",[])])] for e in extensions])
 searchpages.extend([["classes-and-relations/?module="+quote(m[0]),m[0]+" Ontology","Module",m[2]] for m in mods])
+searchpages.extend([["extensions/#review-"+str(r["number"]),r["title"],"Candidate review",
+                     " ".join([stages[r["status"]][0], str(r["number"]), *r["reviewers"]])] for r in reviews])
 # Expose alternate names without duplicating project entries in global search.
 for u in users:
     project=projects[u["project"]]
@@ -118,21 +148,19 @@ for c in cases:
         if r[0]==c['key']+'/':
             r[3]+=' '+c['area']+' '+c['question']+' '+' '.join(index[i]['name'] for i in c['used'])
 dataset("pages",searchpages)
-# Integrate the standalone composer without giving its stylesheet control of the site shell.
-raw=render(ROOT/"app",patterns)
-composer_css=raw.split("<style>",1)[1].split("</style>")[0]
-composer_css=composer_css.replace(":root{","&{").replace("\nbody{","\n&{")
-composer_body=raw.split("<body>",1)[1].split("</body>",1)[0]
-composer_body=re.sub(r"<header>.*?</header>",'<div hidden><button id="brand"></button><span id="siteLink"></span></div>',composer_body,flags=re.S)
-composer_body=composer_body.replace("Choose a pattern type","Design patterns")
-composer_body=composer_body.replace("<main>","<div class=\"appMain\">").replace("</main>","</div>",1)
-composer_css=composer_css.replace(",main",",.appMain")
-(out/"assets/composer.css").write_text(".composer{"+composer_css+"}\n")
+# Keep the site navigation and term search independent of the editor.
+composer_body=render(ROOT/"app",patterns)
+(out/"assets/composer.css").write_text(stylesheet(ROOT/"app"),encoding="utf-8")
+env.globals.update(snapshot=snapshot,reviews=reviews,stages=stages,history=history,
+                   queue=repo+"/issues?q=is%3Aissue%20is%3Aopen%20label%3Aexternal-review",
+                   decisions=repo+"/issues?q=is%3Aissue%20is%3Aclosed%20label%3Aexternal-review",
+                   form=repo+"/issues/new?template=external-extension-review.yml" if snapshot and snapshot["form_available"] else None,
+                   guide=repo+"/blob/HEAD/documentation/contributing/CCO-External-Review.md")
 env.globals.update(cases=cases,stories=stories,featured_extensions=featured_extensions,featured=cases[:3],term_map=index,case_keys=[c["key"] for c in cases],ic=icon, pages=pages, mods=mods, counts=counts, total=f"{sum(counts.values()):,}",nav=navigation, menu_labels=menu_labels,
                    foot=foot, com=community, rel=rel, current=rel["releases"][0], docs=rel["documents"], references=refs, repo=repo,
                    users=users, projects=projects, project_groups=project_groups, extensions=extensions, date=date, urlquote=quote, composer=Markup(composer_body))
 names={"":"home","design-patterns":"composer","classes-and-relations":"explorer","explore":"explore",
-       "extensions":"extensions","downloads":"downloads","404":"lost"}
+       "extensions":"extensions","ontology-map":"ontology-map","downloads":"downloads","404":"lost"}
 learn={"learn","measurements","information","geospatial-tracking","get-started","faq","useful-links"}
 standard={"extension-policy","conformance","standards"}
 for slug, (title,desc,group,ico) in pages.items():

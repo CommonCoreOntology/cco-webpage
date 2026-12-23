@@ -1,0 +1,39 @@
+title: Aircraft and airport sites
+version: 3.0.0-draft
+requires: []
+note: The A321 model prescribes the particular aircraft in this example. Takeoff and landing occur at
+  sites that contain the airport facilities. Combine with S6 to relate these processes to the flight
+  interval.
+steps:
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:airliner", "ex:takeoff"]
+    types: [["ex:airliner", "cco:ont00001043"], ["ex:takeoff", "bfo:0000015"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:airliner", "ex:landing"]
+    types: [["ex:landing", "bfo:0000015"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:airliner", "ex:flight"]
+    types: [["ex:flight", "bfo:0000015"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:a321", "ex:airliner"]
+    types: [["ex:a321", "cco:ont00001045"]]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:takeoff", "ex:eastSite"]
+    types: [["ex:eastSite", "cco:ont00000472"]]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:landing", "ex:westSite"]
+    types: [["ex:westSite", "cco:ont00000472"]]
+  - use: SP01
+    form: "bfo:0000124"
+    values: ["ex:eastSite", "ex:jfk"]
+    types: [["ex:jfk", "cco:ont00001078"]]
+  - use: SP01
+    form: "bfo:0000124"
+    values: ["ex:westSite", "ex:lax"]
+    types: [["ex:lax", "cco:ont00001078"]]

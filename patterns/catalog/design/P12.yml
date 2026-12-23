@@ -1,0 +1,28 @@
+title: Two components of a parts list
+version: 3.0.0-draft
+requires: []
+note: The list and its count clause prescribe one amount quality. The name identifies a motor model.
+  The number 2 records the required count and supplies no installation evidence.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:partList", "ex:partName"]
+    types: [["ex:partList", "cco:ont00000919"], ["ex:partName", "cco:ont00001103"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:partList", "ex:partSpec"]
+    types: [["ex:partSpec", "cco:ont00000575"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:partName", "ex:motorModel"]
+    types: [["ex:motorModel", "cco:ont00001045"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:partSpec", "ex:motorAmount"]
+    types: [["ex:motorAmount", "cco:ont00000768"]]
+  - use: ME10
+    form: "ex:requiredCount"
+    values: ["ex:partSpec", "2"]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:partList", "ex:motorAmount"]

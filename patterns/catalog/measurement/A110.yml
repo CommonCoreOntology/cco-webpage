@@ -1,0 +1,52 @@
+title: A person’s height, mass, sex and eye color
+version: 3.0.0-draft
+requires: []
+note: The reported height of 6 ft 1 in equals 73 inches. The 195 lb reading represents body mass. The
+  person bears the sex quality. Brown is attributed to the set of eyes without identifying an iris.
+steps:
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:brownName", "ex:brownSubject"]
+    types: [["ex:brownSubject", "cco:ont00001262"], ["ex:brownName", "cco:ont00000003"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:brownSubject", "ex:brownEyes"]
+    types: [["ex:brownEyes", "cco:ont00001125"]]
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:brownEyes", "ex:brownHue"]
+    types: [["ex:brownHue", "cco:ont00000872"]]
+  - use: BE01
+    form: "bfo:0000196"
+    values: ["ex:brownSubject", "ex:brownSex"]
+    types: [["ex:brownSex", "cco:ont00001363"]]
+  - use: BE01
+    form: "bfo:0000196"
+    values: ["ex:brownSubject", "ex:brownMass"]
+    types: [["ex:brownMass", "cco:ont00000614"]]
+  - use: ME01
+    form: "cco:ont00001966"
+    values: ["ex:brownMassReading", "ex:brownMass"]
+    types: [["ex:brownMassReading", "cco:ont00001163"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:brownMassReading", "ex:brownMassField"]
+    types: [["ex:brownMassField", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:brownMassField", "cco:ont00001728", "195.0"]
+  - use: BE01
+    form: "bfo:0000196"
+    values: ["ex:brownSubject", "ex:brownHeight"]
+    types: [["ex:brownHeight", "cco:ont00000967"]]
+  - use: ME01
+    form: "cco:ont00001966"
+    values: ["ex:brownHeightReading", "ex:brownHeight"]
+    types: [["ex:brownHeightReading", "cco:ont00001163"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:brownHeightReading", "ex:brownHeightField"]
+    types: [["ex:brownHeightField", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:brownHeightField", "cco:ont00001677", "73.0"]

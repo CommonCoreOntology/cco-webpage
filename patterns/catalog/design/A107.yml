@@ -1,0 +1,18 @@
+title: Specified data transfer rate for a phone model
+version: 3.0.0-draft
+requires: []
+note: This example reads MBPS as megabits per second. The field records a design requirement of 42.2
+  Mbit/s under assumed operating conditions. It contains no test result.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:ratePhoneModel", "ex:rateSpec"]
+    types: [["ex:ratePhoneModel", "cco:ont00001045"], ["ex:rateSpec", "cco:ont00000127"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:rateSpec", "ex:rateSpecField"]
+    types: [["ex:rateSpecField", "cco:ont00000253"]]
+  - use: ME03
+    form: "bfo:0000101 + ex:writtenDecimal"
+    values: ["ex:rateSpecField", "ex:rateUnit", "42.2"]
+    types: [["ex:rateUnit", "cco:ont00000120"]]

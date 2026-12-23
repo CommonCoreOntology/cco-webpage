@@ -31,19 +31,19 @@
   ],
   "design-patterns": [
     "Design patterns",
-    "Explore diagrams, see how the examples connect and save a diagram as an image.",
+    "Combine compatible patterns in the Design Pattern Composer. Reuse shared entities, share a link or save the diagram as an SVG.",
     "Design patterns",
     "workflow"
   ],
   "extensions": [
     "Extensions and CCO use",
-    "See which projects extend CCO, which are candidates for review and how others use CCO. Each entry links to its evidence.",
+    "Browse CCO extracts, follow reviews of external ontologies and see how other projects use CCO.",
     "Extensions",
     "blocks"
   ],
   "extension-policy": [
     "Review process",
-    "What the CCO candidate instructions require and how to prepare an extension for review.",
+    "Submit a specific version of an external ontology or mapping and follow its review on GitHub.",
     "Extensions",
     "clipboard-check"
   ],
@@ -91,7 +91,7 @@
   ],
   "conformance": [
     "Conformance proposal",
-    "What evidence would support a claim that a representation preserves the meaning of CCO?",
+    "What does it mean for an ontology to conform to CCO, and how can we verify that claim?",
     "Explore",
     "list-checks"
   ],
@@ -143,9 +143,15 @@
     "Community",
     "newspaper"
   ],
+  "ontology-map": [
+    "How CCO fits together",
+    "Explore the eleven modules, their imports and the bundles that use them.",
+    "Explore",
+    "network"
+  ],
   "downloads": [
     "Downloads",
-    "Get the published ontology files, release notes and documentation directly from their maintainers.",
+    "Download the current release or search the proposed CCO 3.0 bundles by term, relation or identifier.",
     "Downloads",
     "download"
   ],

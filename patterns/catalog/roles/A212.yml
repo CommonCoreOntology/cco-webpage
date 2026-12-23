@@ -1,0 +1,14 @@
+title: Performing database administration
+version: 3.0.0-draft
+requires:
+- A210
+note: Add this act only with independent evidence of Jane’s work. The example assumes the work realizes
+  the role she acquired at Company ABC.
+steps:
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:dbaPerson", "ex:dbaWork"]
+    types: [["ex:dbaWork", "cco:ont00000005"]]
+  - use: PR03
+    form: "bfo:0000055"
+    values: ["ex:dbaWork", "ex:dbaRole"]

@@ -1,0 +1,27 @@
+title: Measuring and reporting
+version: 3.0.0-draft
+requires:
+- M9
+note: Measuring produces the distance result. Reporting uses that result, recorded as 7.0 inches. A103
+  adds a part relation when the measuring takes place within the reporting act.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+steps:
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:measuringAct", "ex:distanceReading"]
+    types: [["ex:measuringAct", "cco:ont00000345"]]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:reportingAct", "ex:distanceReading"]
+    types: [["ex:reportingAct", "cco:ont00000151"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:distanceReading", "ex:distanceRecord"]
+    types: [["ex:distanceRecord", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:distanceRecord", "cco:ont00001677", "7.0"]

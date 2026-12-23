@@ -1,0 +1,37 @@
+title: Speed during free fall
+version: 3.0.0-draft
+requires:
+- A215
+note: The speed labels illustrate the two phases. Gravity contributes about 9.8 m/s² downward, while
+  air resistance also affects the jumper’s acceleration. The graph leaves the net value open and treats
+  drag as a separate profile.
+overview:
+  text: The speed of 120 mph applies to the steady phase of free fall.
+  steps:
+  - A215.3
+  - A216.2
+steps:
+  - use: WH03
+    form: "bfo:0000132"
+    values: ["ex:jumpGravity", "ex:jumpAccel"]
+    types: [["ex:jumpGravity", "cco:ont00000712"]]
+  - use: WH03
+    form: "bfo:0000132"
+    values: ["ex:jumpTerminal", "ex:jumpCruise"]
+    types: [["ex:jumpTerminal", "cco:ont00000830"]]
+  - use: WH03
+    form: "bfo:0000132"
+    values: ["ex:jumpAirDrag", "ex:jumpFall"]
+    types: [["ex:jumpAirDrag", "bfo:0000144"]]
+  - use: WH03
+    form: "bfo:0000132"
+    values: ["ex:jumpDecel", "ex:jumpBrake"]
+    types: [["ex:jumpDecel", "cco:ont00000712"]]
+  - use: WH03
+    form: "bfo:0000132"
+    values: ["ex:jumpCanopySpeed", "ex:jumpDescent"]
+    types: [["ex:jumpCanopySpeed", "cco:ont00000830"]]
+  - use: WH03
+    form: "bfo:0000132"
+    values: ["ex:jumpCanopyDrag", "ex:jumpDescent"]
+    types: [["ex:jumpCanopyDrag", "bfo:0000144"]]

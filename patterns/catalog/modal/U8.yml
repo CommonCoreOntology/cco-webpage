@@ -1,0 +1,31 @@
+title: What “next Friday” means on June 6
+version: 3.0.0-draft
+requires: []
+note: When spoken on June 6, 2025, “next Friday” is taken to mean June 13 in the same local calendar.
+  The condition fixes the start of any day designated. It does not assert a designation or a unique
+  time zone.
+proposal:
+- ICE revision
+steps:
+  - use: IN06
+    form: "ur:context + ur:date"
+    values: ["ur:expression", "ur:utterance", "\"2025-06-06\""]
+    types: [["ur:expression", "cco:ont00000686"], ["ur:utterance", "bfo:0000015"]]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:FutureFriday", "ur:Friday"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Friday", "cco:ont00000921"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Start", "bfo:0000203"]
+  - use: LG03
+    form: "individual-only / cco:ont00001916"
+    values: ["ur:expression", "ur:FutureFriday"]
+  - use: LG04
+    form: "some / bfo:0000222"
+    values: ["ur:FutureFriday", "ur:Start"]
+  - use: LG06
+    form: "value literal / ur:time"
+    values: ["ur:Start", "\"2025-06-13T00:00:00\"^^xsd:dateTime"]

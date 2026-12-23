@@ -1,0 +1,41 @@
+title: Dates and participants inside the simulation
+version: 3.0.0-draft
+requires: []
+note: The targeting phase and response phase are nested conditions. The dates constrain the scenario
+  without establishing that either event occurred.
+proposal:
+- ICE revision
+steps:
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Scenario", "ur:Attack"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Targeting", "cco:ont00000741"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Response", "bfo:0000015"]
+  - use: LG03
+    form: "individual-only / cco:ont00001938"
+    values: ["ur:simulation", "ur:Scenario"]
+    types: [["ur:simulation", "cco:ont00001069"]]
+  - use: LG04
+    form: "some / bfo:0000117"
+    values: ["ur:Scenario", "ur:Targeting"]
+  - use: LG04
+    form: "some / bfo:0000117"
+    values: ["ur:Scenario", "ur:Response"]
+  - use: LG04
+    form: "some / ur:target"
+    values: ["ur:Targeting", "ur:Network"]
+  - use: LG06
+    form: "value individual / bfo:0000199"
+    values: ["ur:Targeting", "ur:date23"]
+    types: [["ur:date23", "cco:ont00000921"]]
+  - use: LG04
+    form: "some / bfo:0000057"
+    values: ["ur:Response", "ur:Team"]
+  - use: LG06
+    form: "value individual / bfo:0000199"
+    values: ["ur:Response", "ur:date24"]
+    types: [["ur:date24", "cco:ont00000921"]]

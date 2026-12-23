@@ -1,0 +1,302 @@
+{% raw %}
+<section id="cco-finder" aria-label="CCO bundles">
+<style>
+#cco-finder{color-scheme:only light;--ink:#14334c;--sub:#36556d;--line:#d5e2eb;background:#fff;color:var(--ink);font:400 16px/1.5 var(--base,Inter,system-ui,sans-serif);margin:0 auto 38px;min-width:0;width:100%;text-align:left}
+#cco-finder *{box-sizing:border-box}
+#cco-finder [hidden]{display:none!important}
+#cco-finder :is(h2,h3,p,ul,details,summary){margin:0;padding:0;background:transparent;border:0;letter-spacing:normal}
+#cco-finder :is(button,input){background:none;color:inherit;border:none;padding:0;font:inherit}
+#cco-finder :is(button,summary){cursor:pointer}
+#cco-finder :is(button,a,input,summary):focus-visible{outline:3px solid #247cc7;outline-offset:3px}
+#cco-finder a,#cco-finder button{color:#105b89;font-weight:630;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#cco-finder p.bf-intro{font-size:16px;line-height:1.52;border-radius:12px;background:#ebf5ff;color:#173f60;padding:16px 20px;max-width:none;margin-bottom:18px}
+#cco-finder .bf-tools,#cco-finder .bf-search{display:flex;align-items:center;gap:11px}
+#cco-finder .bf-tools{border:1.5px solid #7996ac;border-radius:10px;padding:0 16px;min-height:53px}
+#cco-finder .bf-tools:focus-within{outline:2px solid #087563;border-color:transparent}
+#cco-finder .bf-search{flex:1;min-width:0;color:#285475;margin:0}
+#cco-finder .bf-search input{width:100%;min-width:0;min-height:50px;font-size:16px;color:#123750;outline:none;box-shadow:none}
+#cco-finder .bf-search input::placeholder{color:#506a80;opacity:1}
+#cco-finder .bf-search svg{flex:none}
+#cco-finder .bf-status{font-size:15px;color:#375770}
+#cco-finder .bf-status:not(:empty){margin-top:14px}
+#cco-finder .bf-panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(20px,3vw,36px);margin-top:27px}
+#cco-finder .bf-panes.bf-one{grid-template-columns:minmax(0,1fr)}
+#cco-finder .bf-pane{--c:#00614f;--bg:#e9f9f2;--edge:#86cbba;padding:0;margin:0;min-width:0}
+#cco-finder .bf-right{--c:#643d94;--bg:#f5f0ff;--edge:#c2aae2}
+#cco-finder .bf-release{--c:#174e94;--bg:#eef6ff;--edge:#9abfe3}
+#cco-finder .bf-pane h2{display:flex;gap:10px;align-items:center;color:var(--c);font:740 clamp(21px,2.1vw,25px)/1.24 var(--head,Manrope,system-ui,sans-serif);letter-spacing:-.025em}
+#cco-finder .bf-pane h2:before{content:"";display:block;width:5px;height:24px;border-radius:4px;background:var(--c)}
+#cco-finder p.bf-description{font-size:15px;color:var(--sub);line-height:1.52;margin:9px 0 17px;max-width:none}
+#cco-finder .bf-list{display:flex;flex-direction:column;gap:11px}
+#cco-finder .bf-card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+#cco-finder .bf-card[open]{border-color:var(--edge);box-shadow:0 3px 11px #1c49620a}
+#cco-finder .bf-card>summary{display:flex;align-items:flex-start;list-style:none;gap:12px;border-radius:11px;padding:16px 15px;line-height:1.42;color:var(--ink);background:#fff}
+#cco-finder .bf-card>summary::-webkit-details-marker{display:none}
+#cco-finder .bf-card>summary:hover,#cco-finder .bf-card[open]>summary{background:var(--bg)}
+#cco-finder .bf-card[open]>summary{border-radius:11px 11px 0 0}
+#cco-finder .bf-card>summary:after{content:"";height:8px;width:8px;transform:rotate(45deg);border:solid var(--c);border-width:0 2px 2px 0;margin:7px 4px 0 2px;flex:none}
+#cco-finder .bf-card[open]>summary:after{transform:rotate(225deg);margin-top:11px}
+#cco-finder .bf-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;color:var(--c);background:var(--bg)}
+#cco-finder .bf-icon svg{height:21px;width:21px}
+#cco-finder .bf-card[open] .bf-icon{background:#fff}
+#cco-finder .bf-summary{flex:1;min-width:0}
+#cco-finder .bf-title{display:block;font:735 17px/1.34 var(--head,Manrope,system-ui,sans-serif);letter-spacing:-.012em;color:var(--c)}
+#cco-finder :is(.bf-short,.bf-match-count){display:block;font-size:14.5px;line-height:1.48;font-weight:420;color:#294a63;margin-top:5px}
+#cco-finder .bf-match-count:empty{display:none}
+#cco-finder .bf-match-count{font-weight:650;font-size:13px;color:var(--c)}
+#cco-finder .bf-body{padding:15px 18px 17px;font-size:15px;color:#264861;line-height:1.55}
+#cco-finder .bf-body p,#cco-finder .bf-footer p{font-size:inherit;line-height:1.52;color:inherit;max-width:none}
+#cco-finder .bf-body>:not([hidden],:empty)+*{margin-top:11px}
+#cco-finder .bf-body :is(a,button){color:var(--c)}
+#cco-finder .bf-body a{display:block;width:fit-content;font-size:14px}
+#cco-finder .bf-body code{display:inline;font:600 13px/1.48 ui-monospace,SFMono-Regular,Consolas,monospace;border:0;background:transparent;color:#164b76;padding:0;overflow-wrap:anywhere;white-space:normal}
+#cco-finder .bf-body p.bf-file{font-size:14px}
+#cco-finder .bf-body p.bf-file code{display:block;margin-bottom:2px}
+#cco-finder .bf-body ul{padding-left:16px;list-style:disc}
+#cco-finder .bf-body li{margin:3px 0}
+#cco-finder .bf-body .bf-download{background:var(--c);color:#fff;border-radius:8px;padding:10px 15px;text-decoration:none;max-width:100%}
+#cco-finder .bf-results{display:grid;gap:7px}
+#cco-finder .bf-results:empty{display:none}
+#cco-finder .bf-hit{background:var(--bg);border-left:3px solid var(--edge);padding:9px 12px;font-size:14px}
+#cco-finder .bf-hit small{display:block;color:#2d506b;font-size:13px}
+#cco-finder .bf-results button{text-align:left;font-size:14px;margin:4px auto 3px 0}
+#cco-finder .bf-footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:14px;line-height:1.55;font-size:14px;color:var(--sub);margin-top:25px}
+#cco-finder .bf-footer :is(summary,h3),#cco-finder .bf-body summary{color:#154b71;font-size:15px;font-weight:650}
+#cco-finder .bf-footer a{display:inline-block;margin-right:8px}
+#cco-finder .bf-footer p{margin-top:8px}
+#cco-finder .bf-archive-entry{padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:790px){
+ #cco-finder .bf-panes{grid-template-columns:minmax(0,1fr);gap:30px}
+ #cco-finder .bf-pane h2{font-size:22px}
+ #cco-finder .bf-description{margin-bottom:12px}
+ #cco-finder .bf-tools{padding:0 9px}
+ #cco-finder .bf-search{gap:6px}
+ #cco-finder .bf-card>summary{padding:13px;gap:10px}
+ #cco-finder .bf-icon{width:30px;height:30px}
+ #cco-finder p.bf-intro{font-size:15px;padding:14px}
+ #cco-finder .bf-body{padding:14px}
+}
+@media(max-width:430px){#cco-finder .bf-search svg{display:none}#cco-finder .bf-title{font-size:16px}#cco-finder .bf-search input::placeholder{font-size:14px}}
+@media(prefers-color-scheme:dark){#cco-finder{padding:12px;border-radius:12px}}
+
+#cco-finder .bf-card{scroll-margin-top:100px}
+#cco-finder code{overflow-wrap:anywhere}
+
+</style>
+{% endraw %}
+{% macro release_links(release) %}
+{% for f in release.files %}<a href="{{f.url}}">{{'Eleven modules and AllCoreOntology.ttl' if f.name=='Individual modules' else f.name}} · {{f.format}}</a>{% endfor %}
+<a href="{{release.url}}">Release notes ↗</a>
+{% endmacro %}
+{% macro card(p) %}
+{% set external=p.kind=='external' %}
+{% set label=p.name + (((' · GeoSPARQL ' if p.id=='RCC8' else ' ') + p.pin.version) if external else '') %}
+<details class="bf-card bf-{{'release' if p.kind in ('archive','core') else p.kind}}" data-key="{{p.id}}" id="bf-opt-{{p.id}}" name="bf-{{'external' if external else 'cco'}}"{% if p.id=='Core' %} open{% endif %}>
+<summary><span class="bf-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="{{bundle_icons[p.icon]}}"/></svg></span>
+<span class="bf-summary"><span class="bf-title">{{label}}</span><span class="bf-short">{{p.task}}</span><span class="bf-match-count"></span></span></summary>
+<div class="bf-body"><div class="bf-results"></div>
+{% if p.id=='Core' %}
+<p class="bf-file"><code>AllCoreOntology.ttl</code>Brings the eleven modules together through imports.</p>
+<p class="bf-file"><code>CommonCoreOntologiesMerged.ttl</code>Contains the same eleven modules and BFO in a single file.</p>
+{% elif p.kind=='supplement' %}
+<p>{{p.note}}</p>
+<ul>{% for term in bundle_data.index[p.id] %}<li>{{term[1]}} · <code>{{term[0]}}</code></li>{% endfor %}</ul>
+<a href="../extensions/#project-spatial-relations">Review the Spatial Relations proposal</a>
+{% elif p.id=='Archive22' %}
+<p>The merged file includes BFO. For the 2.2 module ZIP, resolve BFO separately. <a href="../ontology-map/#imports">See the import diagram and BFO file</a>.</p>
+{{release_links(bundle_old)}}
+{% else %}
+<p>{{p.note}}</p>
+{% if external %}
+<a href="{{p.pin.url}}">{{p.pin.publisher}} · {{'gistCore' if p.id=='GistMeasurements' else bundle_data.sources[p.parts[2]]}} {{p.pin.version}} ↗</a>
+{% if p.id=='RCC8' %}<a href="{{p.pin.standard}}">RCC8 relations in the OGC standard ↗</a>{% endif %}
+{% elif p.id=='Standard' %}<ul>{% for part in p.parts[2:] %}<li>{{bundle_data.sources[part]}}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
+{% if p.id in bundle_links %}
+{% set asset=bundle_links[p.id] %}
+{% if p.kind=='extract' %}<p>Open <code>Bundle.ttl</code> to use the extract with CCO.</p>{% endif %}
+{% if external %}<p>Follow the mapping instructions in <code>README.md</code>.</p>{% endif %}
+<a class="bf-download" href="{{asset.url}}">Download {{label}}</a>
+<details><summary>Verify this download</summary><p>SHA-256</p><code>{{asset.sha256}}</code><p>Maintained by {{asset.maintainer}}</p><a href="{{asset.manifest}}">File manifest</a></details>
+{% endif %}
+</div></details>
+{% endmacro %}
+{% if bundle_preview %}
+<p class="bf-intro"><strong>CCO 3.0 is under review.</strong> Preview the proposed bundles below. Each starts with Core. <a href="#cco-2.2">Get the published CCO 2.2 files</a>.</p>
+{% else %}
+<p class="bf-intro">Each CCO 3.0 download includes all eleven modules and BFO. Choose one package for the content you need. <a href="#cco-2.2">Get CCO 2.2</a>.</p>
+{% endif %}
+<div class="bf-tools" hidden>
+ <label class="bf-search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search terms, relations or identifiers" autocomplete="off" placeholder="Search terms, relations or identifiers"></label>
+ <button type="button" class="bf-clear" hidden>Clear</button>
+</div>
+<div class="bf-status" aria-live="polite"></div>
+<div class="bf-panes{% if not bundle_maps %} bf-one{% endif %}">
+<section class="bf-pane bf-left" aria-labelledby="bf-left-title">
+ <h2 id="bf-left-title">CCO{% if bundle_extracts %} and extracts{% endif %}</h2>
+ {% if bundle_extracts %}
+ <p class="bf-description">Extracts extend the eleven core modules.{% if bundle_preview %} Spatial Relations is listed separately for review.{% else %} Each extract bundle includes CCO 3.0 and the terms you choose.{% endif %}</p>{% endif %}
+ <div class="bf-list">{% for p in bundle_rows if p.kind!='external' %}{{card(p)}}{% endfor %}</div>
+</section>
+<section class="bf-pane bf-right" {% if not bundle_maps %}hidden{% endif %} aria-labelledby="bf-right-title">
+ <h2 id="bf-right-title">External mappings</h2>
+ <p class="bf-description">Other teams maintain these ontologies. Each mapping pairs CCO with a specific release because terms can change between versions.</p>
+ <div class="bf-list">{% for p in bundle_rows if p.kind=='external' %}{{card(p)}}{% endfor %}</div>
+</section>
+</div>
+<div class="bf-footer">
+<a class="bf-to-map" href="../ontology-map/">Explore the modules and extensions →</a>
+{% if older_releases %}
+<details class="bf-archives"><summary>Earlier CCO releases</summary>
+{% for r in older_releases %}<div class="bf-archive-entry" id="bf-old-{{r.version}}"><h3>CCO {{r.version}}</h3><p>{{r.description}}</p><p>{{release_links(r)}}</p></div>{% endfor %}
+</details>
+{% endif %}
+<details class="bf-about"><summary>About the search</summary>
+<p>Search uses names, alternative labels, identifiers and unit symbols. A few everyday expressions suggest related terms. Each result identifies its source. A term can appear in an ontology even if the mapping covers only part of it.</p>
+<p>Search covers CCO 3.0, its bundles and the eleven CCO 2.2 modules with BFO. Earlier releases have download links only. The index includes terms from the upstream files used in this preview.</p>
+<p>Names and identifiers come from <a href="https://github.com/CommonCoreOntology/CommonCoreOntologies">CCO</a> © CUBRC, Inc., <a href="https://github.com/BFO-ontology/BFO-2020">BFO</a>, <a href="https://github.com/qudt/qudt-public-repo">QUDT.org</a> and <a href="https://github.com/semanticarts/gist">gist by Semantic Arts</a>. The latter three use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Spatial terms come from <a href="https://www.ogc.org/standard/geosparql/">GeoSPARQL</a>, © 2021 Open Geospatial Consortium, under <a href="https://www.ogc.org/license">the OGC document license</a>.</p></details>
+</div>
+<script type="application/json" id="cco-finder-data">{{bundle_data|tojson}}</script>
+{% raw %}
+<script>
+(function () {
+"use strict";
+const norm=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+const tokens=s=>String(s).replace(/([a-z])([A-Z])/g,'$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(norm);
+function setup(d){
+ const store=[];
+ for(const [part,records] of Object.entries(d.index)){
+   for(const [id,name,kind,aliases,deprecated] of records){
+    const colon=id.indexOf(':'), pref=id.slice(0,colon),local=id.slice(colon+1);
+    const iri=d.prefixes[pref]?d.prefixes[pref]+local:id;
+    const keys=[id,iri,local,name,...aliases];
+    store.push({part,id,iri,name,kind,aliases,deprecated,keys,forms:keys.map(norm),tokens:keys.slice(2).map(tokens)});
+   }
+ }
+ const byProfile=d.profiles.map(p=>({p,fields:[p.id,p.name,p.keywords,...p.parts.map(t=>d.sources[t])].map(norm)}));
+ return function search(q){
+   const raw=q.trim(),k=norm(raw), bySource={},words=raw.toLowerCase().split(/\s+/).map(norm).filter(Boolean);
+   if(/^(cco\s*)?2[.]2$/i.test(raw))return d.profiles.filter(p=>p.id==='Archive22').map(p=>({p,hits:[],score:0}));
+   if(/^(cco\s*)?3[.]0$/i.test(raw))return d.profiles.filter(p=>p.kind!=='archive').map(p=>({p,hits:[],score:0}));
+   const tangent=['tangentialconnection','tangentiallyconnected','tangentialcontact','tangentialconnections'].includes(k);
+   const hints=tangent?{'geo:rcc8tpp':1,'geo:rcc8ec':2}:({wgs84:{'cco:ont00001630':1},utm:{'cco:ont00001582':1},itrs:{'cco:ont00001581':1},gars:{'cco:ont00001398':1},georef:{'cco:ont00001584':1},overlap:{'geo:rcc8po':1},overlaps:{'geo:rcc8po':1},touching:{'geo:rcc8ec':1,'geo:sfTouches':2},touch:{'geo:rcc8ec':1,'geo:sfTouches':2},touches:{'geo:rcc8ec':1},insideandtouching:{'geo:rcc8tpp':1},tpp:{'geo:rcc8tpp':1},tppi:{'geo:rcc8tppi':1},ntpp:{'geo:rcc8ntpp':1},ntppi:{'geo:rcc8ntppi':1},ec:{'geo:rcc8ec':1}}[k]||{});
+   const searchId=raw.includes(':')||/^ont[0-9]/i.test(raw);
+   if(raw) for(const t of store){
+    let rank=99;
+    if(Object.hasOwn(hints,t.id)&&!(t.part==='Archive22'&&tangent))rank=hints[t.id];
+    else if(tangent)continue;
+    else if(t.keys.slice(0,3).includes(raw))rank=0;
+    else if(t.keys.slice(3).includes(raw))rank=1;
+    else if(!k||raw.length===1)continue;
+    else if(t.forms.includes(k))rank=2;
+    else if(searchId){if(t.forms[0].startsWith(k)||t.forms[1].startsWith(k))rank=4}
+    else if(t.forms.slice(2).some(x=>x.startsWith(k)))rank=4;
+    else if(k.length>=2&&t.tokens.some(tok=>tok.some(t=>t.startsWith(k))))rank=6;
+    else if(words.length>1&&t.tokens.some(tok=>words.every(w=>tok.some(x=>x.startsWith(w)))))rank=7;
+    if(rank===99)continue;
+    (bySource[t.part]||=[]).push({...t,rank,viaHint:Object.hasOwn(hints,t.id)});
+   }
+   const found=[];
+   for(const {p,fields} of byProfile){
+
+     // The core is shared. Show it once, rather than repeating its matches in every bundle.
+     const owned=(p.kind==='external'||p.kind==='extract')?p.parts.slice(2):p.parts;
+     let hits=owned.flatMap(key=>bySource[key]||[]);if(p.id==='RCC8'&&d.profiles.some(x=>x.id==='GeoSPARQL'))hits=hits.filter(t=>t.id.startsWith('geo:rcc8'));
+     hits.sort((a,b)=>a.rank-b.rank||a.deprecated-b.deprecated||a.name.length-b.name.length);
+     let score=hits.length?hits[0].rank:100;
+     if(!raw)score=0;
+     else{
+       if((k&&fields.slice(0,2).includes(k))||(k==='22'&&p.id==='Archive22')||(k==='30'&&p.id==='Core'))score=-3;
+       else if(k.length>=2&&fields.slice(0,2).some(x=>x.includes(k)))score=Math.min(score,3);
+       if(k.length>1&&p.keywords.split(' ').map(norm).includes(k))score=Math.min(score,5);
+
+       if(p.id==='RCC8'&&hits.some(t=>t.id.startsWith('geo:rcc8'))&&(tangent||k.includes('tangential')||k.startsWith('rcc')||k.startsWith('georcc')||hits[0].id.startsWith('geo:rcc8')))score-=2;
+       if(score===100)continue;
+       if(p.id==='UnitsOfMeasure'&&['meter','metre','meters','metres'].includes(k))score=-1;
+       if(p.id==='Standard'&&hits.length)score+=12;
+       if(p.kind==='archive'&&hits.length)score+=20;
+
+     }
+     found.push({p,hits,score,tangent});
+   }
+   return found.sort((a,b)=>a.score-b.score);
+ };
+}
+if(typeof document==='undefined'){module.exports={setup};return;}
+const root=document.getElementById('cco-finder');
+const cat=JSON.parse(document.getElementById('cco-finder-data').textContent);
+const search=setup(cat), input=root.querySelector('input'),clear=root.querySelector('.bf-clear');
+const panes=root.querySelector('.bf-panes'),left=root.querySelector('.bf-left'),right=root.querySelector('.bf-right');
+const cards=new Map(cat.profiles.map(p=>[p.id,document.getElementById('bf-opt-'+p.id)]));
+const node=(tag,text,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+function writeHits(card,item){
+ const slot=card.querySelector('.bf-results'),count=card.querySelector('.bf-match-count');
+ slot.replaceChildren();count.textContent='';
+ if(!item||!item.hits.length)return;
+ const hits=item.hits;
+ count.textContent=hits.length===1?'Match · '+hits[0].name:hits.length+' matches · '+hits[0].name;
+ if(item.tangent)slot.append(node('p','“Tangential connection” can mean two things. Which describes your areas?'));
+ const q=norm(input.value);
+ let start=0;
+ const list=node('div'),more=node('button','Show more matches');
+ more.type='button';
+ function append(){
+  for(const hit of hits.slice(start,start+5)){
+   const box=node('div','','bf-hit'),label=node('strong',hit.name);
+   if(!norm(hit.name).includes(q)){
+    const alt=hit.aliases.find(v=>norm(v).startsWith(q)||tokens(v).some(w=>w.startsWith(q)));
+    if(alt)label.textContent+=' ('+alt+')';
+   }
+   box.append(label,node('small',cat.sources[hit.part]+' · '+hit.kind+(hit.deprecated?' · retired':'')),node('code',/^cco:ont99999/.test(hit.id)||/^(draft|record):/.test(hit.id)?'':hit.id));
+   if(hit.id==='geo:rcc8tpp')box.append(node('p','One area is inside the other and touches its boundary.'));
+   if(hit.id==='geo:rcc8ec')box.append(node('p','The areas touch, but their interiors do not overlap.'));
+   list.append(box);start++;
+  }
+  more.hidden=start>=hits.length;
+ }
+ more.addEventListener('click',append);append();slot.append(list,more);
+}
+function remember(key){
+ let hash=key==='Archive22'?'#cco-2.2':'#cco-'+cat.version+(key==='Core'?'':'/'+key);
+ try{window.history.replaceState(null,'',hash)}catch(_){}
+}
+function show(value){
+ const q=value.trim(),matches=search(q), active=new Map(matches.map((x,i)=>[x.p.id,{item:x,order:i}]));
+ const first={};
+ for(const {p} of matches){const k=p.kind==='external'?'right':'left';if(!first[k])first[k]=p.id}
+ for(const [id,card] of cards){
+  const row=active.get(id);
+  card.hidden=!row;card.style.order=row?row.order:0;
+  writeHits(card,row?.item);
+  card.open=q?(id===first.left||id===first.right):id==='Core';
+ }
+ clear.hidden=!value;
+ left.hidden=!first.left;right.hidden=!first.right;
+ panes.className='bf-panes'+(left.hidden||right.hidden?' bf-one':'');
+ root.querySelector('.bf-status').textContent=!q?'':!matches.length?'No matches. Check the spelling or use a shorter name.':matches.length+(matches.length===1?' matching option':' matching options');
+}
+function sync(){
+ const requested=root.dataset?.entry||location.hash;
+ const [v,id]=requested.replace(/^#cco-/,'').split('/');
+ if(v!==cat.version&&v!=='2.2'){
+  if(v==='2.0'||v==='2.1'){const older=root.querySelector('.bf-archives');if(older)older.open=true}
+  return;
+ }
+ const card=cards.get(v==='2.2'?'Archive22':id||'Core');
+ if(card){input.value='';show('');card.open=true;if(!root.dataset?.entry)card.scrollIntoView({block:'start'})}
+}
+for(const [id,card] of cards)card.querySelector('summary').addEventListener('click',()=>{if(!card.open)remember(id)});
+input.addEventListener('input',()=>show(input.value));
+clear.addEventListener('click',()=>{input.value='';show('');remember('Core');input.focus()});
+root.querySelector('.bf-tools').hidden=false;
+window.addEventListener('hashchange',sync);show('');sync();
+if(root.dataset?.entry){
+ const id=root.dataset.entry==='#cco-2.2'?'Archive22':root.dataset.entry.split('/')[1]||'Core';
+ if(cards.has(id))cards.get(id).scrollIntoView({block:'center'});
+}
+})();
+
+</script>
+</section>
+
+{% endraw %}

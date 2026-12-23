@@ -1,0 +1,22 @@
+title: An event observed at a specific time
+version: 3.0.0-draft
+requires: []
+note: The observation instant lies strictly inside both the event interval and May 2004. May lies wholly
+  inside Northern Hemisphere astronomical spring. The start and end of the event remain unspecified.
+steps:
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:springEvent", "ex:springEventSpan"]
+    types: [["ex:springEvent", "bfo:0000015"], ["ex:springEventSpan", "bfo:0000202"]]
+  - use: TM05
+    form: "cco:ont00001848"
+    values: ["ex:springInstant", "ex:springEventSpan"]
+    types: [["ex:springInstant", "cco:ont00000223"]]
+  - use: TM05
+    form: "cco:ont00001848"
+    values: ["ex:springInstant", "ex:springMonth"]
+    types: [["ex:springMonth", "cco:ont00000259"]]
+  - use: TM04
+    form: "cco:ont00001869"
+    values: ["ex:springMonth", "ex:springSeason"]
+    types: [["ex:springSeason", "cco:ont00000329"]]

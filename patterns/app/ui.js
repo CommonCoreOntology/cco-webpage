@@ -1,156 +1,335 @@
-const icons={
- ruler:'<path d="M3 17 17 3l4 4L7 21zM14 6l2 2m-5 1 2 2m-5 1 2 2m-5 1 2 2"/>',
- pin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.6"/>',
- flow:'<path d="M7 6h5a4 4 0 0 1 4 4v3m-8 5h4m3-7 1 2 2-2"/><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="2" y="15" width="6" height="6" rx="1"/><path d="m12 18 5-4 5 4-5 4z"/>',
- layers:'<path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/>'};
-let chosen=new Set(),data=build(chosen),spec=null,pos=null,svg='',focus=null,homePage=0,sidePage=0,tablePage=0,zoom=1;
-const per=12;
-function pager(el,total,page,step,go){
- el.replaceChildren();el.hidden=total<=step;if(el.hidden)return;
- el.innerHTML='<div class="pager"><button aria-label="Previous page">Previous</button><small>'+(page+1)+' / '+Math.ceil(total/step)+'</small><button aria-label="Next page">Next</button></div>';
- const [prev,next]=el.querySelectorAll('button');prev.disabled=!page;next.disabled=(page+1)*step>=total;
- prev.onclick=()=>go(page-1);next.onclick=()=>go(page+1)
+function subjects(key){
+  const s=steps[key],v=s.values,p=s.properties;
+  if(!p.length)return v.map(g.name).join(' · ');
+  if(/^U[1-8]$/.test(s.origin)){
+    const nested=s.origin==='U7'||state.items.some(k=>source(k)==='U7');
+    const name=k=>E.classCaption(k)&&(nested||!['ur:Targeting','ur:Response'].includes(k))?
+      'Anonymous class ('+E.classCaption(k)+')':g.name(k);
+    if(p.length===1)return [name(v[0]),g.name(p[0])+(s.code==='LG03'?' only':''),name(v[1])].join(' → ')
+  }
+  return [g.name(v[0]),g.name(p[0]),g.name(v[1])].join(' → ')+(p.length>1?' · '+g.name(p[1])+' → '+g.name(v[2]):'')
 }
-function menu(){
- $('familyGrid').innerHTML=R.families.map(f=>'<button class="family" data-start="'+esc(f.start)+'"><span class="glyph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(icons[f.icon]||icons.layers)+'</svg></span><span class="familybody"><span class="ft">'+esc(f.title)+'</span><span class="desc">'+esc(f.description)+'</span><span class="start">Start with '+esc(byId.get(f.start).title)+'</span></span><span class="arrow" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span></button>').join('');
- $('family').innerHTML='<option value="">All types</option>'+R.families.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.title)+'</option>').join('');
+function subjectMarkup(k){
+  const s=steps[k];
+  const ids=uniq([...s.properties,...s.values].filter(t=>g.tone(t)==='bfo'));
+  const parts=subjects(k).split(' → ');
+  return parts.map(t=>ids.some(i=>g.name(i)===t)?`<span data-tone="bfo">${esc(t)}</span>`:esc(t)).join(' → ')
 }
-function goHome(){
- $('linkWarning').hidden=true;
- if(location.hash){try{history.replaceState(null,'',location.href.split('#')[0])}catch{}}
- $('workspace').hidden=true;$('home').hidden=false;$('homeSearch').value='';homePage=0;findStart();window.scrollTo(0,0)
+function personalNext(){
+  const codes=uniq(E.candidates(state,selected).map(p=>p.code));
+  const ordered=['BE01','BE02','BE05','PR01','PR03','ME01','ME04','IN01'].filter(k=>codes.includes(k));
+  return uniq([...ordered,...codes]).slice(0,3).map(k=>`<button class="suggestion" data-act="bind" data-id="${k}"><span><strong>${esc(templates[k].name)}</strong><small>Choose entities · ${k}</small></span><span class="plus">${icon('plus')}</span></button>`).join('')
 }
-function findStart(){
- const query=$('homeSearch').value.trim();$('familyGrid').hidden=!!query;$('results').hidden=!query;
- if(!query)return;
- const f=matches(query);$('found').textContent=f.length===1?'1 match':f.length+' matches';
- $('hits').innerHTML=f.slice(homePage*per,homePage*per+per).map(b=>'<button data-start="'+esc(b.id)+'" class="item"><span class="id">'+esc(b.id)+'</span><span><b>'+esc(b.title)+'</b><small>'+esc(families.get(b.family).title)+'</small></span></button>').join('')||'<p class="small padded">Try a shorter term or clear the search to browse by type.</p>';
- pager($('homePage'),f.length,homePage,per,n=>{homePage=n;findStart();$('results').scrollIntoView({block:'start'})})
+function suggestion(id){
+  const action=actions[id], s=steps[id];
+  const subtitle=action?.short||(action?`${id} · ${E.c.families[action.family]}`:subjects(id));
+  return `<button class="suggestion" data-act="add" data-id="${id}" title="${esc(action?.note||templates[s.code].form)}"><span><strong>${esc(actionTitle(id))}</strong><small>${action?esc(subtitle):subjectMarkup(id)}</small></span><span class="plus">${icon('plus')}</span></button>`
 }
-function start(key){
- $('linkWarning').hidden=true;
- const b=byId.get(key);if(!b)return;
- chosen=new Set([key]);sidePage=0;$('home').hidden=true;$('workspace').hidden=false;
- $('family').value=b.family;$('search').value='';$('types').checked=true;$('flow').value='auto';
- $('data').open=false;update();window.scrollTo(0,0);if(matchMedia('(max-width:730px)').matches)$('board').scrollIntoView({block:'start'});
+function show(title,content,foot=''){
+  modal.className='';modal.innerHTML=`<div class="between dialogtop"><h2 id="dialogtitle">${esc(title)}</h2>${closeButton()}</div>${content}${foot?`<div class="dialogfoot">${foot}</div>`:''}`;
+  if(!modal.open)modal.showModal();modal.scrollTop=0
 }
-function library(){
- const needle=$('search').value.trim(),filtered=matches(needle,needle?'':$('family').value);
- $('scope').textContent=filtered.length+(filtered.length===1?' pattern':' patterns')+(needle?' across all types':'');
- $('matches').innerHTML=filtered.slice(sidePage*per,sidePage*per+per).map(b=>{
-  const auto=data.seen.has(b.id)&&!chosen.has(b.id),sub=auto?'Included automatically':b.requires.length?'Includes '+b.requires.join(' + '):families.get(b.family).title;
-  return '<label class="item '+(data.seen.has(b.id)?'on':'')+'"><input type="checkbox" data-pattern="'+esc(b.id)+'" '+(chosen.has(b.id)?'checked':'')+'><span><b>'+esc(b.title)+'</b><small>'+esc(sub)+'</small></span><span class="id">'+esc(b.id)+'</span></label>'
- }).join('')||'<p class="small" style="padding:12px 0">No matches. Try another term.</p>';
- for(const checkbox of $('matches').querySelectorAll('input')){
-  let bid=checkbox.dataset.pattern;checkbox.indeterminate=data.seen.has(bid)&&!chosen.has(bid);
-  checkbox.onchange=()=>{chosen.has(bid)?chosen.delete(bid):chosen.add(bid);update();
-   const el=[...$('matches').querySelectorAll('input')].find(n=>n.dataset.pattern===bid);if(el)el.focus({preventScroll:true})}
- }
- pager($('page'),filtered.length,sidePage,per,n=>{sidePage=n;library();$('matches').scrollTop=0});
+function detailText(id){
+  const a=actions[id],guide=E.x.guides[id],notes=uniq(closure(id).flatMap(k=>(E.terms.notes[k]||[]).map(r=>r.note))),proposal=uniq(closure(id).flatMap(k=>actions[k].proposal||[]));
+  return `<p>${esc(a.note)}</p>${guide?`<div class="note">${esc(guide)}</div>`:''}
+    ${closure(id).includes('M1')?'<div class="note">Here the target is lattice structure. The salt walkthrough distinguishes the distance between (200) planes as the measured quality.</div>':''}
+    ${notes.map(n=>`<div class="note">${esc(n)}</div>`).join('')}
+    ${proposal.length?`<div class="tags">${proposal.map(q=>`<span class="tag amber">${esc(q.replace(/ #\d+/g,''))}</span>`).join('')}</div>`:''}
+    ${a.requires.length?`<p class="sub">Requires ${a.requires.map(q=>esc(actions[q].title)).join(' and ')}.</p>`:''}`
 }
-function update(){
- try{history.replaceState(null,'',location.href.split('#')[0]+(chosen.size?'#'+[...chosen].join('+'):''))}catch{}
- data=build(chosen);tablePage=0;focus=null;library();
- $('chosen').innerHTML=[...chosen].map(i=>'<button class="chip" data-drop="'+esc(i)+'" aria-label="Remove '+esc(byId.get(i).title)+'">'+esc(byId.get(i).title)+' <strong>×</strong></button>').join('');
- const auto=data.parts.filter(b=>!chosen.has(b.id)).map(b=>b.id);
- $('dependencies').textContent=auto.length?'Also included · '+auto.join(', ')+'. Select an included pattern to keep it independently.':chosen.size?'Switch types or search to add another pattern.':'Choose a pattern from the list.';
- $('clear').disabled=!chosen.size;
- $('graphname').textContent=chosen.size>1?'Combined pattern':chosen.size?byId.get([...chosen][0]).title:'Design pattern';
- draw();inspect()
+function stepDetail(id){
+  const a=actions[id],s=steps[id];
+  const brief=!state.fullExample&&explicit(state).includes(id)&&overviewFor(state);
+  const keys=brief?brief.steps:units(id);
+  highlight=id;selected=null;drawGraph();drawPanel();
+  const contents=keys.map(k=>{
+    const n=steps[k],t=templates[n.code],v=n.values;
+    return `<div class="detail"><div class="row">${code(n.code)} <b>${esc(t.name)}</b></div><p>${esc(t.form)}</p><p class="sub">${subjectMarkup(k)}</p></div>`
+  }).join('');
+  const intro=brief?`<p>${esc(brief.text)}</p><p class="sub">Overview · ${keys.length} of ${a.expanded.length} steps</p>`:
+    a?detailText(id):`<p>${esc(actions[s.origin].note)}</p>`;
+  show(actionTitle(id),intro+`<hr>${contents}`,(brief?button('example','Show full example','border'):'')+button('close','Done','primary'));
 }
-function showFocus(which){
- focus=which;
- const nodeSet=new Set(),edgeSet=new Set();
- if(which){
-  if(which.kind==='node')nodeSet.add(which.num);
-  spec.edges.forEach((e,i)=>{
-   if((which.kind==='edge'&&i===which.num)||(which.kind==='node'&&[e.from,e.to].includes(which.num))){
-    nodeSet.add(e.from);nodeSet.add(e.to);edgeSet.add(i);
-   }
-  })
- }
- for(const el of $('drawing').querySelectorAll('[data-node],[data-edge],[data-arc]')){
-  const node=el.hasAttribute('data-node'),i=Number(el.dataset.node??el.dataset.arc??el.dataset.edge);
-  el.classList.toggle('dim',!!which&&!(node?nodeSet:edgeSet).has(i));el.classList.toggle('active',!!which&&i===which.num&&node===(which.kind==='node'));
- }
- if(!which){$('reader').textContent=chosen.size?'Select a node or relation to see which patterns use it.':'No patterns selected.';return}
- const idx=which.num,isNode=which.kind==='node',rec=isNode?spec.nodes[idx]:spec.edges[idx],t=isNode?rec:rec.p;
- const details=isNode?(rec.types.size?'Type · '+[...rec.types].join(', '):''):(rec.a.name+' → '+rec.p.name+' → '+rec.o.name);
- $('reader').innerHTML='<button class="quiet" id="unfocus">Clear focus</button><div><b style="color:'+t.color+'">'+esc(t.name)+'</b> &nbsp; '+esc(t.origin)+' · '+(isNode?rec.shape:'relation')+' · '+esc([...rec.sources].join(' + '))+'</div>'+(t.lit?'':'<div class="mono">'+esc(t.key)+'</div>')+(details?'<div>'+esc(details)+'</div>':'');
- $('unfocus').onclick=()=>showFocus(null)
+function settings(){
+  const controls=Object.entries(E.profiles).map(([k,p],i)=>`<section class="profile"><label for="profile${i}">${p.name}</label><select id="profile${i}"><option value="1" ${state.profile[i]==='1'?'selected':''}>3.0 draft</option><option value="0" ${state.profile[i]==='0'?'selected':''}>Example vocabulary</option></select><details><summary>Compare terms</summary><table><tr><th>Example</th><th>3.0 draft</th></tr>${Object.entries(p.terms).map(([id,[iri,label]])=>`<tr><td>${esc(E.labels[id]||id)}</td><td>${esc(label)}<br><span class="identifier">${esc(iri)}</span></td></tr>`).join('')}</table></details></section>`).join('');
+  show('Terminology',`<p>Choose the vocabulary for each area. These changes apply to the diagram, statements, shared composition and SVG.</p>${controls}<div class="note">CCO 3.0 terminology is under review. Example vocabulary keeps the earlier local names and identifiers.</div>`,button('close','Cancel','border')+button('apply','Apply changes','primary'))
 }
-function setSize(reset=false){
- if(!pos)return;
- let v=$('viewport'),z=Math.min(1.25,(v.clientWidth-4)/pos.w,(v.clientHeight-5)/pos.h);
- if(reset)zoom=Math.max(z,.46);
- const cx=(v.scrollLeft+v.clientWidth/2)/(v.scrollWidth||1),cy=(v.scrollTop+v.clientHeight/2)/(v.scrollHeight||1);
- $('drawing').style.width=Math.ceil(pos.w*zoom)+'px';
- $('drawing').style.height=Math.ceil(pos.h*zoom)+'px';
- v.scrollLeft=reset?0:cx*v.scrollWidth-v.clientWidth/2;v.scrollTop=reset?0:cy*v.scrollHeight-v.clientHeight/2;
+function library(tab='patterns',query='',category=''){
+  lib={tab,query,category};
+  const options=tab==='patterns'?Object.entries(E.c.families):[...new Set(templateIds.map(k=>templates[k].group))].map(t=>[t,t]);
+  const nav=[['patterns','Patterns',ids.length],['blocks','Subpatterns',templateIds.length],['compatible','Compatible',E.next(state).length]];
+  modal.className='library';
+  modal.innerHTML=`<div class="libbody"><div class="libtop"><div class="between dialogtop"><h2 id="dialogtitle">Pattern library</h2><div class="tools">${button('new','New composition','textbtn','','plus')}${closeButton()}</div></div>
+    <div class="search">${icon('search')}<input type="search" id="libSearch" placeholder="Search names, terms or identifiers" aria-label="Search the library" value="${esc(query)}">
+    ${tab==='compatible'?'':`<select id="libFamily" aria-label="Filter by type"><option value="">All types</option>${options.map(([k,v])=>`<option value="${esc(k)}" ${category===k?'selected':''}>${esc(v)}</option>`).join('')}</select>`}</div>
+    <nav class="libnav">${nav.map(([k,title,n])=>`<button data-act="tab" data-id="${k}" aria-pressed="${k===tab}">${title}<span class="num">${n}</span></button>`).join('')}</nav></div><div id="libResults"></div></div>`;
+  if(!modal.open)modal.showModal();
+  $('libSearch').oninput=e=>{lib.query=e.target.value;results()};
+  if($('libFamily'))$('libFamily').onchange=e=>{lib.category=e.target.value;results()};
+  results();if(innerWidth>800)$('libSearch').focus();
 }
-function draw(){
- spec=plan(data,$('types').checked);const v=$('viewport');
- $('stat').textContent=spec.nodes.length+' nodes · '+spec.edges.length+' of '+data.triples.length+' connections shown';
- $('drawing').style.cssText='';svg='';pos=null;
- if(spec.nodes.length){
-  pos=positionGraph(spec,$('flow').value,v.clientWidth,v.clientHeight);
-  svg=svgFor(spec,pos);$('drawing').innerHTML=svg;setSize(true);
- }else{$('drawing').innerHTML='<p class="blank">Choose a pattern to start a graph.</p>'}
- for(const i of ['svg','more','less','fit'])$(i).disabled=!svg;
- showFocus(null)
+function tokens(id){
+  const a=examples[id],k=E.plan(id),terms=uniq(k.flatMap(j=>{const s=steps[j];return [s.code,templates[s.code].name,...s.values,...s.properties,...s.types.flat()]}));
+  return [id,a.title,a.note,E.c.families[a.family],...(a.tags||[]),E.x.guides[id],E.x.questions[id],a.family==='modal'?'descriptions specifications':'',...terms.flatMap(t=>[t,g.name(t),g.project(t),E.labels[t]])].join(' ').toLowerCase()
 }
-function inspect(){
- if(!$('data').open)return;
- const parent=$('dataContents');
- if(!data.triples.length){parent.textContent='Choose a pattern to see its relationships.';return}
- const cell=t=>'<td style="color:'+t.color+'"'+(t.lit?'':' title="'+esc(t.key)+'"')+'>'+esc(t.name)+'</td>';
- const row=t=>'<tr>'+[t.a,t.p,t.o].map(cell).join('')+'<td>'+esc([...t.sources].join(', '))+'</td></tr>';
- parent.innerHTML='<div class="tablewrap"><table><thead><tr><th>Subject</th><th>Relation</th><th>Object</th><th>Pattern</th></tr></thead><tbody>'+
-  data.triples.slice(tablePage*50,tablePage*50+50).map(row).join('')+'</tbody></table></div><div id="tablePager"></div>';
- pager($('tablePager'),data.triples.length,tablePage,50,n=>{tablePage=n;inspect()})
+function results(){
+  const q=lib.query.trim().toLowerCase(), matches=s=>q.split(/\s+/).every(x=>s.toLowerCase().includes(x));
+  const category=lib.category,root=$('libResults');
+  let body='';
+  const group=(title,arr,cb)=>arr.length?`<div class="category">${esc(title)} <span class="num">${arr.length}</span></div>${arr.map(cb).join('')}`:'';
+  const entry=(type,id,name,count)=>`<details class="entry" data-kind="${type}" data-key="${id}" name="library"><summary>${code(id)}<span>${esc(name)}</span><small>${esc(count)}</small>${icon('down')}</summary><div class="detail"></div></details>`;
+  if(lib.tab==='patterns'){
+    const saltMatch=(!category||category==='grounding')&&matches('Salt crystal realizables and their grounds sodium chloride solubility dissolving lattice structure measurement reporting interplanar Å 2.80 0.280 nm qualitative ground');
+    const active=ids.filter(id=>(!category||examples[id].family===category)&&(!q||matches(tokens(id))));
+    if(active.includes(q.toUpperCase()))active.splice(0,active.length,q.toUpperCase());
+    for(const [k,v] of Object.entries(E.c.families)){
+      const list=active.filter(id=>examples[id].family===k);
+      if(k==='grounding'&&saltMatch)list.unshift('salt');
+      body+=group(v,list,id=>id==='salt'?`<div class="between note"><div><b>Salt crystal</b><p class="sub">Walkthrough · Solubility, grounding and measurement</p></div>${button('open','Open','border','salt','arrow')}</div>`:entry('pattern',id,examples[id].title,examples[id].expanded.length+' steps'))
+    }
+  } else if(lib.tab==='blocks'){
+    const active=templateIds.filter(k=>{
+      const t=templates[k];return (!category||t.group===category)&&matches([k,t.group,t.name,t.form,...t.properties.flatMap(p=>[p,g.name(p),g.project(p)]),...Object.keys(t.usage)].join(' '))
+    });
+    for(const v of new Set(templateIds.map(k=>templates[k].group))){
+      body+=group(v,active.filter(k=>templates[k].group===v),k=>entry('template',k,templates[k].name,count(templates[k].usage)+' patterns'))
+    }
+  } else {
+    const next=E.next(state,selected).filter(id=>matches([actionTitle(id),id,actions[id]?.note,steps[id]?subjects(id):''].join(' ')));
+    body=group('Available now',next,suggestion)+(q?'':adaptButtons());
+  }
+  root.innerHTML=body||`<div class="note">${q?'No matches. Try a shorter term or another type.':'No matching additions. Open a pattern or select a different type.'}</div>`;root.scrollTop=0;
+  for(const el of root.querySelectorAll('details.entry')){
+    el.ontoggle=()=>{
+      if(!el.open)return;
+      const k=el.dataset.key;
+      el.lastElementChild.innerHTML=el.dataset.kind==='pattern'?patternCard(k):templateCard(k);
+      requestAnimationFrame(()=>{if(el.getBoundingClientRect().bottom>root.getBoundingClientRect().bottom)root.scrollTop+=el.getBoundingClientRect().top-root.getBoundingClientRect().top-35})
+    }
+  }
 }
-$('svg').onclick=()=>{
- const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CCO-'+(data.parts.length<=8?data.parts.map(b=>b.id).join('-'):'combined-pattern')+'.svg';
- document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+function patternCard(k){
+  const e=examples[k],canAdd=E.available(state,k),stepsUsed=uniq(e.expanded.map(s=>steps[s].code));
+  return detailText(k)+`<div class="tags">${stepsUsed.map(t=>button('template',t,'tag blue',t,'',templates[t].name)).join('')}</div><div class="dialogfoot">
+    ${canAdd?button('add','Add to composition','border',k,'plus'):''}${button('walk','Build in steps','border',k,'layers')}${button('open','Open pattern','primary',k,'arrow')}</div>`
+}
+function bindingOptions(code){
+  const a=E.candidates(state,selected).filter(p=>p.code===code);
+  return a.length?a:E.candidates(state).filter(p=>p.code===code)
+}
+function bindForm(code){
+  const opts=bindingOptions(code),t=templates[code];
+  if(!opts.length)return;
+  const typeLabel=(opt,i)=>opt.slots[i]?opt.slots[i].map(g.name).join(' + '):g.name(steps[opt.key].values[i]);
+  const patternLabel=opt=>{
+    const s=steps[opt.key];
+    let words=typeLabel(opt,0);
+    for(let i=0;i<s.properties.length;i++)words+=' → '+g.name(s.properties[i])+' → '+typeLabel(opt,i+1);
+    return words
+  };
+  show(t.name,`<p>${esc(t.form)}</p><label for="formChoice">Relationship and types</label><select id="formChoice" style="width:100%">${opts.map((o,i)=>`<option value="${i}">${esc(patternLabel(o))}</option>`).join('')}</select>
+   <div id="fields"></div><div class="note">${g.nodes.length?'Reuse at least one existing entity. Only entities with the required asserted types appear here. ':''}Names appear as entered. For an unnamed example, use a numeral as in “salt crystal 1”. Confirm that the relationship holds in your example.</div><p role="alert" id="bindError"></p>`,button('blocks','Subpatterns','border')+button('bindapply','Add subpattern','primary',code,'plus'));
+  const draw=()=>{
+    const opt=opts[+$('formChoice').value],s=steps[opt.key];
+    const startIndex=opt.matches.findIndex(a=>a.includes(selected)),preferred=['BE01','BE02','ME01','ME04'].includes(code)?1:0,chosen=startIndex>=0?startIndex:opt.matches[preferred]?.length?preferred:opt.matches.findIndex(a=>a.length);
+    $('fields').innerHTML=opt.slots.map((cs,i)=>{
+      const field=`<label for="slot${i}">${i?termHTML(s.properties[i-1]):'Subject'} · ${cs?cs.map(termHTML).join(' + '):termHTML(s.values[i])}</label>`;
+      if(!cs)return `<div class="note">${esc(g.name(s.properties[i-1]))} → <b>${esc(g.name(s.values[i]))}</b></div>`;
+      const use=i===chosen?(startIndex>=0?selected:opt.matches[i][0]):'';
+      return field+`<select id="slot${i}" style="width:100%"><option value="">Create a new instance</option>${opt.matches[i].map(v=>`<option value="${esc(v)}" ${v===use?'selected':''}>Reuse · ${esc(g.name(v))}</option>`).join('')}</select>
+        <input id="fresh${i}" aria-label="Name for new ${esc(typeLabel(opt,i))}" style="margin-top:6px;width:100%" maxlength="64" placeholder="Name the new instance" ${use?'hidden':''}>`
+    }).join('');
+    opt.slots.forEach((cs,i)=>{if(cs)$('slot'+i).onchange=e=>{$('fresh'+i).hidden=!!e.target.value}});
+    $('bindError').textContent=''
+  };
+  $('formChoice').onchange=draw;draw()
+}
+function bindApply(code){
+  const opt=bindingOptions(code)[+$('formChoice').value],args=opt.slots.map((cs,i)=>cs?$('slot'+i).value||'+'+$('fresh'+i).value:null);
+  try{change(E.bind(state,opt.key,args))}catch(error){$('bindError').textContent=error.message}
+}
+function adaptButtons(){
+  const choices=E.candidates(state,selected),codes=uniq(choices.map(p=>p.code));
+  return codes.length?`<h3>Use your own entities</h3><p class="sub">Select a subpattern and choose which entities to reuse.</p>${codes.map(k=>button('bind',templates[k].name,'pick',k,'plus')).join('')}`:''
+}
+function templateCard(k){
+  const t=templates[k],possible=E.next(state).filter(q=>units(q).some(s=>steps[s].code===k));
+  const bindings=E.authored.filter(key=>steps[key].code===k&&E.available(state,key));
+  const seen=new Set();
+  const ready=uniq([...possible,...bindings]).filter(q=>{
+    if(state.home==='salt'&&!own(salt.actions,q))return false;
+    const sig=units(q).map(k=>E.emit(steps[k]).at(-1)).join('|');
+    if(seen.has(sig))return false;seen.add(sig);return true
+  });
+  const list=Object.keys(t.usage).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+  return `<p>${esc(t.form)}</p>${bindingOptions(k).length?button('bind','Choose entities','browse',k,'plus'):''}${ready.length?`<h3>Use with this composition</h3>${ready.map(suggestion).join('')}`:'<p class="sub">Open an example below to use this subpattern with its required entities.</p>'}
+   <h3>Used in ${list.length} ${list.length===1?'pattern':'patterns'}</h3>${list.map(id=>button('recipe',id+' · '+examples[id].title,'pick',id,'arrow')).join('')}`
+}
+function findNode(){
+  show('Find an entity',`<div class="search">${icon('search')}<input id="nodequery" type="search" placeholder="Search this diagram" aria-label="Search this diagram"></div><div id="found"></div>`);
+  const filter=()=>{$('found').innerHTML=g.nodes.filter(n=>[n.id,n.label,g.project(n.id)].join(' ').toLowerCase().includes($('nodequery').value.toLowerCase())).map(n=>`<button class="pick" data-act="findnode" data-id="${esc(n.id)}"><span data-tone="${n.tone}">${esc(labelOf(n.id))}</span><small>${n.kind}</small></button>`).join('')||'<p>No matching entities.</p>'};
+  $('nodequery').oninput=filter;filter();$('nodequery').focus()
+}
+function share(){
+  const local=!!window.localRoute||!/^https?:$/.test(location.protocol), url=linkAddress();
+  show('Share composition',`<p>${local?'This file runs locally. A local link works on this computer. To send the diagram to someone else, save a self-contained copy or send the composition code to open in another copy.':'The link restores the steps, vocabulary, type display and manual layout. Anyone with access to this page can use it.'}</p>
+    <label for="shareLink">${local?'Local link':'Composition link'}</label><textarea id="shareLink" readonly>${esc(url)}</textarea>
+    <div class="dialogfoot">${button('copy','Copy link','primary','','link')}${button('copycode','Copy code','border','','copy')}${button('snapshot','Save HTML copy','border','','download')}</div>
+    <hr><label for="incoming">Open a shared link or code</label><input id="incoming" placeholder="Paste a link or composition code" style="width:100%"><p id="shareStatus" aria-live="polite" class="sub"></p>`,button('import','Open composition','border'))
+}
+async function copy(codeOnly){
+  const text=codeOnly?encodeLink(state):linkAddress();
+  try{await navigator.clipboard.writeText(text)}catch{
+    const area=$('shareLink'); area.value=text;area.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch{}
+    if(ok)area.value=linkAddress();
+    if(!ok){$('shareStatus').textContent='The text is selected. Use your browser’s Copy command.';return}
+  }
+  $('shareStatus').textContent=codeOnly?'Composition code copied.':'Link copied.'
+}
+function download(text,type,name){
+  const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)
+}
+function snapshot(){
+  const original=document.implementation.createHTMLDocument('CCO · Design patterns');
+  original.documentElement.lang='en';
+  original.documentElement.dataset.start=encodeLink(state);
+  original.head.insertAdjacentHTML('afterbegin','<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">');
+  const style=original.createElement('style');
+  style.textContent=portableEditor.querySelector('#portableCSS').textContent;
+  original.head.append(style);
+  original.body.className='fieldwork';
+  original.body.append(portableEditor.cloneNode(true));
+  download('<!doctype html>\n'+original.documentElement.outerHTML,'text/html','CCO-'+state.home+'-composition.html');
+}
+function exportSVG(){
+  const opts=graphOptions(true);
+  const result=renderGraph(g.nodes,g.edges,opts),caption=$('graphname').textContent+(overviewFor(state)&&!state.fullExample?' · Overview':'');
+  const text=result.svg.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(caption)} · CCO 3.0</title>`)
+    .replace('</desc>',()=>` ${esc($('ruleNote').textContent)} ${esc(g.edges.map(e=>[labelOf(e.from),e.label,labelOf(e.to)].join(' ')).join('. '))}</desc>`);
+  download(text,'image/svg+xml','CCO-'+state.home+'.svg');
+}
+function help(){
+  show('Using the composer',`<p>Check a pattern to add it. A dash marks an included prerequisite. Check it to keep it independently when you remove the pattern that needed it.</p><p>Select a step under <b>Suggested next</b> to extend the example. Select a shape to inspect its connections. Choose <b>Extend this entity</b> to reuse it in another subpattern.</p>
+  <ol><li><b>Choose Realizables and their grounds, then Salt crystal.</b> Add the interplanar distance, measure it and report the result twice. Compare the two reports with a repeat measurement.</li>
+  <li><b>Build another example.</b> Use Pattern types to start a graph. In the pattern library, open a complete pattern or choose <b>Build in steps</b>. A subpattern is a reusable set of assertions with specific entities filled in.</li>
+  <li><b>Edit.</b> Use × to remove a step. The composer warns you if later steps require it. Undo and redo also work across examples.</li>
+  <li><b>Explore.</b> Drag the canvas or a node. Use the zoom buttons or click the canvas and scroll. Use the magnifier to find a node. Select an arrow label to inspect its direction. The type arrow connects an individual to a class. An anonymous class combines its outgoing conditions. A relation ending in “only” limits possible targets without requiring a target.</li></ol>
+  <p>CCO 3.0 terms are provisional. Suggestions follow the available identifiers and prerequisites. They do not verify the truth of a composition.</p>`,button('close','Done','primary'))
+}
+function perform(a,k){
+  switch(a){
+    case 'bind':bindForm(k);break;
+    case 'bindapply':bindApply(k);break;
+    case 'showBoard':$('board').scrollIntoView({block:'start'});break;
+    case 'showPanel':$('panel').scrollIntoView({block:'start'});break;
+    case 'home':goHome();break;
+    case 'roleCompare':compareRoles();break;
+    case 'joinArguments':joinArguments();break;
+    case 'saltStart':saltStart(k);break;
+    case 'return':$('home').hidden=true;$('workspace').hidden=false;paint();window.scrollTo(0,0);break;
+    case 'clear':{
+      const f=$('family').value;
+      change({...start('blank',false,state),flow:state.flow});
+      $('family').value=f;sidePage=0;drawMatches();break
+    }
+    case 'morenext':moreNext=!moreNext;drawPanel();break;
+    case 'example':
+      if(overviewFor(state))change({...state,fullExample:!state.fullExample,positions:{}});
+      break;
+    case 'open':loadPattern(k);break;
+    case 'walk':loadPattern(k,true);break;
+    case 'new':loadPattern('blank');library('blocks');break;
+    case 'library':library();break;
+    case 'adapt':show('Extend '+labelOf(selected),adaptButtons());break;
+    case 'blocks':library('blocks');break;
+    case 'tab':library(k);break;
+    case 'template':show(templates[k].name,templateCard(k),button('blocks','All subpatterns','border'));break;
+    case 'recipe':show(examples[k].title,patternCard(k));break;
+    case 'details':show(actionTitle(k),detailText(k),button('close','Done','primary'));break;
+    case 'step':case 'explain':stepDetail(k);break;
+    case 'add':addStep(k);break;
+    case 'remove':case 'confirmremove':removeStep(k,a==='confirmremove');break;
+    case 'undo':case 'redo':historyStep(a==='undo');break;
+    case 'reset':if(state.home==='blank')loadPattern('blank');else loadPattern(state.home,true);break;
+    case 'close':modal.close();break;
+    case 'types':change({...state,types:!state.types,positions:{}});break;
+    case 'fit':fitGraph();break;
+    case 'plus':zoom(scale*1.2);break;
+    case 'minus':zoom(scale/1.2);break;
+    case 'full':fullscreen();break;
+    case 'reflow':change({...state,positions:{}});break;
+    case 'unselect':$('inspector').hidden=true;$('hint').hidden=false;highlight=selected=edgeFocus=null;drawGraph();drawPanel();break;
+    case 'findnode':pick(k,true);break;
+    case 'find':findNode();break;
+    case 'help':help();break;
+    case 'settings':settings();break;
+    case 'apply':change({...state,profile:$('profile0').value+$('profile1').value,positions:{}});break;
+    case 'export':exportSVG();break;
+    case 'share':share();break;
+    case 'copy':case 'copycode':copy(a==='copycode');break;
+    case 'snapshot':snapshot();break;
+    case 'import':{
+      const raw=$('incoming').value.trim();
+      try{
+        if(!raw.includes('#')||raw.endsWith('#'))throw Error();
+        change(decodeLink(raw.slice(raw.indexOf('#'))),{home:true})
+      }catch{$('shareStatus').textContent='The composition is incomplete or unavailable in this version.'}
+      break
+    }
+  }
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(b.matches('a'))e.preventDefault();perform(b.dataset.act,b.dataset.id)}
+  if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
+});
+modal.addEventListener('close',()=>{if(highlight){highlight=null;drawGraph();drawPanel()}});
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||modal.open||$('site-search')?.open||e.target.matches('input:not([type=checkbox]),select,textarea'))return;
+  if(e.key==='Escape'){if(selected||!$('inspector').hidden)perform('unselect');else document.body.classList.remove('full')}
+  if((e.metaKey||e.ctrlKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();historyStep(e.key.toLowerCase()==='z'&&!e.shiftKey)}
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();library()}
+  const n=e.target.closest('[data-node],[data-edge]');
+  if(n&&['Enter',' '].includes(e.key)){
+    e.preventDefault();if(n.dataset.node)pick(n.dataset.node);else edgeDetail(+n.dataset.edge)
+  }
+});
+let drag=null;
+viewport.onpointerdown=e=>{
+  if(e.button!==0||!rendered||drag)return;
+  const n=e.target.closest('[data-node]'),ed=e.target.closest('[data-edge],[data-arc]'),edge=ed?.dataset.edge??ed?.dataset.arc;
+  drag={pid:e.pointerId,x:e.clientX,y:e.clientY,ox:tx,oy:ty,n,node:n?.dataset.node,edge,moved:false};viewport.setPointerCapture(e.pointerId);
 };
-$('clear').onclick=()=>{chosen.clear();update()};
-$('home').onclick=e=>{const target=e.target.closest('[data-start]');if(target)start(target.dataset.start)};
-$('back').onclick=$('brand').onclick=goHome;
-$('homeSearch').oninput=()=>{homePage=0;findStart()};
-$('homeSearch').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim())$('hits').querySelector('button')?.click()};
-$('family').onchange=()=>{$('search').value='';sidePage=0;library()};
-$('search').oninput=()=>{sidePage=0;library()};
-$('chosen').onclick=e=>{const chip=e.target.closest('[data-drop]');if(chip){chosen.delete(chip.dataset.drop);update()}};
-$('types').onchange=$('flow').onchange=draw;
-$('fit').onclick=()=>{zoom=Math.min(1.4,($('viewport').clientWidth-6)/pos.w,($('viewport').clientHeight-6)/pos.h);setSize()};
-$('less').onclick=()=>{zoom=Math.min(zoom,Math.max(.16,zoom/1.22));setSize()};
-$('more').onclick=()=>{zoom=Math.min(4,zoom*1.22);setSize()};
-$('drawing').onclick=e=>{
- const el=e.target.closest('[data-node],[data-edge],[data-arc]');if(!el){showFocus(null);return}
- const kind=el.hasAttribute('data-node')?'node':'edge',num=Number(el.dataset[kind]??el.dataset.arc);
- showFocus(focus?.kind===kind&&focus?.num===num?null:{kind,num})
+viewport.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.pid)return;
+  const x=e.clientX-drag.x,y=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(x,y)<5)return;
+  drag.moved=true;viewport.classList.add('dragging');
+  if(drag.node){drag.n.style.transform=`translate(${rendered.positions[drag.node].x+x/scale}px,${rendered.positions[drag.node].y+y/scale}px)`;drag.n.style.opacity='.65'}
+  else{tx=drag.ox+x;ty=drag.oy+y;transform()}
 };
-$('drawing').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
-$('expand').hidden=!document.fullscreenEnabled;
-$('expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('board').requestFullscreen()}catch(_){$('expand').hidden=true}};
-$('data').ontoggle=inspect;
+viewport.onpointerup=e=>{
+  if(!drag||e.pointerId!==drag.pid)return;
+  const d=drag;drag=null;viewport.classList.remove('dragging');
+  if(!d.moved){
+    if(d.node)pick(d.node);else if(d.edge!=null)edgeDetail(+d.edge);else perform('unselect');
+  }else if(d.node){
+    const p=rendered.positions[d.node],x=Math.round(p.x+(e.clientX-d.x)/scale),y=Math.round(p.y+(e.clientY-d.y)/scale);
+    change({...state,positions:{...state.positions,[d.node]:{x,y}}})
+  }
+};
+viewport.onpointercancel=()=>{drag=null;viewport.classList.remove('dragging');drawGraph()};
+viewport.addEventListener('wheel',e=>{
+  if(!rendered||(!e.ctrlKey&&!e.metaKey&&!document.fullscreenElement&&!viewport.matches(':focus-within')))return;e.preventDefault();const r=viewport.getBoundingClientRect();
+  zoom(scale*Math.exp(-Math.sign(e.deltaY)*.12),e.clientX-r.left,e.clientY-r.top)
+},{passive:false});
 let resizeTimer;
-window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!$('workspace').hidden)draw()},100)});
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&focus)showFocus(null)});
-// Selection links work under a project path and on custom domains.
-const hosted=location.protocol==='https:'||location.protocol==='http:';
-$('siteLink').hidden=!hosted;
-function readSelection(){
- const keys=location.hash.slice(1).split('+');
- if(keys.every(key=>byId.has(key))){
-   start(keys[0]);
-   if(keys.length>1){chosen=new Set(keys);update()}
- }else if(location.hash){
-   $('home').hidden=false;$('workspace').hidden=true;
-   $('homeSearch').value='';findStart();
-   $('linkWarning').hidden=false;
- }else{goHome()}
-}
-menu();findStart();readSelection();
-window.addEventListener('hashchange',readSelection);
+new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!$('workspace').hidden&&g.nodes.length)drawGraph(true)},75)}).observe(viewport);
+// Capture the unmodified editor alone. The native navigation, site-wide
+// search and relative website resources do not travel in an offline copy.
+const portableEditor=document.querySelector('.composer').cloneNode(true);
+try{state=decodeLink(editorRoute().hash||initial)}
+catch{state=start('M1');toast('This link is unavailable in this edition. Showing Measurement result.')}
+menu();configureFamily();paint();
+if(innerWidth<=730&&g.nodes.length)requestAnimationFrame(()=>$('board').scrollIntoView({block:'start'}));

@@ -1,0 +1,13 @@
+title: The blueprint also represents a completed car
+version: 3.0.0-draft
+requires:
+- U4
+note: Suppose a conforming car has been built. A separate assertion says the blueprint represents this
+  car. This does not entail that the blueprint prescribes this particular car.
+proposal:
+- ICE revision
+steps:
+  - use: IN01
+    form: "cco:ont00001938"
+    values: ["ur:blueprint", "ur:car"]
+    types: [["ur:car", "ur:Civic"]]

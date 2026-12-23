@@ -1,0 +1,25 @@
+title: Salt dissolving in water
+version: 3.0.0-draft
+requires: []
+note: The crystal bears a lattice structure and solubility. In this trial it dissolves partially in
+  water. That process realizes the disposition. Add R1 to show the proposed grounding relation.
+steps:
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:structure", "ex:crystal"]
+    types: [["ex:crystal", "bfo:0000040"], ["ex:structure", "bfo:0000019"]]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:disposition", "ex:crystal"]
+    types: [["ex:disposition", "bfo:0000016"]]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:dissolving", "ex:crystal"]
+    types: [["ex:dissolving", "bfo:0000015"]]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:dissolving", "ex:water"]
+    types: [["ex:water", "bfo:0000040"]]
+  - use: PR03
+    form: "bfo:0000055"
+    values: ["ex:dissolving", "ex:disposition"]

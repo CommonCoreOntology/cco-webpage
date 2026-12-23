@@ -1,0 +1,47 @@
+title: A ground point and a landmark
+version: 3.0.0-draft
+requires:
+- A314
+note: Each ground point lies within the spatial region occupied by a site. The site is the location
+  of a landmark. These relationships are assumed for the example and require independent geographic
+  evidence.
+overview:
+  text: The example places one ground point within the spatial region of a campus site.
+  steps:
+  - A316.1
+  - A316.2
+  - A316.3
+steps:
+  - use: SP01
+    form: "bfo:0000124"
+    values: ["ex:airGroundSite1", "ex:airLandmark1"]
+    types: [["ex:airGroundSite1", "cco:ont00000472"], ["ex:airLandmark1", "cco:ont00000270"]]
+  - use: SP03
+    form: "bfo:0000210"
+    values: ["ex:airGroundSite1", "ex:airExtent1"]
+    types: [["ex:airExtent1", "bfo:0000028"]]
+  - use: SP04
+    form: "cco:ont00001944"
+    values: ["ex:airGround1", "ex:airExtent1"]
+  - use: SP01
+    form: "bfo:0000124"
+    values: ["ex:airGroundSite2", "ex:airLandmark2"]
+    types: [["ex:airGroundSite2", "cco:ont00000472"], ["ex:airLandmark2", "cco:ont00001078"]]
+  - use: SP03
+    form: "bfo:0000210"
+    values: ["ex:airGroundSite2", "ex:airExtent2"]
+    types: [["ex:airExtent2", "bfo:0000028"]]
+  - use: SP04
+    form: "cco:ont00001944"
+    values: ["ex:airGround2", "ex:airExtent2"]
+  - use: SP01
+    form: "bfo:0000124"
+    values: ["ex:airGroundSite3", "ex:airLandmark3"]
+    types: [["ex:airGroundSite3", "cco:ont00000472"], ["ex:airLandmark3", "cco:ont00001081"]]
+  - use: SP03
+    form: "bfo:0000210"
+    values: ["ex:airGroundSite3", "ex:airExtent3"]
+    types: [["ex:airExtent3", "bfo:0000028"]]
+  - use: SP04
+    form: "cco:ont00001944"
+    values: ["ex:airGround3", "ex:airExtent3"]

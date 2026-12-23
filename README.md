@@ -4,7 +4,7 @@ Source for [the CCO website](https://commoncoreontology.github.io/cco-webpage/).
 
 ## Fieldwork
 
-The homepage features shipping, manufacturing and medical imaging. Visitors can swipe or scroll sideways through the photographs or select their titles by mouse or keyboard. Each label links to its term. A separate satellite example follows the module list. Explore contains the module list, patterns and project directory. The Examples menu also includes airfield imagery and satellite sensing. Featured examples are the first three in the case list. The pattern composer identifies draft examples and provisional terms separately.
+The homepage features shipping, manufacturing and medical imaging. Visitors can swipe or scroll sideways through the photographs or select their titles by mouse or keyboard. Each label links to its term. A separate satellite example follows the module list. Explore contains the module list, patterns and project directory. The Examples menu also includes airfield imagery and satellite sensing. Featured examples are the first three in the case list.
 
 The three homepage stories are listed in [module-stories.json](content/module-stories.json). Selecting a photograph or using the story menu updates the photograph, case summary, illustration and eleven links together. Direct links use `?case=maritime#modules`, `?case=manufacturing#modules` or `?case=clinical#modules`. The illustrations respond to normal scrolling and respect reduced-motion settings.
 
@@ -15,6 +15,14 @@ Edit the cases in [field_cases.py](field_cases.py), the corresponding search des
 
 The build checks the terms used in the five guides against the local release index. Each guide separates the observations from the conclusions they support. Keep the walkthroughs readable without a code editor. Check the diagrams against the catalog in the repository. Only official releases belong in Downloads.
 
+## Design Pattern Composer
+
+The [pattern library](patterns/catalog/) contains 134 patterns built from 54 reusable [subpatterns](patterns/subpatterns.json). Open `design-patterns/#M1` and add M2 and M3 to build a measurement report. Open `design-patterns/#salt` for a guided example under **Realizables and their grounds**. The walkthrough reuses the crystal across measurement, grounding and dissolution.
+
+For generically dependent continuants (GDCs) and roles, compare specific dependence (G1), process realization (P1) and role concretization (G2). G20 shows how two arguments share a sentence. G19 shows how two inferences use that content.
+
+The term browser follows the published release. The Composer’s **Terminology** controls switch measurement and geospatial terms independently between the 3.0 draft and example vocabulary. Edit [the profile mappings](patterns/profiles.json) when proposed terms change. Check both choices in the graph, shared link and SVG.
+
 ## Preview and test
 
 Use Python 3.12 and a current Node.js installation. No server-side application or API key is required. Once the Python dependencies are installed the build runs offline.
@@ -24,13 +32,16 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s patterns
+python -m unittest discover -s scripts -p 'test_*.py'
 python build.py
 python scripts/check_site.py
 node --check assets/site.js
 node --check assets/fieldwork.js
 node --check assets/explorer.js
-node --check patterns/app/composer.js
-node --check patterns/app/ui.js
+for script in patterns/app/*.js
+do
+  node --check "$script" || exit 1
+done
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
@@ -38,13 +49,13 @@ Open [the local site](http://127.0.0.1:8000/). The root and the GitHub Pages pro
 
 ### Export the self-contained preview
 
-After the build, run `python scripts/export_preview.py CCO-Fieldwork.html` to create the local review copy. Open the HTML file directly in a browser. The page selector, Back and Phone view controls are exclusive to this copy. External sources and release downloads require a network connection. All five examples and the draft patterns are embedded. The source for these review controls is under `scripts/preview/`. Only the ordinary website in `dist/` is packaged for Pages.
+After the build, run `python scripts/export_preview.py CCO-Fieldwork.html` to create the local review copy. Open the HTML file directly in a browser. The page selector, Back and Phone view controls are exclusive to this copy. External sources and release downloads require a network connection. The five worked examples and the Composer are embedded. The source for these review controls is under `scripts/preview/`. Only the ordinary website in `dist/` is packaged for Pages.
 
 ## Where to make a change
 
 | Task | Source | Review |
 |---|---|---|
-| Add a pattern using the GitHub editor | [Pattern contributor guide](patterns/README.md), `patterns/catalog/` | Check a graph by itself, with its dependencies and joined to another pattern. Confirm the labels, direction of each relation and saved diagram. |
+| Add or revise a pattern | [Pattern contributor guide](patterns/README.md), `patterns/catalog/` | Verify the graph alone and in a composition. Remove one pattern and confirm shared entities and required steps survive. Test undo, redo, link restoration and SVG export. |
 | Update downloads and reference documents | `content/releases.json` | Keep the newest published tag first. Its first file is the merged ontology. Keep document keys stable and verify checksums. |
 | Refresh term definitions, classifications or synonyms | [Vocabulary rebuild guide](docs/vocabulary.md) | Regenerate against a release tag. Keep old identifiers and aliases resolvable. Check removals and changed module assignments. |
 | Update a project or add evidence | `content/extensions.json`, `content/extension-groups.json` and `content/users.json` | Use a stable `key` for links. Include a primary source, the observed relationship and its limits. |
@@ -57,7 +68,7 @@ Search is built from the same sources as the public pages. Term data loads when 
 
 ### Editorial rules
 
-- Choose exactly one status per record. For repository extensions and candidates, cite the corresponding directory in the tagged source. Keep the legacy fragment #vetted for old links. Only describe Board recognition or review requirements when a published decision or policy supports them. For community extensions, cite a project-specific CCO specialization or an explicit description from the authors. For simple imports, reuse, alignment of other vocabularies, examples and applications, use **Uses CCO**. Omit entries with only a shared BFO foundation or a passing reference.
+- Choose exactly one status per record. Keep historical candidate evidence separate from the current GitHub review queue. Keep the legacy fragment #vetted for old links. Only describe Board recognition or review requirements when a published decision or policy supports them. For community extensions, cite a project-specific CCO specialization or an explicit description from the authors. For simple imports, reuse, alignment of other vocabularies, examples and applications, use **Uses CCO**. Omit entries with only a shared BFO foundation or a passing reference.
 - Each project needs a stable `key` and an evidence link. Every record in `content/users.json` must reference the corresponding directory key through its `project` field. The public status then follows the directory automatically. Keep historical evidence version-specific. Use the optional `historical` flag for a snapshot or archived project, `modules` for a searchable suite inventory, and `alternate` with `alternateLabel` for a second source.
 - Cite a file or publication demonstrating the relationship. Prefer versioned links or specific commits. Keep the permission to bundle an extension separate from listing it.
 - Keep release downloads, browsable vocabulary, draft examples, training material and proposed conformance criteria clearly distinguished.
@@ -85,4 +96,38 @@ Link to the maintained repository sections for governance and release instructio
 
 Dates in project history, publication records and release evidence identify sources. Keep those dates with the records. Describe the ontology version actually indexed here and follow [the vocabulary checks](docs/vocabulary.md#release-checks) to adopt a new release.
 
-Development links for Barcode, Familial Relations and MRO go to the independent repositories. Their historical evidence remains pinned to the release that documents each listing. A change of repository does not by itself change the ontology identifier, establish recognition for a later release or authorize distribution.
+## Downloads and ontology map
+
+CCO 2.2 remains the published release. The top buttons and the second row provide the real files. The first row previews CCO 3.0 Core with all eleven modules and BFO. Each of the other thirteen proposed choices starts with that same Core. The legacy combination is optional. The separate [Spatial Relations preview](content/spatial-relations-preview.json) lists eight properties under review outside Core. It has no ZIP and is excluded from the fourteen registered profiles. The four geography choices divide the 27 terms of a single extract into groups of 11, 5, 7 and 4. The external mapping rows point to publisher references. An external review issue never adds a bundle.
+
+The templates, search results, ontology map and extract links use one selected catalog. `content/bundle-preview.json` contains the 2.2 archive index and proposed 3.0 choices. The public term browser follows the published vocabulary. `build.py` works offline. Share links such as `downloads/#cco-3.0`, `downloads/#cco-2.2` and `downloads/#cco-3.0/AdministrativeRegions`.
+
+The preview reconciles these development snapshots for review only — [develop be687aea](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/be687aea4bde17d61ed9c1b2390ca2a934a5825b), [#968 492dd783](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/492dd7831062b97212b65aee39bd12b6c52a42d6), [#970 15b4b9f4](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/15b4b9f4a35a0b386a98c1c8c3b67ba4cead3bd6), [#974 e90ae5ea](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/e90ae5ea8959d58953d1d18e8538362878ef460d), [#983 49dbfd0c](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/49dbfd0c2f3e77b332cba8618ebd4e9de82e57f1), [#984 26324342](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/26324342ae6c89aba0dfbc4921c63ac40f852aef), [#977 bcd76062](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/bcd76062f24d56d18924377f5edc6470e8aa4f80), [#989 8adcaef1](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/8adcaef144c4ebdf171687137d42615aad40cea9), [#992 b9f21b37](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/b9f21b37037fd7445fb972254b2b37ff9b1f096d), [#997 e0d69076](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/e0d69076011a4f44eefc48f30e138c15a98cea85), [#993 4a6ba8a8](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/4a6ba8a8a8ed86fc0da46a95169a7bee685b0492), [#994 1ef97663](https://github.com/CommonCoreOntology/CommonCoreOntologies/commit/1ef97663021dd50c364c4aa128d4920fa029c4cb). The 3.0 search uses new identifiers for Altitude and four coordinate axis classes. CCO 2.2 retains the earlier identifiers and meanings. The package checks run separately. The website receives no ontology binaries, ZIP archives, private paths or approval records.
+
+### Connect an approved CCO 3.0 release
+
+1. In the CCO release review, obtain the independently checked SHA-256 of `CCO-3.0-catalog.json`. Keep this value separate from the downloaded file. Before publication, rehearse against the approved export using `python3 -B scripts/sync_bundles.py --sha256 "$CATALOG_SHA256" --assets "$EXPORT/assets"`. This checks the local files without changing the site.
+2. After publication, run the following in a website release branch. The sync fetches the pinned public catalog from the v3.0 GitHub release, verifies each listed manifest, ZIP and member, compares the shared files, and atomically replaces `content/bundle-release.json`. It only reads public assets. If a file fails verification, the previous snapshot stays intact.
+
+```bash
+python3 -B scripts/sync_bundles.py --sha256 "$CATALOG_SHA256"
+```
+
+3. In the same release branch, update `content/releases.json` and the [vocabulary](docs/vocabulary.md) together. Keep the 2.2 record. Match the 3.0 release date in the catalog. Review the extract descriptions, current release files and previously published lessons for the accepted terms. The site continues to show the 2.2 preview until the release and vocabulary switch. Missing or changed snapshots stop the 3.0 build.
+4. Run the usual tests, build and inspect the release branch. Commit the verified catalog snapshot alongside the release records and vocabulary. The static site links directly to versioned GitHub assets. Keep ZIP files, external ontologies and review attestations out of the website repository. Use the same sync and review process to add approved bundles later.
+
+Only Core is required. Every optional row, related link and search result follows the approved list. The map distinguishes the CCO 2.2 import diagram from bundle selection. Regenerate the diagram from accepted 3.0 imports before changing that label. A change to the supported bundle identifiers or upstream version pins needs a corresponding review of the website configuration.
+
+Use `--check` to verify live files without writing a snapshot. For an offline rehearsal, `--assets "$EXPORT/assets" --output "$TEMP/verified.json"` writes to a scratch path. Keep rehearsals in a disposable checkout and exclude simulated files from release commits.
+
+## External ontology reviews
+
+The [directory](https://commoncoreontology.github.io/cco-webpage/extensions/) distinguishes the six proposed CCO extracts, approved external versions, open reviews, community extensions and uses of CCO. ARGO and Military Ranks retain their 2.2 records and existing links. The proposed sources point to the reviewed commits of [#970](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/970), [#984](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/984), [#994](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/994), [#993](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/993) and [#997](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/997). Replace those links and update the proposal wording when a release includes the extracts.
+
+For a current preview, run `python scripts/sync_reviews.py` before `python build.py`. The sync reads the public GitHub API. A local build without a snapshot shows a link to GitHub. The generated `.review-snapshot.json` stays out of Git. The submission link appears when the form exists on the ontology repository’s default branch.
+
+The website workflow refreshes the review data at minute 17 each hour, on pushes to main and on manual runs. Pull requests generate a preview only. A failed sync stops publication so the last successful site stays online. Check the timestamp and the link to GitHub if a scheduled run is delayed. To refresh on demand, run **Check and publish CCO website** on main. If GitHub pauses the schedule after repository inactivity, re-enable the workflow in Actions.
+
+- Each open issue labeled `external-review` in CommonCoreOntologies produces one row. Put the ontology name and both versions in the issue title. Assignees are displayed as reviewers. Issue bodies, comments and ontology files stay upstream.
+- Use one status label from `review:submitted`, `review:in-progress`, `review:changes-requested` and `review:ready-for-decision`. Correct missing or conflicting labels on GitHub. They appear as **Status unconfirmed** until the next successful refresh.
+- Closed issues leave the table. Keep the permanent label for the past decisions link. For an accepted extension, verify the decision, then add a record to `content/extensions.json` in a website PR. Use the usual directory fields, set `status` to `Approved extension`, include `version` and `ccoVersion`, set `url` to the precise external release and use `source` for the CCO issue or decision comment. State the scope in `evidence`. Acceptance of a mapping alone does not imply approval of an entire external ontology.

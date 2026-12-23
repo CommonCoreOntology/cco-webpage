@@ -4,56 +4,158 @@
     "short": "Barcode",
     "description": "Models one- and two-dimensional barcodes, including QR and Data Matrix codes.",
     "area": "Identification",
-    "status": "Repository extension",
+    "status": "CCO extract",
     "evidence": "Version 1.0 of the Barcode Ontology imports the CCO Artifact Ontology.",
-    "url": "https://github.com/johnbeve/Barcode-Ontology",
-    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/README.md",
-    "sourceLabel": "Extension list",
+    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/15b4b9f4a35a0b386a98c1c8c3b67ba4cead3bd6/src/cco-extracts/barcode/BarcodeOntology.ttl",
+    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/970",
+    "sourceLabel": "Proposal #970",
     "domain": "Infrastructure and operations",
     "key": "barcode",
     "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/BarcodeOntology.ttl",
-    "alternateLabel": "Ontology source"
+    "alternateLabel": "v2.2 source",
+    "bundles": [
+      {
+        "id": "Barcode",
+        "label": "View bundle"
+      }
+    ]
   },
   {
     "name": "Familial Relations Ontology",
     "short": "Familial Relations",
     "description": "Represents kinship relations among people, including parents, siblings and in-laws.",
     "area": "People",
-    "status": "Repository extension",
+    "status": "CCO extract",
     "evidence": "Version 1.0 of the Familial Relations Ontology defines more specific relations as subproperties of CCO relations.",
-    "url": "https://github.com/johnbeve/Familial-Relations-Ontology",
-    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/README.md",
-    "sourceLabel": "Extension list",
+    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/15b4b9f4a35a0b386a98c1c8c3b67ba4cead3bd6/src/cco-extracts/familial-relations/FamilialRelationsOntology.ttl",
+    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/970",
+    "sourceLabel": "Proposal #970",
     "domain": "Society and institutions",
     "key": "familial-relations",
     "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/FamilialRelationsOntology.ttl",
-    "alternateLabel": "Ontology source"
+    "alternateLabel": "v2.2 source",
+    "bundles": [
+      {
+        "id": "FamilialRelations",
+        "label": "View bundle"
+      }
+    ]
   },
   {
     "name": "Modal Relation Ontology",
     "short": "MRO",
     "description": "Provides modal counterparts to relations from CCO and BFO.",
     "area": "Relations",
-    "status": "Repository extension",
-    "evidence": "The cited CCO release offered the Modal Relation Ontology as a separate download.",
-    "url": "https://github.com/johnbeve/Modal-Relations-Ontology",
-    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/ModalRelationOntology.ttl",
-    "sourceLabel": "Ontology source",
+    "status": "CCO extract",
+    "evidence": "CCO 2.2 included the Modal Relation Ontology in the extensions directory. The 3.0 proposal preserves the ontology and its identifiers.",
+    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/15b4b9f4a35a0b386a98c1c8c3b67ba4cead3bd6/src/cco-extracts/modal-relations/ModalRelationOntology.ttl",
+    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/970",
+    "sourceLabel": "Proposal #970",
     "domain": "Infrastructure and operations",
     "key": "mro",
-    "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.2",
-    "alternateLabel": "Release notes"
+    "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/ModalRelationOntology.ttl",
+    "alternateLabel": "v2.2 source",
+    "bundles": [
+      {
+        "id": "ModalRelations",
+        "label": "View bundle"
+      }
+    ]
+  },
+  {
+    "name": "Measurement Unit Catalog Ontology",
+    "key": "measurement-unit-catalog",
+    "short": "Measurement Unit Catalog",
+    "description": "Collects named units such as the meter and second for use with the Units of Measure Ontology.",
+    "area": "Measurement",
+    "domain": "Infrastructure and operations",
+    "evidence": "Proposal #984 moves 170 existing terms into the catalog. Proposal #994 corrects unit classifications and adds four classes, bringing the proposed total to 174. Users of named units would load the catalog alongside Core.",
+    "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/994",
+    "alternateLabel": "Corrections #994",
+    "status": "CCO extract",
+    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/1ef97663021dd50c364c4aa128d4920fa029c4cb/src/cco-extracts/measurement-unit-catalog/MeasurementUnitCatalogOntology.ttl",
+    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/984",
+    "sourceLabel": "Extraction #984",
+    "bundles": [
+      {
+        "id": "UnitsOfMeasure",
+        "label": "View bundle"
+      }
+    ],
+    "core": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/983",
+    "coreLabel": "Measurement reporting #983"
+  },
+  {
+    "name": "Geospatial Extension Ontology",
+    "key": "geospatial",
+    "short": "Geospatial Extension",
+    "description": "The chooser groups 27 terms from this single ontology into four selections.",
+    "area": "Geography",
+    "domain": "Environment and energy",
+    "status": "CCO extract",
+    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/4a6ba8a8a8ed86fc0da46a95169a7bee685b0492/src/cco-extracts/geospatial/GeospatialExtensionOntology.ttl",
+    "evidence": "The proposal moves 20 classes and seven named individuals into one extract and preserves their identifiers. City describes an administrative region. Park belongs to land use. The three aircraft axes stay in Core.",
+    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/993",
+    "sourceLabel": "Proposal #993",
+    "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/4a6ba8a8a8ed86fc0da46a95169a7bee685b0492/src/cco-extracts/geospatial/terms.csv",
+    "alternateLabel": "27-term inventory",
+    "bundles": [
+      {
+        "id": "AdministrativeRegions",
+        "label": "Administrative Regions",
+        "terms": 11
+      },
+      {
+        "id": "LandUseAndSettlement",
+        "label": "Land Use and Settlement",
+        "terms": 5
+      },
+      {
+        "id": "SpatialReferenceCatalog",
+        "label": "Spatial Reference Catalog",
+        "terms": 7
+      },
+      {
+        "id": "SpecializedGeometryAndFrames",
+        "label": "Specialized Geometry and Frames",
+        "terms": 4
+      }
+    ],
+    "core": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/989",
+    "coreLabel": "Geospatial core #989"
+  },
+  {
+    "name": "Spatial Relations Ontology",
+    "key": "spatial-relations",
+    "short": "Spatial Relations",
+    "description": "Eight relations describe how regions meet, overlap or fit inside one another.",
+    "area": "Geography",
+    "domain": "Environment and energy",
+    "status": "CCO extract",
+    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/e0d69076011a4f44eefc48f30e138c15a98cea85/src/cco-extracts/spatial-relations/SpatialRelationsOntology.ttl",
+    "evidence": "The proposal moves eight object properties out of Geospatial Ontology. Their identifiers stay the same. General connection and spatial parthood stay in Core. This extract is independent of the 27 terms in the Geospatial Extension.",
+    "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/997",
+    "sourceLabel": "Proposal #997",
+    "alternate": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/e0d69076011a4f44eefc48f30e138c15a98cea85/src/cco-extracts/spatial-relations/terms.csv",
+    "alternateLabel": "Eight relations",
+    "bundles": [
+      {
+        "id": "SpatialRelations",
+        "label": "Preview the eight relations",
+        "terms": 8
+      }
+    ]
   },
   {
     "name": "Arguments Ontology",
     "short": "ARGO",
     "description": "Describes arguments, premises, conclusions, subconclusions and suppositions.",
     "area": "Information",
-    "status": "Candidate extension",
-    "evidence": "The candidate folder includes checks and an ontology that imports the Event and Information Entity modules.",
-    "url": "https://github.com/CommonCoreOntology/CommonCoreOntologies/tree/v2.2/src/cco-extensions/candidates/ArgumentsOntology",
+    "status": "Historical candidate",
+    "evidence": "The 2.2 candidate file imported the Event and Information Entity modules. The external maintainer selects the version for a new review.",
+    "url": "https://github.com/NCOR-Organization/Argument-Ontology",
     "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/v2.2/src/cco-extensions/candidates/ArgumentsOntology/ArgumentOntology.ttl#L11-L19",
-    "sourceLabel": "Candidate source",
+    "sourceLabel": "v2.2 record",
     "domain": "Information and computation",
     "key": "argo"
   },
@@ -62,11 +164,11 @@
     "short": "Military Ranks",
     "description": "Models ranks, authority roles, responsibilities and promotions.",
     "area": "Organizations",
-    "status": "Candidate extension",
-    "evidence": "The candidate folder contains an OWL file and three checks. The external project also describes itself as an extension.",
+    "status": "Historical candidate",
+    "evidence": "The 2.2 candidate folder contained an OWL file and three quality checks.",
     "url": "https://github.com/PhiBabs935/Military-Ranks-Ontology",
     "source": "https://github.com/CommonCoreOntology/CommonCoreOntologies/tree/v2.2/src/cco-extensions/candidates/MilitaryRanksOntology",
-    "sourceLabel": "CCO candidate files",
+    "sourceLabel": "v2.2 record",
     "domain": "Society and institutions",
     "key": "military-ranks"
   },

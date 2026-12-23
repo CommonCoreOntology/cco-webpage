@@ -1,0 +1,14 @@
+title: A pump in water service
+version: 3.0.0-draft
+requires: []
+note: The pump is assigned to a water supply system. Some transfers it performs contribute to the system’s
+  operation. The infrastructure role and the pump’s transfer function are distinct.
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grTransfer", "ex:grPump"]
+    types: [["ex:grPump", "cco:ont00000116"], ["ex:grTransfer", "cco:ont00000323"]]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grServiceRole", "ex:grPump"]
+    types: [["ex:grServiceRole", "cco:ont00001141"]]

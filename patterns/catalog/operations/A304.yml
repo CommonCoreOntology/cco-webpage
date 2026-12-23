@@ -1,0 +1,33 @@
+title: Evacuation and the neutral role of a group
+version: 3.0.0-draft
+requires:
+- A303
+note: Assume the group can act collectively and is neutral in this conflict. Evacuation alone establishes
+  neither claim. The role applies to the group as a whole. See R14 for the difficulty with the parent
+  definition.
+notes:
+- label: Allegiance Role
+  note: CCO places Enemy Role and Neutral Role under Allegiance Role. The parent definition requires
+    a commitment to support an agent. Hostility or neutrality alone does not establish that commitment.
+    This classification needs ontology review.
+steps:
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:opAssist", "ex:opEvac"]
+    types: [["ex:opEvac", "bfo:0000015"]]
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:opEvacUnit", "ex:opEvac"]
+    types: [["ex:opEvacUnit", "cco:ont00001180"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:opEvacGroup", "ex:opEvac"]
+    types: [["ex:opEvacGroup", "cco:ont00000914"], ["ex:opEvacGroup", "cco:ont00001017"]]
+  - use: BE04
+    form: "cco:ont00001799"
+    values: ["ex:opNeutral", "ex:opEvacGroup"]
+    types: [["ex:opNeutral", "cco:ont00000486"]]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:opEvac", "ex:opArea"]
+    types: [["ex:opArea", "cco:ont00000567"]]

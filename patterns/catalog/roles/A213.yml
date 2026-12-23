@@ -1,0 +1,22 @@
+title: An employer pays an employee
+version: 3.0.0-draft
+requires:
+- A210
+note: Assume the employer pays Jane for services. The graph identifies the company as agent and Jane
+  as a participant. Participation alone cannot identify the payee. The day shown dates the payment.
+steps:
+  - use: PR02
+    form: "cco:ont00001787"
+    values: ["ex:dbaCompany", "ex:dbaPayment"]
+    types: [["ex:dbaPayment", "cco:ont00000449"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:dbaPerson", "ex:dbaPayment"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:dbaPayment", "ex:dbaPaymentSpan"]
+    types: [["ex:dbaPaymentSpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:dbaPaymentSpan", "ex:dbaPaymentDay"]
+    types: [["ex:dbaPaymentDay", "cco:ont00000921"]]

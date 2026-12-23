@@ -1,0 +1,41 @@
+title: Ally, enemy and neutral roles
+version: 3.0.0-draft
+requires:
+- R12
+note: The scenario assigns each person a role independently. CCO groups all three under Allegiance Role,
+  whose definition presupposes a commitment to support. Neutrality and hostility alone do not establish
+  such a commitment. Only the ally’s ground is shown.
+proposal:
+- Grounding proposal
+notes:
+- label: Allegiance Role
+  note: CCO places Enemy Role and Neutral Role under Allegiance Role. The parent definition requires
+    a commitment to support an agent. Hostility or neutrality alone does not establish that commitment.
+    This classification needs ontology review.
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grAdverse", "ex:grE"]
+    types: [["ex:grE", "cco:ont00001017"], ["ex:grE", "cco:ont00001262"], ["ex:grAdverse", "cco:ont00000279"]]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grNeutral", "ex:grN"]
+    types: [["ex:grN", "cco:ont00001017"], ["ex:grN", "cco:ont00001262"], ["ex:grNeutral", "cco:ont00000486"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grE", "ex:grN"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grE", "ex:grA"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grN", "ex:grA"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grAdverse", "ex:grNeutral"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grAdverse", "ex:grAlly"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grNeutral", "ex:grAlly"]

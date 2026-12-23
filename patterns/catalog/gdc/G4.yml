@@ -1,0 +1,12 @@
+title: An act that concretizes an algorithm
+version: 3.0.0-draft
+requires:
+- P1
+note: The execution concretizes the algorithm and realizes the operator’s role. A Planned Act classification
+  remains open because we have no evidence that the realized role or a realized disposition concretizes
+  a prescription.
+steps:
+  - use: PR02
+    form: "cco:ont00001833"
+    values: ["ex:execution", "ex:operator"]
+    types: [["ex:execution", "cco:ont00000005"]]

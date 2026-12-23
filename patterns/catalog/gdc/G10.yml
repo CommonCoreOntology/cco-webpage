@@ -1,0 +1,30 @@
+title: Identifying the approved design
+version: 3.0.0-draft
+requires: []
+note: Assume the approval record was issued by the competent board and remains in force. Its entry designates
+  the approved design. A copy of the design alone cannot establish approval.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+question: What makes this design revision official?
+guide: The design board issued an approval record. Its entry identifies the revision. Official status
+  also depends on the board’s authority and the effective period of that approval.
+steps:
+  - use: PR02
+    form: "cco:ont00001833"
+    values: ["ex:gdcApprovalAct", "ex:gdcApprovalBoard"]
+    types: [["ex:gdcApprovalBoard", "cco:ont00001180"], ["ex:gdcApprovalAct", "cco:ont00000438"]]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:gdcApprovalAct", "ex:gdcApprovalRecord"]
+    types: [["ex:gdcApprovalRecord", "cco:ont00002039"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcApprovalRecord", "ex:gdcDesignEntry"]
+    types: [["ex:gdcDesignEntry", "cco:ont00000686"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcDesignEntry", "ex:gdcDesign"]
+    types: [["ex:gdcDesign", "cco:ont00000319"]]

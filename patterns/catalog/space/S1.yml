@@ -1,7 +1,12 @@
 title: Location record
-version: 0.1.1
+version: 3.0.0-draft
 requires: []
-triples: |
-  ex:crystal a bfo:0000040 .
-  ex:location a g:SpatialLocationInformation .
-  ex:location g:specifiesLocationOf ex:crystal .
+note: The proposed relation identifies the crystal as the subject of a location statement. The graph
+  gives no coordinate and establishes no actual position.
+proposal:
+- Spatial proposal
+steps:
+  - use: SP09
+    form: "g:specifiesLocationOf"
+    values: ["ex:location", "ex:crystal"]
+    types: [["ex:crystal", "bfo:0000040"], ["ex:location", "cco:ont00000958"]]

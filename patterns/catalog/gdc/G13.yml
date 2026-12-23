@@ -1,0 +1,33 @@
+title: A new edition after Amendment XXVII
+version: 3.0.0-draft
+requires:
+- G12
+note: Both inventories describe the same instrument. The 1993 text includes the pay clause. Omitting
+  that clause from the 1991 diagram cannot prove its absence from the earlier text. The companion test
+  uses an OWL negative property assertion to express that absence.
+steps:
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:gdcInventory93", "ex:gdcConstitution"]
+    types: [["ex:gdcInventory93", "cco:ont00000853"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcInventory93", "ex:gdcEditionField93"]
+    types: [["ex:gdcEditionField93", "cco:ont00000686"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcEditionField93", "ex:gdcVersion93"]
+    types: [["ex:gdcVersion93", "cco:ont00000958"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcVersion93", "ex:gdcConstitution"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcVersion93", "ex:gdcVersion91"]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcVersion93", "ex:gdcArticleV"]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcVersion93", "ex:gdcPayClause"]
+    types: [["ex:gdcPayClause", "cco:ont00000958"]]

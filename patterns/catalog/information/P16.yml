@@ -1,0 +1,16 @@
+title: Content and its physical carrier
+version: 3.0.0-draft
+requires: []
+note: The subject link is explicit. The carrier has the inscription.
+steps:
+  - use: IN01
+    form: "cco:ont00001808"
+    values: ["ex:contentExample", "ex:topicExample"]
+    types: [["ex:contentExample", "cco:ont00000958"], ["ex:topicExample", "bfo:0000001"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:contentExample", "ex:copyExample"]
+    types: [["ex:copyExample", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:copyExample", "\"Example text\""]

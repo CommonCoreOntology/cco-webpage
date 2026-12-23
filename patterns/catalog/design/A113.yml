@@ -1,0 +1,85 @@
+title: An engine count in a parts list
+version: 3.0.0-draft
+requires: []
+note: The parts list requires three engines of the named model. The example assumes an installation
+  with three distinct engines. Establishing that these are all the installed engines would require a
+  complete inventory.
+overview:
+  text: The parts list calls for three engines in the assembly.
+  steps:
+  - A113.5
+  - A113.7
+  - A113.8
+  - A113.9
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:dieselSystemModel", "ex:dieselList"]
+    types: [["ex:dieselSystemModel", "cco:ont00001045"], ["ex:dieselList", "cco:ont00000919"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:dieselSystemModel", "ex:dieselSystem"]
+    types: [["ex:dieselSystem", "cco:ont00000096"]]
+  - use: WH01
+    form: "bfo:0000176"
+    values: ["ex:dieselSystem", "ex:dieselSubmarine"]
+    types: [["ex:dieselSubmarine", "cco:ont00000440"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:dieselList", "ex:dieselModelName"]
+    types: [["ex:dieselModelName", "cco:ont00001103"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:dieselList", "ex:dieselCountClause"]
+    types: [["ex:dieselCountClause", "cco:ont00000575"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:dieselModelName", "ex:dieselModel"]
+    types: [["ex:dieselModel", "cco:ont00001045"]]
+  - use: ME10
+    form: "ex:requiredCount"
+    values: ["ex:dieselCountClause", "3"]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:dieselCountClause", "ex:dieselAmount"]
+    types: [["ex:dieselAmount", "cco:ont00000768"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:dieselAmount", "ex:dieselAssembly"]
+    types: [["ex:dieselAssembly", "bfo:0000027"]]
+  - use: WH01
+    form: "bfo:0000176"
+    values: ["ex:dieselAssembly", "ex:dieselSystem"]
+  - use: WH02
+    form: "bfo:0000115"
+    values: ["ex:dieselAssembly", "ex:dieselEngineA"]
+    types: [["ex:dieselEngineA", "cco:ont00000210"]]
+  - use: WH02
+    form: "bfo:0000115"
+    values: ["ex:dieselAssembly", "ex:dieselEngineB"]
+    types: [["ex:dieselEngineB", "cco:ont00000210"]]
+  - use: WH02
+    form: "bfo:0000115"
+    values: ["ex:dieselAssembly", "ex:dieselEngineC"]
+    types: [["ex:dieselEngineC", "cco:ont00000210"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:dieselModel", "ex:dieselEngineA"]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:dieselModel", "ex:dieselEngineB"]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:dieselModel", "ex:dieselEngineC"]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:dieselList", "ex:dieselAmount"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:dieselEngineA", "ex:dieselEngineB"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:dieselEngineA", "ex:dieselEngineC"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:dieselEngineB", "ex:dieselEngineC"]

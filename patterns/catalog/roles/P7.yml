@@ -1,0 +1,14 @@
+title: Occupation in an organization
+version: 3.0.0-draft
+requires: []
+note: The doctor bears the occupation role. This example assumes affiliation with the organization is
+  required for that particular role. Merely working at the same site would not establish it.
+steps:
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:doctor", "ex:practiceRole"]
+    types: [["ex:doctor", "cco:ont00001262"], ["ex:practiceRole", "cco:ont00000984"]]
+  - use: BE03
+    form: "cco:ont00001992"
+    values: ["ex:practiceRole", "ex:practice"]
+    types: [["ex:practice", "cco:ont00001180"]]

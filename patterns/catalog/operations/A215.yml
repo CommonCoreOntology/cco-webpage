@@ -1,0 +1,99 @@
+title: Successive phases of a skydive
+version: 3.0.0-draft
+requires:
+- A214
+note: The four labeled durations add to 375 seconds. Exit lies within the first interval and landing
+  within the last. The intervals meet in sequence. The labels supply the numbers for this calculation.
+overview:
+  text: The initial fall ends exactly when steady free fall begins.
+  steps:
+  - A215.5
+  - A215.6
+  - A215.15
+steps:
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:jumpDive", "ex:jumpTotalSpan"]
+    types: [["ex:jumpTotalSpan", "cco:ont00001166"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:jumpFall", "ex:jumpAccel"]
+    types: [["ex:jumpAccel", "cco:ont00001133"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:jumpFall", "ex:jumpCruise"]
+    types: [["ex:jumpCruise", "cco:ont00001133"]]
+  - use: WH03
+    form: "bfo:0000132"
+    values: ["ex:jumpBrake", "ex:jumpDeploy"]
+    types: [["ex:jumpBrake", "cco:ont00001133"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:jumpAccel", "ex:jumpFirst"]
+    types: [["ex:jumpFirst", "cco:ont00001154"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:jumpCruise", "ex:jumpSecond"]
+    types: [["ex:jumpSecond", "cco:ont00000085"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:jumpBrake", "ex:jumpThird"]
+    types: [["ex:jumpThird", "cco:ont00001154"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:jumpDeploy", "ex:jumpThird"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:jumpDescent", "ex:jumpFourth"]
+    types: [["ex:jumpFourth", "cco:ont00001166"]]
+  - use: TM02
+    form: "bfo:0000121"
+    values: ["ex:jumpTotalSpan", "ex:jumpFirst"]
+  - use: TM02
+    form: "bfo:0000121"
+    values: ["ex:jumpTotalSpan", "ex:jumpSecond"]
+  - use: TM02
+    form: "bfo:0000121"
+    values: ["ex:jumpTotalSpan", "ex:jumpThird"]
+  - use: TM02
+    form: "bfo:0000121"
+    values: ["ex:jumpTotalSpan", "ex:jumpFourth"]
+  - use: TM04
+    form: "cco:ont00001923"
+    values: ["ex:jumpFirst", "ex:jumpTotalSpan"]
+  - use: TM04
+    form: "cco:ont00001896"
+    values: ["ex:jumpFirst", "ex:jumpSecond"]
+  - use: TM04
+    form: "cco:ont00001896"
+    values: ["ex:jumpSecond", "ex:jumpThird"]
+  - use: TM04
+    form: "cco:ont00001896"
+    values: ["ex:jumpThird", "ex:jumpFourth"]
+  - use: TM04
+    form: "cco:ont00001814"
+    values: ["ex:jumpFourth", "ex:jumpTotalSpan"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:jumpExit", "ex:jumpExitSpan"]
+    types: [["ex:jumpExitSpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:jumpExitSpan", "ex:jumpFirst"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:jumpLanding", "ex:jumpLandingSpan"]
+    types: [["ex:jumpLandingSpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:jumpLandingSpan", "ex:jumpFourth"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:jumpFall", "ex:jumpFallSpan"]
+    types: [["ex:jumpFallSpan", "bfo:0000202"]]
+  - use: TM04
+    form: "cco:ont00001923"
+    values: ["ex:jumpFirst", "ex:jumpFallSpan"]
+  - use: TM04
+    form: "cco:ont00001814"
+    values: ["ex:jumpSecond", "ex:jumpFallSpan"]

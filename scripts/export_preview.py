@@ -31,7 +31,6 @@ for style,folder in [('fieldwork','')]:
   raw=re.sub(r'<img ([^>]*)src="([^"]+)"',lambda m:'<img '+m[1]+'src="'+data(p.parent/m[2])+'"',raw)
   raw=re.sub(r'(<a [^>]*?)href="(?:\.\.?/)+assets/([^"]+)"',lambda m:m[1].replace('download ','')+'download="'+Path(m[2]).name+'" href="'+data(base/m[2])+'"',raw)
   raw=raw.replace('<header class="mast">','@@START@@<header class="mast">').replace('</body>',"@@END@@</body>")
-  if slug=='design-patterns/':raw=route(raw)
   assert raw.count('@@START@@')==1 and raw.count('@@END@@')==1
   assert not re.findall(r'<(?:script|img) [^>]*src="(?!data:)',raw)
   pages[slug]=raw
@@ -39,7 +38,11 @@ for style,folder in [('fieldwork','')]:
  assert set(pages)=={k+'/' if k else '' for k in expected if k!='404'}, "Preview and public routes differ"
 viewer=(preview/'review-header.html').read_text()
 viewer+='<script id="release" type="application/json">'+json.dumps(r,sort_keys=True,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>\n'
-viewer+='<script>\n'+(preview/'local.js').read_text()+'\n</script></body></html>'
+# Recognize links copied from the Composer in the local website viewer.
+viewer_script=(preview/'local.js').read_text()
+if len(sys.argv)>2 and sys.argv[2]=='--composer':
+ viewer_script=viewer_script.replace('go(here);', "go(new URL('/design-patterns/'+(location.hash||'#M1'),here),false);")
+viewer+='<script>\n'+viewer_script+'\n</script></body></html>'
 out=Path(sys.argv[1]) if len(sys.argv)>1 else Path('CCO-Fieldwork.html')
 out.write_text(viewer)
 print(out,out.stat().st_size,'bytes',len(r['names']),'pages')

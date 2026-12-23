@@ -1,0 +1,17 @@
+title: A pumping episode
+version: 3.0.0-draft
+requires: []
+note: An observed transfer realizes the pump’s function. A pump can have that function before its first
+  use.
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grTransfer", "ex:grPump"]
+    types: [["ex:grPump", "cco:ont00000116"], ["ex:grTransfer", "cco:ont00000323"]]
+  - use: PR03
+    form: "bfo:0000055"
+    values: ["ex:grPumping", "ex:grTransfer"]
+    types: [["ex:grPumping", "bfo:0000015"]]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:grPumping", "ex:grPump"]

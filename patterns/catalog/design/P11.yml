@@ -1,0 +1,21 @@
+title: Model and function specification
+version: 3.0.0-draft
+requires: []
+note: The model prescribes a manufactured item and the clause prescribes a function that item bears.
+  Possessing the function leaves open whether the item has ever performed it.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:itemModel", "ex:functionClause"]
+    types: [["ex:itemModel", "cco:ont00001045"], ["ex:functionClause", "cco:ont00000118"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:itemModel", "ex:modelledItem"]
+    types: [["ex:modelledItem", "cco:ont00000995"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:functionClause", "ex:itemFunction"]
+    types: [["ex:itemFunction", "cco:ont00000323"]]
+  - use: BE02
+    form: "bfo:0000196"
+    values: ["ex:modelledItem", "ex:itemFunction"]

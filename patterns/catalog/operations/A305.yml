@@ -1,0 +1,42 @@
+title: Refueling at sea and wave conditions
+version: 3.0.0-draft
+requires:
+- A303
+note: The vessel group participates in refueling. The seawater participates in wave motion. The record
+  describes a shorter episode of that motion. The text “4.0” supplies no scale or unit.
+steps:
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:opVessels", "ex:opFuel"]
+    types: [["ex:opVessels", "bfo:0000027"]]
+  - use: SP02
+    form: "cco:ont00001918"
+    values: ["ex:opFuel", "ex:opRefuelSite"]
+    types: [["ex:opRefuelSite", "cco:ont00000472"]]
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:opRefuelSite", "ex:opSea"]
+    types: [["ex:opSea", "cco:ont00000472"]]
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:opWater", "ex:opSea"]
+    types: [["ex:opWater", "bfo:0000040"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:opWater", "ex:opWaves"]
+    types: [["ex:opWaves", "cco:ont00001028"]]
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:opWaves", "ex:opWaveState"]
+    types: [["ex:opWaveState", "bfo:0000015"]]
+  - use: IN01
+    form: "cco:ont00001982"
+    values: ["ex:opWaveNote", "ex:opWaveState"]
+    types: [["ex:opWaveNote", "cco:ont00000853"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:opWaveNote", "ex:opWaveCard"]
+    types: [["ex:opWaveCard", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:opWaveCard", "\"4.0\""]

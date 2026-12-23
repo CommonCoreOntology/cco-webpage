@@ -1,6 +1,13 @@
 title: Reference system
-version: 0.1.0
-requires: [S1]
-triples: |
-  ex:system a cco:ont00000275 .
-  ex:location g:usesSpatialReferenceSystem ex:system .
+version: 3.0.0-draft
+requires:
+- S1
+note: The record uses a spatial reference system to express the crystal’s position. This proposed link
+  says how to interpret the record. It supplies no coordinates or evidence of the crystal’s actual location.
+proposal:
+- Spatial proposal
+steps:
+  - use: SP10
+    form: "g:usesSpatialReferenceSystem"
+    values: ["ex:location", "ex:system"]
+    types: [["ex:system", "cco:ont00000275"]]

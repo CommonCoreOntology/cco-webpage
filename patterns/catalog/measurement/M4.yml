@@ -1,5 +1,13 @@
 title: QUDT lookup
-version: 0.2.1
-requires: [M3]
-triples: |
-  cco:ont00001478 bridge:unitCode unit:ANGSTROM .
+version: 3.0.0-draft
+requires:
+- M3
+note: This local lookup points to a QUDT unit. It supplies neither an identity assertion nor a conversion
+  rule.
+proposal:
+- Measurement proposal
+- QUDT example
+steps:
+  - use: ME09
+    form: "bridge:unitCode"
+    values: ["cco:ont00001478", "unit:ANGSTROM"]

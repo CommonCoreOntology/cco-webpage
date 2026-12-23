@@ -1,0 +1,220 @@
+<div class="wrap band">{% raw %}
+<section id="cco-map" aria-label="Ontology map">
+<style>#cco-map{--ink:#14334e;--muted:#395771;--rule:#d7e3ed;--blue:#134f8b;--mint:#00634d;--purple:#653c92;--sans:var(--base,Inter,system-ui,sans-serif);--title:var(--head,Manrope,system-ui,sans-serif);color-scheme:only light;background:white;color:var(--ink);margin:0 auto 40px;font:400 16px/1.55 var(--sans)}
+#cco-map *{box-sizing:border-box}
+#cco-map :is(h2,h3,h4,p,dl,dt,dd,summary){margin:0;padding:0;letter-spacing:normal;color:inherit;max-width:none}
+#cco-map [hidden]{display:none!important}
+#cco-map :is(a,button,select,summary){cursor:pointer}
+#cco-map :is(a,button,select,summary):focus-visible{outline:3px solid #1e83bd;outline-offset:4px}
+#cco-map a{font-size:inherit;text-decoration:underline;text-underline-offset:3px;color:var(--blue);font-weight:620}
+#cco-map .mp-nav{display:flex;flex-wrap:wrap;gap:10px 25px;border-bottom:1px solid var(--rule);align-items:center;padding:4px 0 10px}
+#cco-map .mp-nav a[data-view]{display:block;font-weight:650;padding:8px 2px;border-bottom:3px solid transparent;color:#405b70;text-decoration:none}
+#cco-map .mp-nav a[aria-current]{color:#064e7c;border-color:#117975}
+#cco-map .mp-cta{display:inline-flex;align-items:center;gap:16px;color:white;background:#15558c;font-weight:640;border-radius:9px;font-size:14px;padding:9px 16px;text-decoration:none}
+#cco-map .mp-cta:hover{background:#103b66}
+#cco-map .mp-nav .mp-cta,#cco-map .mp-toolbar .mp-cta{margin-left:auto}
+#cco-map .mp-heading{padding:25px 0 19px}
+#cco-map h2{font:730 clamp(24px,3vw,31px)/1.23 var(--title);letter-spacing:-.025em}
+#cco-map h3{font:740 21px/1.3 var(--title);letter-spacing:-.018em}
+#cco-map p{color:var(--muted);font-size:15px;line-height:1.53}
+#cco-map .mp-heading p{max-width:87ch;margin-top:8px;font-size:16px}
+#cco-map .mp-tree{position:relative;border-radius:18px;background:#f4f8fd;border:1px solid #dce8f4;padding:22px}
+#cco-map .mp-base{display:flex;width:min(332px,100%);margin:0 auto;justify-content:space-between;align-items:center;background:#134e84;color:white;border-radius:12px;box-shadow:0 6px 15px #173a6612;text-decoration:none;padding:15px 22px;font:720 22px/1.4 var(--title)}
+#cco-map .mp-base small,#cco-map .mp-row small{display:block;font:450 14px/1.4 var(--sans);color:#334f6a;margin-top:3px}
+#cco-map .mp-base small{color:#edf7ff}
+#cco-map .mp-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;position:relative;padding-top:42px}
+#cco-map .mp-branches.mp-single{grid-template-columns:minmax(0,1fr)}
+#cco-map .mp-branches.mp-single:after{display:none}
+#cco-map .mp-branches:before{position:absolute;content:"";left:50%;width:2px;height:22px;background:#7096ae;top:0}
+#cco-map .mp-branches:after{position:absolute;content:"";left:calc(25% - 6px);right:calc(25% - 6px);height:20px;border:2px solid #7096ae;border-bottom:0;border-radius:11px 11px 0 0;top:20px}
+#cco-map .mp-column{--c:var(--mint);--shade:#eaf9f3;--tone:#97d1bd;position:relative;min-width:0;background:var(--shade);border:1px solid var(--tone);border-radius:14px;padding:20px}
+#cco-map .mp-maps{--c:var(--purple);--tone:#cbb7ea;--shade:#f3eeff}
+#cco-map .mp-column h3,#cco-map .mp-column h4{color:var(--c)}
+#cco-map .mp-column>p{margin:5px 0 15px}
+#cco-map .mp-branch{border-left:2px solid var(--tone);padding-left:14px;margin:19px 0 1px}
+#cco-map .mp-column h4{font:700 13px/1.32 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
+#cco-map .mp-row{align-items:center;display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;padding:10px 13px;position:relative;font-size:15px;line-height:1.38;text-decoration:none;background:#fff;border:1px solid #d9e6ed;color:var(--c);border-radius:9px}
+#cco-map .mp-row:before{content:"";position:absolute;width:15px;height:2px;left:-16px;background:var(--tone);top:50%}
+#cco-map .mp-row:hover{border-color:var(--c);box-shadow:0 2px 6px #10314d0a}
+#cco-map .mp-column aside{color:var(--ink);font-size:15px;margin:24px 0 0;padding:17px 5px 0;border-top:1px solid var(--tone)}
+#cco-map .mp-column aside p{font-size:14px;margin-top:6px}
+#cco-map .mp-foot,#cco-map .mp-change{border-radius:12px;padding:20px 24px;background:#eef6ff;margin-top:20px}
+#cco-map code{font:500 13px/1.55 ui-monospace,monospace;color:#134c71;overflow-wrap:anywhere;white-space:normal}
+#cco-map .mp-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:15px}
+#cco-map .mp-toolbar label{font-weight:640}
+#cco-map select{font:inherit;max-width:100%;color:var(--ink);background:white;border:1px solid #779ab5;border-radius:8px;padding:9px 13px}
+#cco-map .mp-scroll{margin:16px 0 0;overflow:auto;border-radius:14px;padding:10px;background:#f6f9fc;border:1px solid var(--rule)}
+#cco-map .mp-graph{display:block;width:100%;height:auto;min-width:870px;overflow:visible}
+#cco-map .mp-graph text{text-anchor:middle;fill:#1a456e;font:630 16px var(--sans)}
+#cco-map .mp-edge{stroke:#547b9b;stroke-width:2;fill:none;stroke-linejoin:round}
+#cco-map .mp-box rect{fill:white;stroke:#8ab0cf;stroke-width:1.5}
+#cco-map .mp-box:hover rect,#cco-map .mp-box:focus rect{stroke:#116354;stroke-width:3}
+#cco-map .mp-graph a{text-decoration:none}
+#cco-map .mp-box.root rect{fill:#cfe6ff}
+#cco-map .mp-box.bfo rect{fill:#096351;stroke:#096351}
+#cco-map .mp-box.bfo text{fill:white}
+#cco-map .mp-active rect{fill:#144f84;stroke:#064b79;stroke-width:3}
+#cco-map .mp-active text{fill:#fff}
+#cco-map .mp-active.root rect{fill:#144f84}
+#cco-map .mp-focus.mp-edge{stroke:#1867aa;stroke-width:3}
+#cco-map .mp-graph .mp-caption{fill:#055949;font-size:18px}
+#cco-map .mp-graph .mp-small{fill:#265851;font-size:15px;font-weight:470}
+#cco-map .mp-dot{fill:#0a7d69}
+#cco-map .mp-focus.mp-dot{stroke:#074535;stroke-width:2}
+#cco-map .mp-faint{opacity:.23}
+#cco-map .mp-dim rect{stroke:#b5cadd;fill:#edf3f8}
+#cco-map .mp-dim text{fill:#465e72}
+#cco-map .mp-inspect{margin:18px 0;padding:18px 22px;border:1px solid var(--rule);border-radius:14px}
+#cco-map .mp-inspect dl{display:grid;grid-template-columns:210px 1fr;gap:9px 16px;margin:14px 0;font-size:14px;align-items:baseline}
+#cco-map dt{font-weight:680}
+#cco-map .mp-inspect button{font:570 14px var(--sans);padding:6px 10px;background:#e8f4ff;color:var(--blue);border-radius:7px;margin:2px 6px 2px 0;border:0}
+#cco-map .mp-inspect code{display:block}
+#cco-map summary{font-size:15px;font-weight:620;color:#164c75}
+#cco-map .mp-tbl{margin-bottom:12px}
+#cco-map table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;overflow-wrap:anywhere}
+#cco-map td,#cco-map th{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+#cco-map .mp-cites{display:flex;gap:10px 20px;flex-wrap:wrap;font-size:14px}
+#cco-map .mp-cycle{display:flex;align-items:center;justify-content:center;gap:15px;margin:18px 0}
+#cco-map .mp-cycle b{color:var(--blue);border-radius:9px;border:1px solid #aecbea;background:white;padding:12px 18px;font-size:15px;text-align:center}
+#cco-map .mp-cycle b:last-child{color:var(--mint);border-color:#80c6b9}
+#cco-map .mp-cycle span{font:600 30px/1 system-ui;color:var(--blue)}
+#cco-map .mp-change p,#cco-map .mp-foot p{margin-top:8px}
+#cco-map .mp-change .mp-cta{margin-top:14px}
+#mp-dialog{padding:0;border:1px solid #acbfd2;border-radius:16px;width:min(1140px,96vw);height:90vh;max-width:96vw;background:white;overflow:hidden;color:#16416a}
+#mp-dialog::backdrop{background:#031f39a8}
+#mp-dialog .mp-modalbar{background:#eff7ff;height:48px;display:flex;align-items:center;padding:0 20px}
+#mp-dialog button{border:none;font:650 15px var(--sans);color:var(--blue);background:none}
+#mp-embedded{border:0;width:100%;height:calc(100% - 48px)}
+@media(max-width:760px){
+ #cco-map .mp-branches{display:block;padding:0 0 0 14px;margin:16px 0 0 5px;border-left:2px solid #8cacbc}
+ #cco-map .mp-branches:before,#cco-map .mp-branches:after{display:none}
+ #cco-map .mp-column{padding:15px;margin-top:13px}
+ #cco-map .mp-column:before{content:"";position:absolute;width:14px;height:2px;top:30px;background:#8cacbc;left:-15px}
+ #cco-map .mp-tree{padding:14px}
+ #cco-map .mp-nav{gap:8px 16px;font-size:14px}
+ #cco-map .mp-cta{font-size:14px;padding:8px 12px}
+ #cco-map .mp-nav .mp-cta,#cco-map .mp-toolbar .mp-cta{margin-left:0}
+ #cco-map .mp-inspect dl{grid-template-columns:1fr;gap:5px}
+ #cco-map .mp-inspect h3{overflow-wrap:anywhere;font-size:17px}
+ #cco-map .mp-foot,#cco-map .mp-inspect,#cco-map .mp-change{padding:14px}
+ #cco-map .mp-cycle{flex-direction:column;gap:10px}
+ #cco-map .mp-cycle span{transform:rotate(90deg)}
+}
+</style>
+<nav class="mp-nav" aria-label="Map sections">
+ <a href="#extensions" data-view="extensions" aria-current="page">Extensions and bundles</a>
+ <a href="#imports" data-view="imports">Module imports</a>
+ <a class="mp-cta" data-bundle="Core" href="../downloads/#cco-3.0"><span>Find a bundle</span><span aria-hidden="true">↗</span></a>
+</nav>
+<section id="extensions" class="mp-section">
+{% endraw %}
+<div class="mp-heading"><h2>{% if bundle_preview %}Proposed {% endif %}CCO 3.0 bundles</h2>
+<p>Choose a name to {% if bundle_preview %}preview{% else %}open{% endif %} a bundle. {% if bundle_preview %}The four geography choices draw from one Geospatial Extension. Spatial Relations is a separate proposal. {% endif %}<a href="../extensions/#vetted">Review the CCO extracts</a>. Select Module imports to explore CCO 2.2.</p></div>
+<div class="mp-tree">
+<a class="mp-base" data-bundle="Core" href="../downloads/#cco-3.0"><span>CCO 3.0 Core<small>Eleven modules · Open bundles</small></span><span aria-hidden="true">↗</span></a>
+{% if bundle_columns %}
+<div class="mp-branches{% if bundle_columns|length==1 %} mp-single{% endif %}">
+{% for style,title,desc,groups in bundle_columns %}
+<section class="mp-column mp-{{style}}"><h3>{{title}}</h3><p>{{desc}}</p>
+{% for heading,group in groups %}
+<div class="mp-branch"><h4>{{heading}}</h4>
+{% for p in group %}
+<a class="mp-row" data-bundle="{{p.id}}" href="../downloads/#cco-3.0/{{p.id}}"><span>{{p.title}}{% if p.subtitle %}<small>{{p.subtitle}}</small>{% endif %}</span><span aria-hidden="true">↗</span></a>
+{% endfor %}
+</div>
+{% endfor %}
+{% if style=='maps' and 'Barcode' in bundle_ids and 'FamilialRelations' in bundle_ids and 'ModalRelations' in bundle_ids %}
+<aside><b>How the three earlier extensions connect</b><p>Barcode imports Artifact. Familial Relations stands on its own. The complete Modal Relations file supplies counterparts of CCO, BFO and family relations. Those counterparts have their own identifiers.</p></aside>
+{% endif %}
+</section>
+{% endfor %}
+</div>
+{% endif %}
+</div>
+{% raw %}
+<div class="mp-foot"><b>Two ways to open the same eleven modules</b><p><code>AllCoreOntology.ttl</code> brings them together through imports. <code>CommonCoreOntologiesMerged.ttl</code> contains them and BFO in one file. The extra files in a bundle leave both unchanged.</p></div>
+</section>
+<section id="imports" class="mp-section">
+<div class="mp-heading"><h2>What loads with each module?</h2><p>These are the direct imports in the CCO 2.2 release. Follow an arrow from a file to a file it imports. Every module also imports Basic Formal Ontology (BFO) directly. The green marks show these eleven links.</p></div>
+<div class="mp-toolbar"><label for="mp-pick">Inspect a file</label><select id="mp-pick"><option value="AllCore">AllCoreOntology.ttl</option><option value="Facility">Facility</option><option value="Agent">Agent</option><option value="Event">Event</option><option value="CurrencyUnit">Currency Unit</option><option value="Quality">Quality</option><option value="UnitsOfMeasure">Units of Measure</option><option value="Artifact">Artifact</option><option value="InformationEntity">Information Entity</option><option value="Geospatial">Geospatial</option><option value="Time">Time</option><option value="ExtendedRelation">Extended Relation</option><option value="BFO">BFO 2020</option></select><a class="mp-cta" data-bundle="Old" href="../downloads/#cco-2.2"><span>CCO 2.2 files</span><span aria-hidden="true">↗</span></a></div>
+<div class="mp-scroll" tabindex="0" aria-label="Module diagram. Scroll horizontally on a small screen."><svg class="mp-graph" viewBox="0 0 1058 671" role="group" aria-label="CCO 2.2 direct ontology imports. Choose any box for a list of its dependencies."><defs>
+    <marker id="mp-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10Z" fill="#416e93"/></marker></defs><path class="mp-edge" data-from="Agent" data-to="Event" d="M345 137 H360" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="Agent" data-to="InformationEntity" d="M266 162 V241 H474 V288" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="AllCore" data-to="Agent" d="M529 61 V85 H266 V110" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="AllCore" data-to="CurrencyUnit" d="M529 61 V85 H616 V110" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="AllCore" data-to="Event" d="M529 61 V85 H441 V110" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="AllCore" data-to="Facility" d="M529 61 V85 H91 V110" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="AllCore" data-to="Quality" d="M529 61 V85 H791 V110" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="AllCore" data-to="UnitsOfMeasure" d="M529 61 V85 H966 V110" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="Artifact" data-to="InformationEntity" d="M91 260 V275 H437 V288" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="CurrencyUnit" data-to="InformationEntity" d="M616 162 V213 H548 V288" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="Event" data-to="InformationEntity" d="M441 162 V213 H510 V288" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="Facility" data-to="Artifact" d="M91 162 V208" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="Geospatial" data-to="ExtendedRelation" d="M373 446 V470 H488 V494" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="InformationEntity" data-to="Geospatial" d="M529 340 V365 H373 V394" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="InformationEntity" data-to="Time" d="M529 340 V365 H685 V394" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="Quality" data-to="InformationEntity" d="M791 162 V241 H584 V288" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="Time" data-to="ExtendedRelation" d="M685 446 V470 H570 V494" marker-end="url(#mp-tip)"/><path class="mp-edge" data-from="UnitsOfMeasure" data-to="InformationEntity" d="M966 162 V275 H621 V288" marker-end="url(#mp-tip)"/><a href="#mod-AllCore" data-node="AllCore" class="mp-box root" aria-label="Inspect AllCoreOntology.ttl"><rect x="393" y="11" width="272" height="50" rx="10"/><text x="529" y="42">AllCoreOntology.ttl</text></a><a href="#mod-Facility" data-node="Facility" class="mp-box module" aria-label="Inspect Facility"><rect x="12" y="112" width="158" height="50" rx="10"/><text x="91" y="143">Facility</text></a><a href="#mod-Agent" data-node="Agent" class="mp-box module" aria-label="Inspect Agent"><rect x="187" y="112" width="158" height="50" rx="10"/><text x="266" y="143">Agent</text></a><a href="#mod-Event" data-node="Event" class="mp-box module" aria-label="Inspect Event"><rect x="362" y="112" width="158" height="50" rx="10"/><text x="441" y="143">Event</text></a><a href="#mod-CurrencyUnit" data-node="CurrencyUnit" class="mp-box module" aria-label="Inspect Currency Unit"><rect x="537" y="112" width="158" height="50" rx="10"/><text x="616" y="143">Currency Unit</text></a><a href="#mod-Quality" data-node="Quality" class="mp-box module" aria-label="Inspect Quality"><rect x="712" y="112" width="158" height="50" rx="10"/><text x="791" y="143">Quality</text></a><a href="#mod-UnitsOfMeasure" data-node="UnitsOfMeasure" class="mp-box module" aria-label="Inspect Units of Measure"><rect x="881" y="112" width="170" height="50" rx="10"/><text x="966" y="143">Units of Measure</text></a><a href="#mod-Artifact" data-node="Artifact" class="mp-box module" aria-label="Inspect Artifact"><rect x="12" y="210" width="158" height="50" rx="10"/><text x="91" y="241">Artifact</text></a><a href="#mod-InformationEntity" data-node="InformationEntity" class="mp-box module" aria-label="Inspect Information Entity"><rect x="419" y="290" width="220" height="50" rx="10"/><text x="529" y="321">Information Entity</text></a><a href="#mod-Geospatial" data-node="Geospatial" class="mp-box module" aria-label="Inspect Geospatial"><rect x="263" y="396" width="220" height="50" rx="10"/><text x="373" y="427">Geospatial</text></a><a href="#mod-Time" data-node="Time" class="mp-box module" aria-label="Inspect Time"><rect x="575" y="396" width="220" height="50" rx="10"/><text x="685" y="427">Time</text></a><a href="#mod-ExtendedRelation" data-node="ExtendedRelation" class="mp-box module" aria-label="Inspect Extended Relation"><rect x="419" y="496" width="220" height="50" rx="10"/><text x="529" y="527">Extended Relation</text></a><rect x="8" y="571" width="1042" height="94" rx="13" fill="#e7f6f2"/><text class="mp-caption" x="196" y="610">Shared foundation</text><text class="mp-small" x="196" y="635">All eleven modules import BFO.</text><a href="#mod-BFO" data-node="BFO" class="mp-box bfo" aria-label="Inspect BFO 2020"><rect x="391" y="596" width="276" height="50" rx="10"/><text x="529" y="627">BFO 2020</text></a><text class="mp-small" x="865" y="610">Each mark stands for one import.</text><circle class="mp-dot" data-from="Facility" data-to="BFO" cx="755" cy="634" r="6"><title>Facility imports BFO</title></circle><circle class="mp-dot" data-from="Agent" data-to="BFO" cx="777" cy="634" r="6"><title>Agent imports BFO</title></circle><circle class="mp-dot" data-from="Event" data-to="BFO" cx="799" cy="634" r="6"><title>Event imports BFO</title></circle><circle class="mp-dot" data-from="CurrencyUnit" data-to="BFO" cx="821" cy="634" r="6"><title>Currency Unit imports BFO</title></circle><circle class="mp-dot" data-from="Quality" data-to="BFO" cx="843" cy="634" r="6"><title>Quality imports BFO</title></circle><circle class="mp-dot" data-from="UnitsOfMeasure" data-to="BFO" cx="865" cy="634" r="6"><title>Units of Measure imports BFO</title></circle><circle class="mp-dot" data-from="Artifact" data-to="BFO" cx="887" cy="634" r="6"><title>Artifact imports BFO</title></circle><circle class="mp-dot" data-from="InformationEntity" data-to="BFO" cx="909" cy="634" r="6"><title>Information Entity imports BFO</title></circle><circle class="mp-dot" data-from="Geospatial" data-to="BFO" cx="931" cy="634" r="6"><title>Geospatial imports BFO</title></circle><circle class="mp-dot" data-from="Time" data-to="BFO" cx="953" cy="634" r="6"><title>Time imports BFO</title></circle><circle class="mp-dot" data-from="ExtendedRelation" data-to="BFO" cx="975" cy="634" r="6"><title>Extended Relation imports BFO</title></circle></svg></div>
+<div class="mp-inspect" aria-live="polite" id="mp-inspect"><h3>AllCoreOntology.ttl</h3><p>Six direct imports reach all eleven CCO modules and BFO.</p></div>
+<details class="mp-tbl"><summary>All 29 direct imports in a table</summary><table><thead><tr><th>Source</th><th>Directly imports</th></tr></thead><tbody><tr><th scope="row">AllCoreOntology.ttl</th><td>Agent, Currency Unit, Event, Facility, Quality, Units of Measure</td></tr><tr><th scope="row">Facility</th><td>BFO 2020, Artifact</td></tr><tr><th scope="row">Agent</th><td>BFO 2020, Event, Information Entity</td></tr><tr><th scope="row">Event</th><td>BFO 2020, Information Entity</td></tr><tr><th scope="row">Currency Unit</th><td>BFO 2020, Information Entity</td></tr><tr><th scope="row">Quality</th><td>BFO 2020, Information Entity</td></tr><tr><th scope="row">Units of Measure</th><td>BFO 2020, Information Entity</td></tr><tr><th scope="row">Artifact</th><td>BFO 2020, Information Entity</td></tr><tr><th scope="row">Information Entity</th><td>BFO 2020, Geospatial, Time</td></tr><tr><th scope="row">Geospatial</th><td>BFO 2020, Extended Relation</td></tr><tr><th scope="row">Time</th><td>BFO 2020, Extended Relation</td></tr><tr><th scope="row">Extended Relation</th><td>BFO 2020</td></tr><tr><th scope="row">BFO 2020</th><td>None</td></tr></tbody></table></details>
+<div class="mp-cites"><a href="https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.2">CCO 2.2 release ↗</a><a href="https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/download/v2.2/CCO-2.2-modules.zip">Module archive ↗</a><a href="https://raw.githubusercontent.com/CommonCoreOntology/CommonCoreOntologies/v2.2/src/cco-imports/bfo-core.ttl">BFO file used by CCO ↗</a></div>
+{% endraw %}
+{% if 'UnitsOfMeasure' in bundle_ids %}
+<aside class="mp-change">
+ <h3>How does measurement change in CCO 3.0{% if bundle_preview %} proposals{% endif %}?</h3>
+ <p>The Units of Measure module keeps its name and identifier. {% if bundle_preview %}The first change moves 18 general terms into that module and adds four reporting terms. The catalog takes 170 existing terms. A separate proposal adds four new unit classes.{% else %}The optional catalog contains named units and unit classes.{% endif %}</p>
+ <div class="mp-cycle" aria-label="Information Entity and Units of Measure import one another. The catalog imports Units of Measure.">
+ <b>Information Entity</b><span>⇄</span><b>Units of Measure</b><span>←</span><b>Measurement Unit Catalog</b></div>
+ <p>Information Entity and Units of Measure import each other. The catalog imports Units of Measure in one direction. Opening CCO alone therefore leaves the detailed unit list optional.</p>
+ <a class="mp-cta" data-bundle="UnitsOfMeasure" href="../downloads/#cco-3.0/UnitsOfMeasure"><span>Open the catalog bundle</span><span aria-hidden="true">↗</span></a>
+</aside>
+{% endif %}
+{% raw %}
+</section>
+
+<script id="mp-data" type="application/json">{"nodes":{"Agent":{"file":"AgentOntology.ttl","iri":"https://www.commoncoreontologies.org/AgentOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/AgentOntology","label":"Agent Ontology","imports":["BFO","Event","InformationEntity"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","https://www.commoncoreontologies.org/EventOntology","https://www.commoncoreontologies.org/InformationEntityOntology"],"sha256":"ab25164d15ef1b89922b87e40f521df32e2a13a8c8121fb84f788d41d2b6e0ec","closure":["BFO","Event","ExtendedRelation","Geospatial","InformationEntity","Time"]},"AllCore":{"file":"AllCoreOntology.ttl","iri":"https://www.commoncoreontologies.org/AllCoreOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/AllCoreOntology","label":"All Core Ontology","imports":["Agent","CurrencyUnit","Event","Facility","Quality","UnitsOfMeasure"],"importIRIs":["https://www.commoncoreontologies.org/AgentOntology","https://www.commoncoreontologies.org/CurrencyUnitOntology","https://www.commoncoreontologies.org/EventOntology","https://www.commoncoreontologies.org/FacilityOntology","https://www.commoncoreontologies.org/QualityOntology","https://www.commoncoreontologies.org/UnitsOfMeasureOntology"],"sha256":"11947e11b89282ca9aba9ae06ae07a563e253af836dbf26d60ecd226906a3ea4","closure":["Agent","Artifact","BFO","CurrencyUnit","Event","ExtendedRelation","Facility","Geospatial","InformationEntity","Quality","Time","UnitsOfMeasure"]},"Artifact":{"file":"ArtifactOntology.ttl","iri":"https://www.commoncoreontologies.org/ArtifactOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/ArtifactOntology","label":"Artifact Ontology","imports":["BFO","InformationEntity"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","https://www.commoncoreontologies.org/InformationEntityOntology"],"sha256":"5819319a6a8fee4c219a9f35a9ec03f36fdf68f6d400accfc3cba67a7661d3f9","closure":["BFO","ExtendedRelation","Geospatial","InformationEntity","Time"]},"CurrencyUnit":{"file":"CurrencyUnitOntology.ttl","iri":"https://www.commoncoreontologies.org/CurrencyUnitOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/CurrencyUnitOntology","label":"Currency Unit Ontology","imports":["BFO","InformationEntity"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","https://www.commoncoreontologies.org/InformationEntityOntology"],"sha256":"74e8c90fd0d8cf3d93bdb7008f66fc27b86f85c11fca1f24a49e9aa4f6def277","closure":["BFO","ExtendedRelation","Geospatial","InformationEntity","Time"]},"Event":{"file":"EventOntology.ttl","iri":"https://www.commoncoreontologies.org/EventOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/EventOntology","label":"Event Ontology","imports":["BFO","InformationEntity"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","https://www.commoncoreontologies.org/InformationEntityOntology"],"sha256":"fa0063e0d0e2a95bcd32a5ddfe6c9661b540e91f2e4e45fd73c779cc282afed9","closure":["BFO","ExtendedRelation","Geospatial","InformationEntity","Time"]},"ExtendedRelation":{"file":"ExtendedRelationOntology.ttl","iri":"https://www.commoncoreontologies.org/ExtendedRelationOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/ExtendedRelationOntology","label":"Extended Relation Ontology","imports":["BFO"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl"],"sha256":"280026a63fb7ea85e8d8f03274bef2f5521d6a9208e17bc9117c1c4b9a660aea","closure":["BFO"]},"Facility":{"file":"FacilityOntology.ttl","iri":"https://www.commoncoreontologies.org/FacilityOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/FacilityOntology","label":"Facility Ontology","imports":["BFO","Artifact"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","https://www.commoncoreontologies.org/ArtifactOntology"],"sha256":"e1d04c08ca58f28122dfc4c81b83442172c95fe9c4e2697f793797ddb1cf49bd","closure":["Artifact","BFO","ExtendedRelation","Geospatial","InformationEntity","Time"]},"Geospatial":{"file":"GeospatialOntology.ttl","iri":"https://www.commoncoreontologies.org/GeospatialOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/GeospatialOntology","label":"Geospatial Ontology","imports":["BFO","ExtendedRelation"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","https://www.commoncoreontologies.org/ExtendedRelationOntology"],"sha256":"ab1208db13c8a3f718afa6b9bc8005b2c08a55829c705781f466722fe8a7809b","closure":["BFO","ExtendedRelation"]},"InformationEntity":{"file":"InformationEntityOntology.ttl","iri":"https://www.commoncoreontologies.org/InformationEntityOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/InformationEntityOntology","label":"Information Entity Ontology","imports":["BFO","Geospatial","Time"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","https://www.commoncoreontologies.org/GeospatialOntology","https://www.commoncoreontologies.org/TimeOntology"],"sha256":"294f81969d05af6d941625e08636d7f1289a1e36908aae22ca48d6176417571b","closure":["BFO","ExtendedRelation","Geospatial","Time"]},"Quality":{"file":"QualityOntology.ttl","iri":"https://www.commoncoreontologies.org/QualityOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/QualityOntology","label":"Quality Ontology","imports":["BFO","InformationEntity"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","https://www.commoncoreontologies.org/InformationEntityOntology"],"sha256":"28e3a4db5a35623839e17e8671051dbe5921ebd9355d320f51bf0e8935f2972f","closure":["BFO","ExtendedRelation","Geospatial","InformationEntity","Time"]},"Time":{"file":"TimeOntology.ttl","iri":"https://www.commoncoreontologies.org/TimeOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/TimeOntology","label":"Time Ontology","imports":["BFO","ExtendedRelation"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","https://www.commoncoreontologies.org/ExtendedRelationOntology"],"sha256":"e7153579558648934b5d1576bc986b8db4f2d250bbe41932d9802fad7ab2a92e","closure":["BFO","ExtendedRelation"]},"UnitsOfMeasure":{"file":"UnitsOfMeasureOntology.ttl","iri":"https://www.commoncoreontologies.org/UnitsOfMeasureOntology","versionIRI":"https://www.commoncoreontologies.org/2026-08-13/UnitsOfMeasureOntology","label":"Units of Measure Ontology","imports":["BFO","InformationEntity"],"importIRIs":["http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","https://www.commoncoreontologies.org/InformationEntityOntology"],"sha256":"30a1c39d4d74259f8c401282f5b7bd9c485467905f5d27e5f908328bb6bc4149","closure":["BFO","ExtendedRelation","Geospatial","InformationEntity","Time"]},"BFO":{"file":"bfo.ttl","iri":"http://purl.obolibrary.org/obo/bfo.owl","versionIRI":"http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl","label":"BFO 2020","imports":[],"importIRIs":[],"sha256":"128f5fe1dab7ee804a3037a836813e5953c846eeeefee883a47d5db0b37a106b","closure":[]}},"names":{"Agent":"Agent","AllCore":"AllCoreOntology.ttl","Artifact":"Artifact","CurrencyUnit":"Currency Unit","Event":"Event","ExtendedRelation":"Extended Relation","Facility":"Facility","Geospatial":"Geospatial","InformationEntity":"Information Entity","Quality":"Quality","Time":"Time","UnitsOfMeasure":"Units of Measure","BFO":"BFO 2020"}}</script>
+<script>(function(){
+'use strict';
+const root=document.getElementById('cco-map'), $=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s));
+const {nodes,names}=JSON.parse($('#mp-data').textContent);
+const pick=$('#mp-pick');
+function append(parent,tag,txt){const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e}
+function inspect(k){
+ if(!Object.hasOwn(nodes,k)) k='AllCore';
+ pick.value=k;
+ const n=nodes[k], from=Object.keys(nodes).filter(key=>nodes[key].imports.includes(k));
+ const related=new Set([k,...n.imports,...from]);
+ for(const el of all('[data-node]')){
+   el.classList.toggle('mp-active',el.dataset.node===k);
+   el.classList.toggle('mp-dim',k!=='AllCore'&&!related.has(el.dataset.node));
+ }
+ for(const e of all('[data-from]')){
+  const focus=e.dataset.from===k||e.dataset.to===k;
+  e.classList.toggle('mp-focus',focus);e.classList.toggle('mp-faint',k!=='AllCore'&&!focus);
+ }
+ const out=$('#mp-inspect');out.replaceChildren();
+ append(out,'h3',k==='BFO'?'BFO 2020':n.file);
+ if(k==='BFO')append(out,'p','All eleven modules load this file directly. The 2.2 module archive relies on a separate BFO file.');
+ if(k==='AllCore')append(out,'p','Six direct imports reach all eleven CCO modules and BFO.');
+ const list=append(out,'dl','');
+ for(const [lab,arr] of [['Imports directly',n.imports],['Also loads through those files',n.closure.filter(x=>!n.imports.includes(x))],['Imported directly by',from]]){
+   append(list,'dt',lab);const wrap=append(list,'dd','');
+   if(!arr.length)wrap.textContent='None';
+   arr.forEach(id=>{const b=append(wrap,'button',names[id]);b.type='button';b.addEventListener('click',()=>go(id));});
+ }
+ const ref=append(out,'details','');append(ref,'summary','Ontology identifiers');append(ref,'code',n.iri);append(ref,'code',n.versionIRI);
+}
+function openView(){
+ const tag=location.hash.slice(1),m=tag==='imports'||tag.startsWith('mod-');
+ $('#imports').hidden=!m;$('#extensions').hidden=m;
+ for(const a of all('[data-view]')){if(a.dataset.view===(m?'imports':'extensions'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ if(m)inspect(tag.startsWith('mod-')?tag.slice(4):'AllCore');
+}
+function go(k){try{history.replaceState(null,'','#mod-'+k)}catch(_){}inspect(k)}
+pick.addEventListener('change',()=>go(pick.value));
+for(const a of all('[data-node]'))a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.node)});
+for(const a of all('[data-view]'))a.addEventListener('click',function(e){e.preventDefault();try{history.pushState(null,'','#'+a.dataset.view)}catch(_){location.hash=a.dataset.view}openView()});
+window.addEventListener('hashchange',openView);window.addEventListener('popstate',openView);openView();
+const dlg=$('#mp-dialog');
+if(dlg&&dlg.showModal){
+ const frame=$('#mp-embedded');
+ for(const a of all('[data-bundle]'))a.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const hash=a.hash;
+  if(!/^#cco-(2\.2|3\.0)(\/[A-Za-z0-9]+)?$/.test(hash))return;
+  const code=new TextDecoder().decode(Uint8Array.from(atob($('#mp-offline').textContent),x=>x.charCodeAt(0)));
+  e.preventDefault();dlg.showModal();
+  frame.srcdoc=code.replace('<head>','<head><base target="_blank">').replace('id="cco-finder"', 'id="cco-finder" data-entry="'+hash+'"').replace('<a class="bf-to-map"','<a hidden class="bf-to-map"');
+ });
+ $('#mp-close').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('close',()=>{frame.srcdoc=''});
+}
+})();
+</script>
+</section>
+
+{% endraw %}</div>

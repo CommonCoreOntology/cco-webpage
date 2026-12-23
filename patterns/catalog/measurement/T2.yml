@@ -1,0 +1,23 @@
+title: Measuring a dissolution rate
+version: 3.0.0-draft
+requires:
+- R3
+note: The mean net rate of salt entering solution is 0.05844 g/s over this interval. This synthetic
+  example applies the proposed reading of ratio measurement to a process profile.
+proposal:
+- Measurement proposal
+steps:
+  - use: ME01
+    form: "cco:ont00001983"
+    values: ["ex:saltRateResult", "ex:profile"]
+    types: [["ex:saltRateResult", "cco:ont00001163"]]
+  - use: ME08
+    form: "ex:referenceTime"
+    values: ["ex:saltRateResult", "ex:interval"]
+  - use: ME04
+    form: "m:reportsValueOf"
+    values: ["ex:saltRateReport", "ex:saltRateResult"]
+    types: [["ex:saltRateReport", "m:MeasurementValueReport"], ["ex:saltRateReport", "m:DecimalValueReport"]]
+  - use: ME05
+    form: "m:reportedDecimal + m:reportedIn"
+    values: ["ex:saltRateReport", "0.05844", "cco:ont00001651"]

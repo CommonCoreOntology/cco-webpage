@@ -1,0 +1,33 @@
+title: An automobile assumed to meet the model requirements
+version: 3.0.0-draft
+requires:
+- A115
+note: Assume the car meets the requirements. Separate clauses prescribe the car’s mass, driving function
+  and driving range capability. Verifying the numbers would require actual measurements under comparable
+  conditions.
+steps:
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:rangeCarModel", "ex:rangeCar"]
+    types: [["ex:rangeCar", "cco:ont00001011"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:rangeCarMassSpec", "ex:rangeCarMass"]
+    types: [["ex:rangeCarMass", "cco:ont00000614"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:rangeCarFunctionSpec", "ex:rangeCarFunction"]
+    types: [["ex:rangeCarFunction", "cco:ont00000448"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:rangeCarRangeSpec", "ex:rangeCarCapability"]
+    types: [["ex:rangeCarCapability", "bfo:0000016"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:rangeCarMass", "ex:rangeCar"]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:rangeCarFunction", "ex:rangeCar"]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:rangeCarCapability", "ex:rangeCar"]

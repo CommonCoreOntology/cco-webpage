@@ -1,0 +1,36 @@
+title: A later protocol selects a different baseline
+version: 3.0.0-draft
+requires:
+- G7
+note: A later act records B as the baseline. Look up the version in force on the requested date. The
+  order of the acts alone cannot establish the effective dates of either protocol.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+steps:
+  - use: TM03
+    form: "bfo:0000063"
+    values: ["ex:gdcProtocolAct", "ex:gdcLaterProtocolAct"]
+    types: [["ex:gdcLaterProtocolAct", "cco:ont00000438"]]
+  - use: PR02
+    form: "cco:ont00001833"
+    values: ["ex:gdcLaterProtocolAct", "ex:gdcCommittee"]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:gdcLaterProtocolAct", "ex:gdcLaterProtocol"]
+    types: [["ex:gdcLaterProtocol", "cco:ont00002039"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcLaterProtocol", "ex:gdcProtocol"]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcLaterProtocol", "ex:gdcLaterBaseline"]
+    types: [["ex:gdcLaterBaseline", "cco:ont00000686"], ["ex:gdcLaterBaseline", "ex:BaselineEntry"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcLaterBaseline", "ex:gdcOtherMethod"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcLaterBaseline", "ex:gdcBaseline"]

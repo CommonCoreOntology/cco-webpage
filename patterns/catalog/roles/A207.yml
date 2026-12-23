@@ -1,0 +1,21 @@
+title: Acquiring a role during an inauguration
+version: 3.0.0-draft
+requires:
+- A205
+note: Here the transition process is assumed to form part of the ceremony and to start after it begins
+  and end before it finishes. Neither relationship follows from sharing a date.
+steps:
+  - use: WH03
+    form: "cco:ont00001857"
+    values: ["ex:presGain", "ex:presCeremony"]
+    types: [["ex:presCeremony", "cco:ont00000455"]]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:presCeremony", "ex:presCeremonySpan"]
+    types: [["ex:presCeremonySpan", "bfo:0000202"]]
+  - use: TM02
+    form: "bfo:0000139"
+    values: ["ex:presCeremonySpan", "ex:presDay"]
+  - use: TM04
+    form: "cco:ont00001869"
+    values: ["ex:presGainSpan", "ex:presCeremonySpan"]

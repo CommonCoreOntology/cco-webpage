@@ -1,0 +1,31 @@
+title: Krypton as a nested description
+version: 3.0.0-draft
+requires: []
+note: The origin condition points to a second anonymous class, also used by the Krypton description.
+  Neither class requires an instance.
+proposal:
+- ICE revision
+steps:
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Hero", "cco:ont00001262"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:RockyWorld", "ur:Astronomical"]
+  - use: LG02
+    form: "rdfs:subClassOf"
+    values: ["ur:Rocky", "bfo:0000019"]
+  - use: LG03
+    form: "individual-only / cco:ont00001982"
+    values: ["ur:heroText", "ur:Hero"]
+    types: [["ur:heroText", "cco:ont00000853"]]
+  - use: LG03
+    form: "individual-only / cco:ont00001982"
+    values: ["ur:worldText", "ur:RockyWorld"]
+    types: [["ur:worldText", "cco:ont00000853"]]
+  - use: LG04
+    form: "some / ur:origin"
+    values: ["ur:Hero", "ur:RockyWorld"]
+  - use: LG04
+    form: "some / bfo:0000196"
+    values: ["ur:RockyWorld", "ur:Rocky"]

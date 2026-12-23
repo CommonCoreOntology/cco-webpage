@@ -1,0 +1,35 @@
+title: One inscription, two Fridays
+version: 3.0.0-draft
+requires: []
+note: A single physical note bears the same inscription in two uses a week apart. The Friday expression
+  in each use designates a different day. The two messages and the two days are explicitly distinguished.
+steps:
+  - use: IN03
+    form: "ur:inscription"
+    values: ["ur:note", "\"Out of office Friday\""]
+    types: [["ur:note", "cco:ont00000253"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ur:note", "ur:use1"]
+    types: [["ur:use1", "cco:ont00000686"]]
+  - use: IN02
+    form: "bfo:0000101"
+    values: ["ur:note", "ur:use2"]
+    types: [["ur:use2", "cco:ont00000686"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ur:use1", "ur:fri1"]
+    types: [["ur:fri1", "ur:Friday"], ["ur:fri1", "cco:ont00000921"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ur:use2", "ur:fri2"]
+    types: [["ur:fri2", "ur:Friday"], ["ur:fri2", "cco:ont00000921"]]
+  - use: TM03
+    form: "bfo:0000062"
+    values: ["ur:fri2", "ur:fri1"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ur:fri1", "ur:fri2"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ur:use1", "ur:use2"]

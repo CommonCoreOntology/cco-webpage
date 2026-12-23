@@ -1,0 +1,14 @@
+title: Why a review qualifies as a Planned Act
+version: 3.0.0-draft
+requires:
+- G2
+note: The review is an Act. It realizes the same role that concretizes the prescriptive content. Together
+  these assertions entail that the review is a Planned Act.
+steps:
+  - use: PR02
+    form: "cco:ont00001833"
+    values: ["ex:gdcReview", "ex:gdcReviewer"]
+    types: [["ex:gdcReview", "cco:ont00000005"]]
+  - use: PR03
+    form: "bfo:0000055"
+    values: ["ex:gdcReview", "ex:gdcAssignedRole"]

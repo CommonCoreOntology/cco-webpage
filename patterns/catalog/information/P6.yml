@@ -1,0 +1,21 @@
+title: A plan and a prescribed act
+version: 3.0.0-draft
+requires: []
+note: The plan includes an objective and guided an act that took place. That leaves open whether the
+  agent achieved the objective.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:planRecord", "ex:planGoal"]
+    types: [["ex:planRecord", "cco:ont00000974"], ["ex:planGoal", "cco:ont00000476"]]
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:planRecord", "ex:action"]
+    types: [["ex:action", "cco:ont00000005"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:planRecord", "ex:instructionSheet"]
+    types: [["ex:instructionSheet", "cco:ont00000253"]]
+  - use: IN03
+    form: "ex:printedText"
+    values: ["ex:instructionSheet", "\"Conduct reconnaissance.\""]

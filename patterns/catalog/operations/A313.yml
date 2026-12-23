@@ -1,0 +1,42 @@
+title: A sortie and a facility location record
+version: 3.0.0-draft
+requires: []
+note: Assume personnel travel between distant places with the ship and aircraft. Participation of the
+  facility in the sortie leaves targeting open. The coordinate record identifies a site but gives no
+  reference system.
+steps:
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:sortieCarrier", "ex:sortieTravel"]
+    types: [["ex:sortieTravel", "cco:ont00000890"], ["ex:sortieCarrier", "cco:ont00000440"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:sortieJet", "ex:sortieTravel"]
+    types: [["ex:sortieJet", "cco:ont00001043"]]
+  - use: PR05
+    form: "cco:ont00001813"
+    values: ["ex:sortieFleet", "ex:sortieJet"]
+    types: [["ex:sortieFleet", "cco:ont00000274"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:sortieJet", "ex:sortieMission"]
+    types: [["ex:sortieMission", "bfo:0000015"]]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:sortieMission", "ex:sortieFacility"]
+    types: [["ex:sortieFacility", "cco:ont00000381"]]
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:sortieFacility", "ex:sortieSite"]
+    types: [["ex:sortieSite", "cco:ont00000487"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:sortieId", "ex:sortieSite"]
+    types: [["ex:sortieId", "cco:ont00000686"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:sortieId", "ex:sortieCard"]
+    types: [["ex:sortieCard", "cco:ont00000253"]]
+  - use: SP06
+    form: "cco:ont00001766 + cco:ont00001764"
+    values: ["ex:sortieCard", "36.36", "37.12"]

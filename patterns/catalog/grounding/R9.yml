@@ -1,0 +1,39 @@
+title: Two memberships held by one person
+version: 3.0.0-draft
+requires:
+- R8
+note: Assume Lee holds both roles at the same time. Each obligation involves Lee and the organization
+  that gives the corresponding role its context. A shared bearer alone cannot identify the correct ground.
+proposal:
+- Grounding proposal
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grRoleS", "ex:grLee"]
+    types: [["ex:grRoleS", "cco:ont00000175"]]
+  - use: BE03
+    form: "cco:ont00001992"
+    values: ["ex:grRoleS", "ex:grSouth"]
+    types: [["ex:grSouth", "cco:ont00001180"]]
+  - use: BE05
+    form: "cco:ont00002085"
+    values: ["ex:grRoleS", "ex:grObligationS"]
+    types: [["ex:grObligationS", "bfo:0000145"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grObligationS", "ex:grLee"]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grObligationS", "ex:grSouth"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grLee", "ex:grSouth"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grNorth", "ex:grSouth"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grRoleN", "ex:grRoleS"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grObligationN", "ex:grObligationS"]

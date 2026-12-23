@@ -1,0 +1,37 @@
+title: Reprinting a code on a replacement label
+version: 3.0.0-draft
+requires:
+- G1
+note: One code persists across a reprint. The two labels, marks and roles are explicitly distinct here.
+  Different names alone would leave these identities open.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcNewLabel", "ex:gdcNewInk"]
+    types: [["ex:gdcNewLabel", "cco:ont00000253"], ["ex:gdcNewInk", "bfo:0000040"]]
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:gdcNewRole", "ex:gdcNewLabel"]
+    types: [["ex:gdcNewRole", "bfo:0000023"]]
+  - use: BE07
+    form: "bfo:0000195"
+    values: ["ex:gdcNewRole", "ex:gdcNewMark"]
+    types: [["ex:gdcNewMark", "bfo:0000019"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:gdcNewMark", "ex:gdcNewInk"]
+  - use: BE08
+    form: "bfo:0000059"
+    values: ["ex:gdcNewMark", "ex:gdcCode"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcLabel", "ex:gdcNewLabel"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcInk", "ex:gdcNewInk"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcMark", "ex:gdcNewMark"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcCodeRole", "ex:gdcNewRole"]

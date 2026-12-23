@@ -1,0 +1,10 @@
+title: Measuring during a longer reporting act
+version: 3.0.0-draft
+requires:
+- A102
+note: Add this relation only when the measuring act forms a proper temporal part of reporting. A102
+  also works when the officer measures first and reports later.
+steps:
+  - use: WH03
+    form: "cco:ont00001777"
+    values: ["ex:reportingAct", "ex:measuringAct"]

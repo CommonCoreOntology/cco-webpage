@@ -1,0 +1,18 @@
+title: Two artifacts at the ends of a measured gap
+version: 3.0.0-draft
+requires:
+- M9
+note: Assume the pistol and cartridge occupy their respective sites when the gap is measured. M9 gives
+  the length of the intervening site. M10 adds the 7.0-inch record and the acts of measuring and reporting.
+steps:
+  - use: IN01
+    form: "cco:ont00001942"
+    values: ["ex:gapModel", "ex:gapPistol"]
+    types: [["ex:gapPistol", "cco:ont00000711"], ["ex:gapModel", "cco:ont00001045"]]
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:gapPistol", "ex:endA"]
+  - use: SP01
+    form: "bfo:0000171"
+    values: ["ex:gapCartridge", "ex:endB"]
+    types: [["ex:gapCartridge", "cco:ont00001003"]]

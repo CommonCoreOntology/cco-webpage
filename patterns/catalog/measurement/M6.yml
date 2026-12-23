@@ -1,0 +1,14 @@
+title: One measured length
+version: 3.0.0-draft
+requires: []
+note: The object bears a length. Follow “is measured by” from that length to the result. M7 and M8 show
+  two ways of expressing this same result.
+steps:
+  - use: BE01
+    form: "bfo:0000196"
+    values: ["ex:lengthObject", "ex:sampleLength"]
+    types: [["ex:lengthObject", "bfo:0000030"], ["ex:sampleLength", "cco:ont00000738"]]
+  - use: ME01
+    form: "cco:ont00001904"
+    values: ["ex:sampleLength", "ex:lengthResult"]
+    types: [["ex:lengthResult", "cco:ont00001163"]]

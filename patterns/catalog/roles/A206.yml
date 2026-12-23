@@ -1,0 +1,18 @@
+title: Serving two consecutive presidential terms
+version: 3.0.0-draft
+requires:
+- A205
+note: This example assumes one unchanged role across two consecutive terms. The eight-year label describes
+  the entire stasis. The graph leaves the boundary between terms unspecified.
+steps:
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:presHolder", "ex:presTenure"]
+    types: [["ex:presTenure", "cco:ont00000824"]]
+  - use: PR01
+    form: "bfo:0000056"
+    values: ["ex:presRole", "ex:presTenure"]
+  - use: TM01
+    form: "bfo:0000199"
+    values: ["ex:presTenure", "ex:presSpan"]
+    types: [["ex:presSpan", "cco:ont00001206"]]

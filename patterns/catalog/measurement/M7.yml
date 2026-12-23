@@ -1,0 +1,24 @@
+title: Two records in different units
+version: 3.0.0-draft
+requires:
+- M6
+note: Two distinct physical records carry the same result. One reads 1.0 in and the other reads 2.54
+  cm. The decimal property is local.
+steps:
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:lengthResult", "ex:inchCard"]
+    types: [["ex:inchCard", "cco:ont00000253"]]
+  - use: IN02
+    form: "bfo:0000084"
+    values: ["ex:lengthResult", "ex:cmCard"]
+    types: [["ex:cmCard", "cco:ont00000253"]]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:inchCard", "cco:ont00001677", "1.0"]
+  - use: ME02
+    form: "cco:ont00001863 + ex:writtenDecimal"
+    values: ["ex:cmCard", "cco:ont00001397", "2.54"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:inchCard", "ex:cmCard"]

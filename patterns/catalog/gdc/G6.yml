@@ -1,0 +1,30 @@
+title: A committee designates a baseline algorithm
+version: 3.0.0-draft
+requires: []
+note: Assume the committee had authority and this protocol revision applies at the time in question.
+  Follow the baseline entry’s designation to the algorithm. Report conflicting applicable entries separately.
+notes:
+- label: Input and output definitions
+  note: The 2.2 OWL axioms allow information content as an input or output. The written definitions
+    limit those roles to independent continuants. The proposed revision aligns the definitions with
+    the axioms. An input must be needed at the start and an output at completion.
+question: Which algorithm did the committee designate as the baseline?
+guide: The baseline entry in this protocol revision designates algorithm A. Establish the committee’s
+  authority and the applicable revision before relying on that designation.
+steps:
+  - use: PR02
+    form: "cco:ont00001833"
+    values: ["ex:gdcProtocolAct", "ex:gdcCommittee"]
+    types: [["ex:gdcCommittee", "cco:ont00001180"], ["ex:gdcProtocolAct", "cco:ont00000438"]]
+  - use: PR04
+    form: "cco:ont00001986"
+    values: ["ex:gdcProtocolAct", "ex:gdcProtocol"]
+    types: [["ex:gdcProtocol", "cco:ont00002039"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcProtocol", "ex:gdcBaseline"]
+    types: [["ex:gdcBaseline", "cco:ont00000686"], ["ex:gdcBaseline", "ex:BaselineEntry"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcBaseline", "ex:algorithm"]
+    types: [["ex:algorithm", "cco:ont00000653"]]

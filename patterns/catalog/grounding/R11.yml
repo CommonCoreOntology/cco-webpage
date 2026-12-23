@@ -1,0 +1,44 @@
+title: Group quality and individual membership
+version: 3.0.0-draft
+requires: []
+note: Kim is a member of North and also belongs to a separate local group with Pat. The group bears
+  the quality. Membership does not establish that Kim bears the quality or that it grounds Kim’s role.
+steps:
+  - use: BE02
+    form: "bfo:0000197"
+    values: ["ex:grRoleK", "ex:grKim"]
+    types: [["ex:grKim", "cco:ont00001262"], ["ex:grKim", "cco:ont00001017"], ["ex:grRoleK", "cco:ont00000175"]]
+  - use: BE03
+    form: "cco:ont00001992"
+    values: ["ex:grRoleK", "ex:grNorth"]
+    types: [["ex:grNorth", "cco:ont00001180"]]
+  - use: WH02
+    form: "bfo:0000115"
+    values: ["ex:grGroup", "ex:grKim"]
+    types: [["ex:grGroup", "bfo:0000027"]]
+  - use: WH02
+    form: "bfo:0000115"
+    values: ["ex:grGroup", "ex:grPat"]
+    types: [["ex:grPat", "cco:ont00001262"]]
+  - use: BE01
+    form: "bfo:0000197"
+    values: ["ex:grGroupQuality", "ex:grGroup"]
+    types: [["ex:grGroupQuality", "bfo:0000019"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grKim", "ex:grNorth"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grKim", "ex:grGroup"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grPat", "ex:grKim"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grPat", "ex:grNorth"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grPat", "ex:grGroup"]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:grGroup", "ex:grNorth"]

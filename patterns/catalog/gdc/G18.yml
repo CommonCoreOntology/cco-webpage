@@ -1,0 +1,35 @@
+title: A work used twice as a running example
+version: 3.0.0-draft
+requires: []
+note: Two distinct references designate the same work. Their classification as example references records
+  an editorial judgment. Counting occurrences of a work’s name alone cannot establish that use.
+steps:
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcPaper", "ex:gdcExampleOne"]
+    types: [["ex:gdcPaper", "cco:ont00002039"], ["ex:gdcExampleOne", "cco:ont00000686"], ["ex:gdcExampleOne", "ex:ExampleReference"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcPaper", "ex:gdcExampleTwo"]
+    types: [["ex:gdcExampleTwo", "cco:ont00000686"], ["ex:gdcExampleTwo", "ex:ExampleReference"]]
+  - use: WH01
+    form: "bfo:0000178"
+    values: ["ex:gdcPaper", "ex:gdcCitation"]
+    types: [["ex:gdcCitation", "cco:ont00000686"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcExampleOne", "ex:gdcExampleTwo"]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcExampleOne", "ex:gdcStory"]
+    types: [["ex:gdcStory", "bfo:0000031"]]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcExampleTwo", "ex:gdcStory"]
+  - use: IN01
+    form: "cco:ont00001916"
+    values: ["ex:gdcCitation", "ex:gdcOtherWork"]
+    types: [["ex:gdcOtherWork", "bfo:0000031"]]
+  - use: LG01
+    form: "owl:differentFrom"
+    values: ["ex:gdcStory", "ex:gdcOtherWork"]

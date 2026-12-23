@@ -1,0 +1,14 @@
+title: Sender and recipient
+version: 3.0.0-draft
+requires: []
+note: Adam sends the message to Brett. The sending event has a sender, a recipient and a participating
+  message.
+steps:
+  - use: PR07
+    form: "cco:ont00001844 + cco:ont00001922"
+    values: ["ex:emailing", "ex:adam", "ex:brett"]
+    types: [["ex:emailing", "cco:ont00000492"], ["ex:adam", "cco:ont00001262"], ["ex:brett", "cco:ont00001262"]]
+  - use: PR01
+    form: "bfo:0000057"
+    values: ["ex:emailing", "ex:mailContent"]
+    types: [["ex:mailContent", "cco:ont00002012"]]
