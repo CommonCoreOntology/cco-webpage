@@ -41,7 +41,9 @@
   }
   function settle(){if(realign())return;requested=null;select(nearest())}
   function choose(i,smooth=true){
-   select(i);requested=i;position(i,smooth);
+   // Keep the image in sync with its summary when jumping across several cases.
+   const adjacent=Math.abs(i-nearest())===1;
+   select(i);requested=i;position(i,smooth&&adjacent);
    clearTimeout(settling);settling=setTimeout(settle,500);
   }
   const key=new URLSearchParams(location.search).get('case');

@@ -73,11 +73,13 @@ function render(f,model,path,params,restoreY){
 }
 const stack=[];
 const primary=['','maritime/','manufacturing/','clinical/','airlift/','orbital/','classes-and-relations/','design-patterns/','downloads/','extensions/'];
-const opt=[...primary,...Object.keys(registry.names).filter(p=>!primary.includes(p)).sort((a,b)=>registry.names[a].localeCompare(registry.names[b]))];
+const opt=[...primary,...Object.keys(registry.names).filter(p=>p!=='explore/'&&!primary.includes(p)).sort((a,b)=>registry.names[a].localeCompare(registry.names[b]))];
 for(const p of opt)page.add(new Option(p?registry.names[p]:'Homepage',p));
 let here=new URL('https://cco.invalid/');
 function go(u,remember=true,restoreY=null){
  if(u.origin!==here.origin)return;
+ if(u.pathname==='/explore/')u=new URL('/ontology-map/#modules',u);
+ if(u.pathname==='/ontology-map/'&&u.hash==='#extensions')u=new URL('/downloads/#bundles',u);
  const p=u.pathname.slice(1);
  if(!Object.hasOwn(registry.pages.fieldwork,p))return;
  if(remember&&here.href!==u.href){

@@ -52,7 +52,7 @@ function stepDetail(id){
 }
 function settings(){
   const controls=Object.entries(E.profiles).map(([k,p],i)=>`<section class="profile"><label for="profile${i}">${p.name}</label><select id="profile${i}"><option value="1" ${state.profile[i]==='1'?'selected':''}>3.0 draft</option><option value="0" ${state.profile[i]==='0'?'selected':''}>Example vocabulary</option></select><details><summary>Compare terms</summary><table><tr><th>Example</th><th>3.0 draft</th></tr>${Object.entries(p.terms).map(([id,[iri,label]])=>`<tr><td>${esc(E.labels[id]||id)}</td><td>${esc(label)}<br><span class="identifier">${esc(iri)}</span></td></tr>`).join('')}</table></details></section>`).join('');
-  show('Terminology',`<p>Choose the vocabulary for each area. These changes apply to the diagram, statements, shared composition and SVG.</p>${controls}<div class="note">CCO 3.0 terminology is under review. Example vocabulary keeps the earlier local names and identifiers.</div>`,button('close','Cancel','border')+button('apply','Apply changes','primary'))
+  show('Terminology',`<p>Choose the vocabulary for each area. These changes apply to the diagram, statements, shared composition, SVG and TTL.</p>${controls}<div class="note">CCO 3.0 terminology is under review. Example vocabulary keeps the earlier local names and identifiers.</div>`,button('close','Cancel','border')+button('apply','Apply changes','primary'))
 }
 function library(tab='patterns',query='',category=''){
   lib={tab,query,category};
@@ -60,7 +60,7 @@ function library(tab='patterns',query='',category=''){
   const nav=[['patterns','Patterns',ids.length],['blocks','Subpatterns',templateIds.length],['compatible','Compatible',E.next(state).length]];
   modal.className='library';
   modal.innerHTML=`<div class="libbody"><div class="libtop"><div class="between dialogtop"><h2 id="dialogtitle">Pattern library</h2><div class="tools">${button('new','New composition','textbtn','','plus')}${closeButton()}</div></div>
-    <div class="search">${icon('search')}<input type="search" id="libSearch" placeholder="Search names, terms or identifiers" aria-label="Search the library" value="${esc(query)}">
+    <div class="search">${icon('search')}<input type="search" id="libSearch" placeholder="Name, term or identifier" aria-label="Search the library" value="${esc(query)}">
     ${tab==='compatible'?'':`<select id="libFamily" aria-label="Filter by type"><option value="">All types</option>${options.map(([k,v])=>`<option value="${esc(k)}" ${category===k?'selected':''}>${esc(v)}</option>`).join('')}</select>`}</div>
     <nav class="libnav">${nav.map(([k,title,n])=>`<button data-act="tab" data-id="${k}" aria-pressed="${k===tab}">${title}<span class="num">${n}</span></button>`).join('')}</nav></div><div id="libResults"></div></div>`;
   if(!modal.open)modal.showModal();
@@ -80,7 +80,7 @@ function results(){
   const entry=(type,id,name,count)=>`<details class="entry" data-kind="${type}" data-key="${id}" name="library"><summary>${code(id)}<span>${esc(name)}</span><small>${esc(count)}</small>${icon('down')}</summary><div class="detail"></div></details>`;
   if(lib.tab==='patterns'){
     const saltMatch=(!category||category==='grounding')&&matches('Salt crystal realizables and their grounds sodium chloride solubility dissolving lattice structure measurement reporting interplanar Å 2.80 0.280 nm qualitative ground');
-    const active=ids.filter(id=>(!category||examples[id].family===category)&&(!q||matches(tokens(id))));
+    const active=browseIds.filter(id=>(!category||examples[id].family===category)&&(!q||matches(tokens(id))));
     if(active.includes(q.toUpperCase()))active.splice(0,active.length,q.toUpperCase());
     for(const [k,v] of Object.entries(E.c.families)){
       const list=active.filter(id=>examples[id].family===k);
@@ -210,12 +210,18 @@ function exportSVG(){
     .replace('</desc>',()=>` ${esc($('ruleNote').textContent)} ${esc(g.edges.map(e=>[labelOf(e.from),e.label,labelOf(e.to)].join(' ')).join('. '))}</desc>`);
   download(text,'image/svg+xml','CCO-'+state.home+'.svg');
 }
+function exportTurtle(){
+  if(!g.nodes.length)return;
+  const id=state.home==='salt'?'salt':explicit(state).length===1&&own(examples,explicit(state)[0])?explicit(state)[0]:'composition';
+  download(E.turtle(state),'text/turtle;charset=utf-8','CCO-'+id+'.ttl')
+}
 function help(){
   show('Using the composer',`<p>Check a pattern to add it. A dash marks an included prerequisite. Check it to keep it independently when you remove the pattern that needed it.</p><p>Select a step under <b>Suggested next</b> to extend the example. Select a shape to inspect its connections. Choose <b>Extend this entity</b> to reuse it in another subpattern.</p>
   <ol><li><b>Choose Realizables and their grounds, then Salt crystal.</b> Add the interplanar distance, measure it and report the result twice. Compare the two reports with a repeat measurement.</li>
   <li><b>Build another example.</b> Use Pattern types to start a graph. In the pattern library, open a complete pattern or choose <b>Build in steps</b>. A subpattern is a reusable set of assertions with specific entities filled in.</li>
   <li><b>Edit.</b> Use × to remove a step. The composer warns you if later steps require it. Undo and redo also work across examples.</li>
   <li><b>Explore.</b> Drag the canvas or a node. Use the zoom buttons or click the canvas and scroll. Use the magnifier to find a node. Select an arrow label to inspect its direction. The type arrow connects an individual to a class. An anonymous class combines its outgoing conditions. A relation ending in “only” limits possible targets without requiring a target.</li></ol>
+  <p><b>Save TTL</b> downloads the composition as RDF Turtle. It includes the steps you added, their prerequisites and all assigned types. A diagram overview or a hidden type does not remove assertions from this file. Use <b>Save SVG</b> for a picture of the current view.</p>
   <p>CCO 3.0 terms are provisional. Suggestions follow the available identifiers and prerequisites. They do not verify the truth of a composition.</p>`,button('close','Done','primary'))
 }
 function perform(a,k){
@@ -225,8 +231,6 @@ function perform(a,k){
     case 'showBoard':$('board').scrollIntoView({block:'start'});break;
     case 'showPanel':$('panel').scrollIntoView({block:'start'});break;
     case 'home':goHome();break;
-    case 'roleCompare':compareRoles();break;
-    case 'joinArguments':joinArguments();break;
     case 'saltStart':saltStart(k);break;
     case 'return':$('home').hidden=true;$('workspace').hidden=false;paint();window.scrollTo(0,0);break;
     case 'clear':{
@@ -267,6 +271,7 @@ function perform(a,k){
     case 'settings':settings();break;
     case 'apply':change({...state,profile:$('profile0').value+$('profile1').value,positions:{}});break;
     case 'export':exportSVG();break;
+    case 'turtle':exportTurtle();break;
     case 'share':share();break;
     case 'copy':case 'copycode':copy(a==='copycode');break;
     case 'snapshot':snapshot();break;
@@ -331,5 +336,14 @@ new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if
 const portableEditor=document.querySelector('.composer').cloneNode(true);
 try{state=decodeLink(editorRoute().hash||initial)}
 catch{state=start('M1');toast('This link is unavailable in this edition. Showing Measurement result.')}
+// Show the graph below the site navigation on phones. Keep tab order in
+// sync with the visible order, including when the screen rotates.
+const narrow=matchMedia('(max-width:730px)');
+function arrangeColumns(){
+  const columns=$('panel').parentElement;
+  const first=narrow.matches?columns.querySelector('.diagram-column'):$('panel');
+  if(columns.firstElementChild!==first)columns.prepend(first)
+}
+arrangeColumns();
+narrow.addEventListener('change',arrangeColumns);
 menu();configureFamily();paint();
-if(innerWidth<=730&&g.nodes.length)requestAnimationFrame(()=>$('board').scrollIntoView({block:'start'}));

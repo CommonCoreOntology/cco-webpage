@@ -23,7 +23,7 @@
  <div class="group-line"><h2 id="title-{{g.id}}">{{g.title}}</h2><span class="table-count">{{'—' if g.id=='candidates' and not snapshot else g.count}}</span><a class="totop" href="#directory">Back to filters</a></div>
  <p class="group-desc">{{g.description}}{% if g.id=='vetted' %}
   {% if current.version=='2.2' %} CCO 3.0 is under review. <a href="{{url('downloads')}}#cco-2.2">Download CCO 2.2</a> for the current release.{% endif %}
-  <a href="{{url('ontology-map')}}#extensions">Explore the ontology map</a>{% if 'Standard' in bundle_ids %} or <a href="{{url('downloads')}}#cco-3.0/Standard">view legacy units and places together</a>{% endif %}.
+  <a href="{{url('downloads')}}#bundles">Browse CCO bundles</a>{% if 'Standard' in bundle_ids %} or <a href="{{url('downloads')}}#cco-3.0/Standard">view legacy units and places together</a>{% endif %}.
  {% endif %}</p>
  {% if g.id=='candidates' %}
  <div class="review-meta">

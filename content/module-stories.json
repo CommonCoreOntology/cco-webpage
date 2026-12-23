@@ -16,5 +16,17 @@
     "intro": "Follow a brain scan from the MRI suite to the image a radiologist reviews.",
     "illustration": "scan.html",
     "steps": "scan"
+  },
+  "airlift": {
+    "title": "One image",
+    "intro": "Follow an analyst as she checks an aircraft’s identity and reports what the image shows.",
+    "illustration": "airfield.html",
+    "steps": "airfield"
+  },
+  "orbital": {
+    "title": "One pass",
+    "intro": "Follow an image of the coast from the camera aboard a satellite to the mapmaker who ordered it.",
+    "illustration": "satellite.html",
+    "steps": "satellite"
   }
 }

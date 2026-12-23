@@ -1,5 +1,8 @@
 <div class="wrap band">
+<section id="bundles" aria-labelledby="bundles-title">
+<h2 id="bundles-title">CCO bundles</h2>
 {% include "cco-bundle-finder.html" %}
+</section>
 {% if not bundle_preview and current.files %}
 <details class="guide"><summary>Other CCO {{current.version}} release files</summary>
 <div class="doclist">{% for file in current.files %}{{row(file.url,file.name,file.detail,file.format,'file-archive' if file.format=='ZIP' else 'file-down')}}{% endfor %}</div>

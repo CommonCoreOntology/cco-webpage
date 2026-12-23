@@ -273,7 +273,7 @@ def render(source, data):
     def read(name):
         return (source / name).read_text(encoding="utf-8")
 
-    files = ("composer.js", "graph.js", "workspace.js", "roles.js", "board.js", "ui.js")
+    files = ("composer.js", "graph.js", "workspace.js", "board.js", "ui.js")
     payload = json.dumps(data["composer"], ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     return "\n".join((
         read("layout.html"),

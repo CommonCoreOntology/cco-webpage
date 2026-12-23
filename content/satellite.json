@@ -1,0 +1,13 @@
+[
+  ["Agent","ont00001180","A ","mapping company"," orders an image for a new coastal map."],
+  ["Geospatial","ont00000472","The order specifies a ","region"," along the coast."],
+  ["Artifact","ont00000199","A satellite carries a ","camera"," and two solar panels."],
+  ["Quality","ont00000541","The camera specifications give the ","diameter"," of its circular aperture."],
+  ["Units of Measure","ont00001642","The aperture measures 180 ","millimeters"," across."],
+  ["Time","ont00000085","The camera log records an exposure during the first ","minute"," of the pass."],
+  ["Facility","ont00000664","A ","radio relay station"," receives the data and forwards them to the image processor."],
+  ["Extended Relation","ont00001857","Correcting for lens distortion ","is part of"," image processing."],
+  ["Event","ont00001158","An algorithm ","transforms the raw data"," into a corrected view of the coast."],
+  ["Information Entity","ont00002004","The mapmaker matches the ","image"," to the exposure in the camera log."],
+  ["Currency Unit","ont00001473","The satellite operator bills the mapping company in ","euros","."]
+]

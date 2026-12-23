@@ -173,12 +173,18 @@ assert.equal(firstCCO('externally connects with').p.id, 'SpatialRelations');
             if key in ids:
                 self.assertIn('cco:ont000'+term, ids[key] & ids['Archive22'])
 
-    def test_map(self):
-        self.assertEqual({k for k,url in self.map.choices}, set(self.rows)-{'Archive22'}|{'Old'})
-        for key,url in self.map.choices:
-            fragment = {'Old':'2.2', 'Core':'3.0'}.get(key,'3.0/'+key)
-            self.assertEqual(url, '../downloads/#cco-'+fragment)
-        self.assertIn('../ontology-map/', self.chooser.urls)
+    def test_map_and_finder(self):
+        self.assertIn('../downloads/#bundles', self.map.urls)
+        self.assertIn('#modules', self.map.urls)
+        self.assertIn('../ontology-map/#imports', self.chooser.urls)
+        self.assertIn('../ontology-map/#modules', self.chooser.urls)
+        self.assertIn('../extensions/', self.chooser.urls)
+        expected = {'Old': '../downloads/#cco-2.2'}
+        if 'UnitsOfMeasure' in self.rows:
+            expected['UnitsOfMeasure'] = '../downloads/#cco-3.0/UnitsOfMeasure'
+        self.assertCountEqual(self.map.choices, expected.items())
+        self.assertFalse(self.map.rows)
+        self.assertCountEqual(self.chooser.rows, self.rows)
 
     def test_review_period(self):
         if RELEASES['latest']['version'] != '2.2':
@@ -241,7 +247,10 @@ class PublishedCatalog(unittest.TestCase):
         self.assertNotIn('SpatialRelations', ctx['bundle_data']['index'])
         self.assertEqual(picker.opened,['Core'])
         self.assertEqual(picker.rows[:2],['Core','Archive22'])
-        self.assertEqual(set(k for k,url in tree.choices), set(ctx['bundle_links'])|{'Old'})
+        self.assertIn('../downloads/#bundles', tree.urls)
+        self.assertFalse(tree.rows)
+        self.assertCountEqual(picker.rows, [*ctx['bundle_links'], 'Archive22'])
+        self.assertCountEqual([k for k, _ in tree.choices], (set(ctx['bundle_links']) & {'UnitsOfMeasure'}) | {'Old'})
         self.assertCountEqual(picker.downloads,[a['url'] for a in data['published']])
         return picker, tree
 
